@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChemBio Lab — Interactive Chemistry & Biology Learning</title>
+  <meta name="description" content="Interactive Chemistry and Biology learning platform with organ simulations, smart tests, formula references, and an AI study coach for students, exam applicants, and teachers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient background -->
+  <div class="bg-orb bg-orb--a"></div>
+  <div class="bg-orb bg-orb--b"></div>
+  <div class="bg-grid"></div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="Go to dashboard">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+          <circle cx="9" cy="8" r="3.25" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="16.5" cy="14.5" r="2.75" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M11.5 10.2L14.4 12.6M7 11l-2.2 4.5M18.2 12l1.8-3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="4.5" cy="17" r="1.5" fill="currentColor" opacity=".7"/>
+          <circle cx="20.2" cy="7.5" r="1.2" fill="currentColor" opacity=".7"/>
+        </svg>
+      </div>
+      <div class="brand-name">
+        <span class="brand-chem">Chem</span><span class="brand-bio">Bio</span> <span class="brand-lab">Lab</span>
+      </div>
+    </div>
+
+    <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+      <button class="nav-link active" data-page="dashboard">
+        <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 1h7v5h-7v-5Z" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span data-i18n="nav.dashboard">Dashboard</span>
+      </button>
+      <button class="nav-link" data-page="simulations">
+        <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-6.5-4.35-6.5-9.2A4.3 4.3 0 0 1 9.8 7.5c1.02 0 1.94.36 2.7 1 .76-.64 1.68-1 2.7-1a4.3 4.3 0 0 1 4.3 4.3c0 4.85-7 9.2-7 9.2Z" stroke="currentColor" stroke-width="1.6"/><path d="M9 12h2l1 2 2-4 1 2h1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <span data-i18n="nav.simulations">Simulations</span>
+      </button>
+      <button class="nav-link" data-page="tests">
+        <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-i18n="nav.tests">Tests</span>
+      </button>
+      <button class="nav-link" data-page="formulas">
+        <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h10l4 4v12H5V4Z" stroke="currentColor" stroke-width="1.6"/><path d="M15 4v4h4M8 13h3m-3 4h2m3-5 2 5m2-5-2 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <span data-i18n="nav.formulas">Formulas</span>
+      </button>
+      <button class="nav-link" data-page="coach">
+        <svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a7 7 0 0 0-4 12.74V18l4-2 4 2v-2.26A7 7 0 0 0 12 3Z" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 10.5 11 12l3.5-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-i18n="nav.coach">AI Coach</span>
+      </button>
+
+        <button class="nav-link" data-page="admin" id="adminNavBtn" style="display:none;">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 7.5-7 9-4-1.5-7-4-7-9V6l7-3Z"/><path d="M9 12l2 2 4-5"/></svg>
+          </span>
+          <span data-i18n="nav.admin">Admin</span>
+        </button>
+    </nav>
+
+    <div class="topbar-actions">
+      <div class="role-pill" id="rolePill" title="Current learning profile">
+        <span class="role-pill-dot"></span>
+        <span class="role-pill-label" id="rolePillLabel">Student</span>
+      </div>
+      <button class="lang-toggle" id="langToggle" aria-label="Switch language" title="Switch language">
+        <span class="lang-opt" data-lang="en">EN</span>
+        <span class="lang-sep">/</span>
+        <span class="lang-opt" data-lang="ka">KA</span>
+      </button>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark theme">
+        <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.5M12 19v2.5M4.22 4.22l1.77 1.77M17.01 17.01l1.77 1.77M2.5 12H5M19 12h2.5M4.22 19.78l1.77-1.77M17.01 6.99l1.77-1.77" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A7.5 7.5 0 0 1 9.5 4a6.5 6.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+
+      <div class="auth-area" id="authArea">
+        <button class="btn btn-ghost btn-sm" id="openAuthBtn" data-i18n="auth.signIn">Sign in</button>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="openRoleSwitcher" data-i18n="nav.switchProfile">Switch profile</button>
+    </div>
+  </header>
+  <main class="app-main">
+
+    <!-- ==================== DASHBOARD ==================== -->
+    <section class="page active" id="page-dashboard">
+      <div class="page-header">
+        <div>
+          <p class="eyebrow" id="dashEyebrow" data-i18n="dash.eyebrow">Your learning space</p>
+          <h1 class="page-title" id="dashTitle"><span data-i18n="dash.welcome">Welcome to</span> <span class="text-gradient">ChemBio Lab</span></h1>
+          <p class="page-lead" id="dashLead" data-i18n="dash.lead">Explore living systems, master molecules, and practice with purpose. Everything adapts to your level.</p>
+        </div>
+        <div class="page-header-aside">
+          <div class="date-badge" id="dateBadge"></div>
+        </div>
+      </div>
+
+      <!-- Role-aware recommendation banner -->
+      <div class="focus-banner" id="focusBanner">
+        <div class="focus-banner-icon" id="focusBannerIcon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3 14.9 8.3 20.5 9.3 16.5 13.4 17.4 19.2 12 16.4 6.6 19.2 7.5 13.4 3.5 9.3 9.1 8.3 12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="focus-banner-body">
+          <p class="focus-banner-kicker" id="focusBannerKicker" data-i18n="dash.focusKicker">Recommended for you</p>
+          <h2 class="focus-banner-title" id="focusBannerTitle" data-i18n="dash.focusTitle">Build your foundation, one concept at a time.</h2>
+          <p class="focus-banner-text" id="focusBannerText" data-i18n="dash.focusText">Start with an organ simulation to see biology in action, then try a short practice test to check your understanding.</p>
+        </div>
+        <div class="focus-banner-action">
+          <button class="btn btn-primary" id="focusBannerBtn" data-i18n="dash.focusBtn">Start learning</button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-card-top">
+            <span class="stat-label" data-i18n="dash.statMastery">Overall mastery</span>
+            <span class="stat-icon stat-icon--teal" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 19h16M7 16V9m5 7V5m5 11v-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          </div>
+          <div class="stat-value" id="statMastery">0%</div>
+          <p class="stat-note" id="statMasteryNote" data-i18n="dash.statMasteryNote">Take a test to measure your level</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-top">
+            <span class="stat-label" data-i18n="dash.statTests">Tests completed</span>
+            <span class="stat-icon stat-icon--violet" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+          </div>
+          <div class="stat-value" id="statTests">0</div>
+          <p class="stat-note" id="statTestsNote" data-i18n="dash.statTestsNote">Across all subjects</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-top">
+            <span class="stat-label" data-i18n="dash.statStrong">Strongest topic</span>
+            <span class="stat-icon stat-icon--green" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 20V10m-5 10v-6m10 6V4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          </div>
+          <div class="stat-value stat-value--text" id="statStrong">—</div>
+          <p class="stat-note" id="statStrongNote" data-i18n="dash.statStrongNote">Based on your results</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-top">
+            <span class="stat-label" data-i18n="dash.statWeak">Needs focus</span>
+            <span class="stat-icon stat-icon--amber" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 8v5l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.7"/></svg></span>
+          </div>
+          <div class="stat-value stat-value--text" id="statWeak">—</div>
+          <p class="stat-note" id="statWeakNote" data-i18n="dash.statWeakNote">We'll build a plan around this</p>
+        </div>
+      </div>
+
+      <div class="dashboard-columns">
+        <!-- Topic mastery -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title" data-i18n="dash.topicMastery">Topic mastery</h2>
+              <p class="panel-sub" data-i18n="dash.topicMasterySub">Your accuracy by subject area, updated after every test.</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="dashGoTests" data-i18n="dash.takeTest">Take a test</button>
+          </div>
+          <div class="mastery-list" id="masteryList">
+            <!-- rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Quick actions / modules -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title" data-i18n="dash.exploreModules">Explore modules</h2>
+              <p class="panel-sub" data-i18n="dash.exploreModulesSub">Jump into an interactive learning module.</p>
+            </div>
+          </div>
+          <div class="module-cards">
+            <button class="module-card" data-goto="simulations">
+              <div class="module-card-icon module-card-icon--rose">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-6.5-4.35-6.5-9.2A4.3 4.3 0 0 1 9.8 7.5c1.02 0 1.94.36 2.7 1 .76-.64 1.68-1 2.7-1a4.3 4.3 0 0 1 4.3 4.3c0 4.85-7 9.2-7 9.2Z" stroke="currentColor" stroke-width="1.6"/></svg>
+              </div>
+              <div class="module-card-body">
+                <h3 data-i18n="dash.modSimTitle">Organ Simulations</h3>
+                <p data-i18n="dash.modSimDesc">See how the heart, lungs, kidneys, and digestion respond in real time.</p>
+              </div>
+              <span class="module-card-arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="module-card" data-goto="tests">
+              <div class="module-card-icon module-card-icon--violet">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 7h1m-1 5h1m-1 5h1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </div>
+              <div class="module-card-body">
+                <h3 data-i18n="dash.modTestTitle">Practice & Exam Tests</h3>
+                <p data-i18n="dash.modTestDesc">Timed quizzes with instant grading, explanations, and topic breakdowns.</p>
+              </div>
+              <span class="module-card-arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="module-card" data-goto="formulas">
+              <div class="module-card-icon module-card-icon--teal">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h10l4 4v12H5V4Z" stroke="currentColor" stroke-width="1.6"/><path d="M15 4v4h4" stroke="currentColor" stroke-width="1.6"/></svg>
+              </div>
+              <div class="module-card-body">
+                <h3 data-i18n="dash.modFormTitle">Formulas & Equations</h3>
+                <p data-i18n="dash.modFormDesc">A searchable reference hub for chemistry and biology formulas.</p>
+              </div>
+              <span class="module-card-arrow" aria-hidden="true">→</span>
+            </button>
+            <button class="module-card" data-goto="coach">
+              <div class="module-card-icon module-card-icon--amber">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a7 7 0 0 0-4 12.74V18l4-2 4 2v-2.26A7 7 0 0 0 12 3Z" stroke="currentColor" stroke-width="1.6"/></svg>
+              </div>
+              <div class="module-card-body">
+                <h3 data-i18n="dash.modCoachTitle">AI Study Coach</h3>
+                <p data-i18n="dash.modCoachDesc">Get a personalized study plan based on your real strengths and gaps.</p>
+              </div>
+              <span class="module-card-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent results -->
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" data-i18n="dash.recentResults">Recent test results</h2>
+            <p class="panel-sub" data-i18n="dash.recentResultsSub">Your latest attempts and what they mean for your next step.</p>
+          </div>
+        </div>
+        <div class="recent-results" id="recentResults">
+          <div class="empty-state">
+            <div class="empty-icon" aria-hidden="true">🧪</div>
+            <h3 data-i18n="dash.noTestsTitle">No tests taken yet</h3>
+            <p data-i18n="dash.noTestsDesc">Complete a practice test and your results, topic breakdown, and personalized plan will appear here.</p>
+            <button class="btn btn-primary btn-sm" data-goto="tests" data-i18n="dash.startPractice">Start a practice test</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SIMULATIONS ==================== -->
+    <section class="page" id="page-simulations">
+      <div class="page-header">
+        <div>
+          <p class="eyebrow" data-i18n="sim.eyebrow">Biology in motion</p>
+          <h1 class="page-title"><span data-i18n="sim.title1">Interactive</span> <span class="text-gradient" data-i18n="sim.title2">Organ Simulations</span></h1>
+          <p class="page-lead" data-i18n="sim.lead">Adjust real physiological parameters and watch how organs respond. Each simulation connects what you see to the biology behind it.</p>
+        </div>
+      </div>
+
+      <div class="sim-layout">
+        <div class="sim-sidebar">
+          <p class="sim-sidebar-label" data-i18n="sim.chooseOrgan">Choose an organ</p>
+          <div class="sim-organ-list" id="simOrganList">
+            <!-- rendered by JS -->
+          </div>
+          <div class="sim-sidebar-note">
+            <div class="sim-sidebar-note-icon" aria-hidden="true">💡</div>
+            <p id="simTipText"><strong data-i18n="sim.tipLabel">Tip:</strong> <span data-i18n="sim.tipText">Try extreme values to see how the body compensates. The explanations update live.</span></p>
+          </div>
+        </div>
+
+        <div class="sim-main">
+          <div class="sim-stage panel">
+            <div class="sim-stage-header">
+              <div>
+                <p class="sim-organ-system" id="simOrganSystem">Cardiovascular system</p>
+                <h2 class="sim-organ-title" id="simOrganTitle">Heart</h2>
+                <p class="sim-organ-desc" id="simOrganDesc">The heart pumps blood through the body. Adjust activity and see how heart rate, cardiac output, and oxygen delivery change.</p>
+              </div>
+              <div class="sim-live-badge"><span class="sim-live-dot"></span><span data-i18n="sim.live">Live simulation</span></div>
+            </div>
+
+            <div class="sim-visual-wrap">
+              <div class="sim-visual" id="simVisual">
+                <!-- SVG injected by JS -->
+              </div>
+              <div class="sim-readouts" id="simReadouts">
+                <!-- rendered by JS -->
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-controls-explain">
+            <div class="panel sim-controls-panel">
+              <div class="panel-header compact">
+                <div>
+                  <h3 class="panel-title" data-i18n="sim.controls">Controls</h3>
+                  <p class="panel-sub" data-i18n="sim.controlsSub">Adjust parameters to change the simulation.</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" id="simResetBtn" data-i18n="sim.reset">Reset</button>
+              </div>
+              <div class="sim-controls" id="simControls">
+                <!-- rendered by JS -->
+              </div>
+            </div>
+
+            <div class="panel sim-explain-panel">
+              <div class="panel-header compact">
+                <div>
+                  <h3 class="panel-title" data-i18n="sim.whatsHappening">What's happening</h3>
+                  <p class="panel-sub" data-i18n="sim.whatsHappeningSub">A live explanation tied to your settings.</p>
+                </div>
+                <span class="state-pill" id="simStatePill">Resting</span>
+              </div>
+              <div class="sim-explanation" id="simExplanation">
+                <!-- rendered by JS -->
+              </div>
+              <div class="sim-key-concepts">
+                <p class="sim-key-concepts-label" data-i18n="sim.keyConcepts">Key concepts</p>
+                <div class="concept-tags" id="simConceptTags"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TESTS ==================== -->
+    <section class="page" id="page-tests">
+      <div class="page-header">
+        <div>
+          <p class="eyebrow" data-i18n="tests.eyebrow">Practice with purpose</p>
+          <h1 class="page-title"><span data-i18n="tests.title1">Interactive</span> <span class="text-gradient" data-i18n="tests.title2">Test Engine</span></h1>
+          <p class="page-lead" data-i18n="tests.lead">Test your knowledge across Anatomy, Molecular Biology, and Chemistry. Get instant grading, clear explanations, and a topic breakdown that feeds your study plan.</p>
+        </div>
+      </div>
+
+      <div class="tests-layout">
+        <!-- Setup / filters -->
+        <div class="panel test-setup-panel" id="testSetupPanel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title" data-i18n="tests.buildTitle">Build your test</h2>
+              <p class="panel-sub" data-i18n="tests.buildSub">Choose a subject, topic, and difficulty. Your profile sets a smart default.</p>
+            </div>
+          </div>
+
+          <div class="test-setup-grid">
+            <div class="field">
+              <label class="field-label" for="testSubject" data-i18n="tests.subject">Subject</label>
+              <select class="field-select" id="testSubject">
+                <option value="all" data-i18n="tests.allSubjects">All subjects (mixed)</option>
+                <option value="anatomy" data-i18n="tests.anatomy">Biology: Anatomy</option>
+                <option value="molecular" data-i18n="tests.molecular">Biology: Molecular Biology</option>
+                <option value="chemistry" data-i18n="tests.chemistry">Chemistry</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="testDifficulty" data-i18n="tests.difficulty">Difficulty</label>
+              <select class="field-select" id="testDifficulty">
+                <option value="all" data-i18n="tests.allLevels">All levels</option>
+                <option value="easy" data-i18n="tests.easy">Easy — Foundations</option>
+                <option value="medium" data-i18n="tests.medium">Medium — Applied</option>
+                <option value="hard" data-i18n="tests.hard">Hard — Exam/Advanced</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="testCount" data-i18n="tests.count">Number of questions</label>
+              <select class="field-select" id="testCount">
+                <option value="5" data-i18n="tests.count5">5 questions (quick)</option>
+                <option value="8" selected data-i18n="tests.count8">8 questions</option>
+                <option value="10" data-i18n="tests.count10">10 questions (full)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="test-setup-meta">
+            <div class="test-setup-info" id="testSetupInfo">
+              <span class="info-dot"></span>
+              <span id="testSetupInfoText">8 questions available for this selection.</span>
+            </div>
+            <div class="test-setup-actions">
+              <label class="toggle-label" title="Simulate exam timing pressure">
+                <input type="checkbox" id="testTimedToggle">
+                <span class="toggle-ui"></span>
+                <span data-i18n="tests.timedMode">Timed mode</span>
+              </label>
+              <button class="btn btn-primary" id="startTestBtn" data-i18n="tests.start">Start test</button>
+            </div>
+          </div>
+
+          <div class="question-bank-preview">
+            <div class="qbp-header">
+              <h3 data-i18n="tests.bankPreview">Question bank preview</h3>
+              <span class="qbp-count" id="qbpCount">0 questions</span>
+            </div>
+            <p class="qbp-sub" id="qbpSub" data-i18n="tests.bankSub">A sample of questions matching your filters. Teachers can use this to review coverage.</p>
+            <div class="qbp-list" id="qbpList">
+              <!-- rendered by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Active test -->
+        <div class="panel test-active-panel hidden" id="testActivePanel">
+          <div class="test-active-header">
+            <div>
+              <p class="eyebrow" id="testActiveEyebrow" data-i18n="tests.inProgress">Test in progress</p>
+              <h2 class="panel-title" id="testActiveTitle">Mixed practice test</h2>
+            </div>
+            <div class="test-active-meta">
+              <div class="timer" id="testTimer" aria-live="polite">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <span id="testTimerText">--:--</span>
+              </div>
+              <div class="progress-pill"><span id="testProgressText">0 / 0 answered</span></div>
+            </div>
+          </div>
+          <div class="test-progress-bar">
+            <div class="test-progress-fill" id="testProgressFill" style="width:0%"></div>
+          </div>
+          <div class="test-questions" id="testQuestions">
+            <!-- rendered by JS -->
+          </div>
+          <div class="test-active-footer">
+            <p class="test-footer-note" id="testFooterNote" data-i18n="tests.footerNote">Answer all questions, then submit for instant grading.</p>
+            <div class="test-active-actions">
+              <button class="btn btn-ghost" id="cancelTestBtn" data-i18n="tests.cancel">Cancel</button>
+              <button class="btn btn-primary" id="submitTestBtn" data-i18n="tests.submit">Submit test</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div class="panel test-results-panel hidden" id="testResultsPanel">
+          <div class="results-hero">
+            <div class="results-score-ring">
+              <svg viewBox="0 0 120 120" class="score-ring-svg" aria-hidden="true">
+                <circle cx="60" cy="60" r="52" class="score-ring-bg"/>
+                <circle cx="60" cy="60" r="52" class="score-ring-fill" id="scoreRingFill"/>
+              </svg>
+              <div class="results-score-inner">
+                <div class="results-score-value" id="resultsScoreValue">0%</div>
+                <div class="results-score-label" data-i18n="tests.score">Score</div>
+              </div>
+            </div>
+            <div class="results-hero-body">
+              <p class="eyebrow" data-i18n="tests.results">Test results</p>
+              <h2 class="results-title" id="resultsTitle">Nice work!</h2>
+              <p class="results-summary" id="resultsSummary">You answered 0 out of 0 questions correctly.</p>
+              <div class="results-meta" id="resultsMeta"></div>
+              <div class="results-hero-actions">
+                <button class="btn btn-primary" id="resultsReviewBtn" data-i18n="tests.reviewAnswers">Review answers</button>
+                <button class="btn btn-ghost" id="resultsNewTestBtn" data-i18n="tests.newTest">New test</button>
+                <button class="btn btn-ghost" id="resultsPlanBtn" data-i18n="tests.updatePlan">Update my study plan</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="results-breakdown">
+            <h3 class="results-subheading" data-i18n="tests.topicBreakdown">Topic breakdown</h3>
+            <div class="results-breakdown-grid" id="resultsBreakdown">
+              <!-- rendered by JS -->
+            </div>
+          </div>
+
+          <div class="results-review" id="resultsReview">
+            <h3 class="results-subheading" data-i18n="tests.answerReview">Answer review & explanations</h3>
+            <div class="review-list" id="reviewList">
+              <!-- rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FORMULAS ==================== -->
+    <section class="page" id="page-formulas">
+      <div class="page-header">
+        <div>
+          <p class="eyebrow" data-i18n="form.eyebrow">Reference hub</p>
+          <h1 class="page-title"><span data-i18n="form.title1">Formulas &</span> <span class="text-gradient" data-i18n="form.title2">Equations</span></h1>
+          <p class="page-lead" data-i18n="form.lead">A searchable reference for the key formulas and equations in Chemistry and Biology. Each entry explains the variables, units, and when to use it.</p>
+        </div>
+        <div class="page-header-aside">
+          <div class="formula-count-badge" id="formulaCountBadge">0 formulas</div>
+        </div>
+      </div>
+
+      <div class="panel formulas-toolbar-panel">
+        <div class="formulas-toolbar">
+          <div class="search-input-wrap">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.6"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <input type="text" class="search-input" id="formulaSearch" data-i18n-placeholder="form.searchPlaceholder" placeholder="Search formulas, e.g. 'pH', 'cardiac', 'Hardy-Weinberg'..." aria-label="Search formulas">
+            <kbd class="search-kbd" id="searchKbd">/</kbd>
+          </div>
+          <div class="filter-chips" id="formulaFilters">
+            <button class="filter-chip active" data-filter="all" data-i18n="form.filterAll">All</button>
+            <button class="filter-chip" data-filter="chemistry" data-i18n="form.filterChem">Chemistry</button>
+            <button class="filter-chip" data-filter="biology" data-i18n="form.filterBio">Biology</button>
+            <button class="filter-chip" data-filter="anatomy" data-i18n="form.filterAnat">Anatomy/Physiology</button>
+            <button class="filter-chip" data-filter="molecular" data-i18n="form.filterMol">Molecular Biology</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="formulas-grid" id="formulasGrid">
+        <!-- rendered by JS -->
+      </div>
+      <div class="formulas-empty hidden" id="formulasEmpty">
+        <div class="empty-state">
+          <div class="empty-icon" aria-hidden="true">🔎</div>
+          <h3 data-i18n="form.emptyTitle">No formulas found</h3>
+          <p data-i18n="form.emptyDesc">Try a different search term or clear the filter.</p>
+          <button class="btn btn-ghost btn-sm" id="clearFormulaSearch" data-i18n="form.clear">Clear search</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== AI COACH ==================== -->
+    <section class="page" id="page-coach">
+      <div class="page-header">
+        <div>
+          <p class="eyebrow" data-i18n="coach.eyebrow">Personal guidance</p>
+          <h1 class="page-title"><span data-i18n="coach.title1">AI Learning</span> <span class="text-gradient" data-i18n="coach.title2">Coach</span></h1>
+          <p class="page-lead" data-i18n="coach.lead">See your current level, understand your weak spots, and follow a study plan built around your goals. Ask follow-up questions anytime.</p>
+        </div>
+        <div class="page-header-aside">
+          <button class="btn btn-primary" id="refreshPlanBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="vertical-align:-2px"><path d="M20 7v5h-5M4 17v-5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M20 12a8 8 0 0 0-13.66-5.66L4 9m0 3a8 8 0 0 0 13.66 5.66L20 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span data-i18n="coach.refresh">Refresh plan</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="coach-layout">
+        <div class="coach-left">
+          <!-- Level assessment -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" data-i18n="coach.assessTitle">Your level assessment</h2>
+                <p class="panel-sub" data-i18n="coach.assessSub">Based on your test performance across all topics.</p>
+              </div>
+              <div class="level-badge" id="coachLevelBadge">Beginner</div>
+            </div>
+            <div class="assessment-overview">
+              <div class="assessment-score">
+                <div class="assessment-score-num" id="coachOverall">0%</div>
+                <div class="assessment-score-label" data-i18n="coach.overallAccuracy">Overall accuracy</div>
+              </div>
+              <div class="assessment-bars" id="coachBars">
+                <!-- rendered by JS -->
+              </div>
+            </div>
+            <div class="assessment-insights" id="coachInsights">
+              <!-- rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Study plan -->
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title" data-i18n="coach.planTitle">Your personalized study plan</h2>
+                <p class="panel-sub" id="planSubtitle" data-i18n="coach.planSub">A structured roadmap tailored to your role and weak areas.</p>
+              </div>
+              <span class="plan-role-tag" id="planRoleTag">Student plan</span>
+            </div>
+            <div class="plan-timeline" id="planTimeline">
+              <!-- rendered by JS -->
+            </div>
+          </div>
+        </div>
+
+        <div class="coach-right">
+          <!-- Chat -->
+          <div class="panel coach-chat-panel">
+            <div class="panel-header compact">
+              <div class="coach-chat-title-wrap">
+                <div class="coach-avatar" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3a7 7 0 0 0-4 12.74V18l4-2 4 2v-2.26A7 7 0 0 0 12 3Z" stroke="currentColor" stroke-width="1.6"/><circle cx="9.5" cy="10" r="1" fill="currentColor"/><circle cx="14.5" cy="10" r="1" fill="currentColor"/></svg>
+                </div>
+                <div>
+                  <h2 class="panel-title" data-i18n="coach.chatTitle">Ask the Coach</h2>
+                  <p class="panel-sub" data-i18n="coach.chatSub">Ask about a missed question, a formula, or an organ simulation.</p>
+                </div>
+              </div>
+              <div class="coach-status"><span class="coach-status-dot"></span><span data-i18n="coach.ready">Ready</span></div>
+            </div>
+
+            <div class="chat-messages" id="chatMessages" aria-live="polite" aria-label="Coach conversation">
+              <!-- rendered by JS -->
+            </div>
+
+            <div class="chat-suggestions" id="chatSuggestions">
+              <!-- rendered by JS -->
+            </div>
+
+            <div class="chat-compose">
+              <textarea class="chat-input" id="chatInput" rows="2" data-i18n-placeholder="coach.chatPlaceholder" placeholder="Ask a question... (e.g., 'Why is the pulmonary vein oxygenated?')" aria-label="Ask the coach a question"></textarea>
+              <button class="btn btn-primary chat-send" id="chatSendBtn" aria-label="Send message">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+            <p class="chat-disclaimer" data-i18n="coach.disclaimer">The coach uses your test results and built-in subject knowledge to give guidance. For medical or clinical questions, consult a qualified professional.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== ROLE / ONBOARDING MODAL ==================== -->
+  <!-- ==========================================
+       ADMIN
+       ========================================== -->
+  <section class="page" id="page-admin">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow" data-i18n="admin.eyebrow">Management</p>
+        <h1 class="page-title"><span data-i18n="admin.title1">Admin</span> <span class="text-gradient" data-i18n="admin.title2">Panel</span></h1>
+        <p class="page-lead" data-i18n="admin.lead">Manage local user accounts, view learning progress, and maintain the demo platform. This data is stored locally in this browser.</p>
+      </div>
+    </div>
+    <div class="admin-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title" data-i18n="admin.usersTitle">Users</h2>
+            <p class="panel-sub" id="adminUsersSub" data-i18n="admin.usersSub">Registered accounts on this device.</p>
+          </div>
+          <span class="formula-count-badge" id="adminUserCount">0</span>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th data-i18n="admin.thName">Name</th>
+                <th data-i18n="admin.thEmail">Email</th>
+                <th data-i18n="admin.thRole">Role</th>
+                <th data-i18n="admin.thTests">Tests</th>
+                <th data-i18n="admin.thMastery">Mastery</th>
+                <th data-i18n="admin.thActions">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminUsersBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title" data-i18n="admin.accountTitle">Current account</h2>
+            <p class="panel-sub" data-i18n="admin.accountSub">Your signed-in account details.</p>
+          </div>
+        </div>
+        <div class="admin-account-card" id="adminAccountCard"></div>
+      </div>
+    </div>
+  </section>
+
+    <!-- AUTH MODAL -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal auth-modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <div class="modal-header">
+        <div class="modal-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <p class="eyebrow" data-i18n="auth.eyebrow">Your account</p>
+        <h2 class="modal-title" id="authModalTitle" data-i18n="auth.welcome">Welcome to ChemBio Lab</h2>
+        <p class="modal-sub" id="authModalSub" data-i18n="auth.sub">Sign in to save your progress, or create an account. You can also continue as a guest.</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-tab="signin" id="authTabSignIn" data-i18n="auth.signIn">Sign in</button>
+        <button class="auth-tab" data-auth-tab="signup" id="authTabSignUp" data-i18n="auth.signUp">Sign up</button>
+      </div>
+
+      <form class="auth-form" id="signInForm" novalidate>
+        <label class="field-label" for="signInEmail" data-i18n="auth.email">Email</label>
+        <input class="field-input" id="signInEmail" type="email" autocomplete="email" placeholder="you@example.com">
+        <label class="field-label" for="signInPassword" data-i18n="auth.password">Password</label>
+        <input class="field-input" id="signInPassword" type="password" autocomplete="current-password" placeholder="••••••••">
+        <p class="auth-error" id="signInError" aria-live="polite"></p>
+        <button type="submit" class="btn btn-primary auth-submit" data-i18n="auth.signInBtn">Sign in</button>
+      </form>
+
+      <form class="auth-form" id="signUpForm" style="display:none;" novalidate>
+        <label class="field-label" for="signUpName" data-i18n="auth.name">Full name</label>
+        <input class="field-input" id="signUpName" type="text" autocomplete="name" placeholder="Your name">
+        <label class="field-label" for="signUpEmail" data-i18n="auth.email">Email</label>
+        <input class="field-input" id="signUpEmail" type="email" autocomplete="email" placeholder="you@example.com">
+        <label class="field-label" for="signUpPassword" data-i18n="auth.password">Password</label>
+        <input class="field-input" id="signUpPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters">
+        <label class="field-label" for="signUpRole" data-i18n="auth.profile">Learning profile</label>
+        <select class="field-select" id="signUpRole">
+          <option value="student" data-i18n="role.student">Student</option>
+          <option value="applicant" data-i18n="role.applicant">Exam Applicant</option>
+          <option value="teacher" data-i18n="role.teacher">Teacher</option>
+        </select>
+        <p class="auth-error" id="signUpError" aria-live="polite"></p>
+        <button type="submit" class="btn btn-primary auth-submit" data-i18n="auth.signUpBtn">Create account</button>
+      </form>
+
+      <div class="auth-divider"><span data-i18n="auth.or">or</span></div>
+      <button class="btn btn-ghost auth-guest-btn" id="continueGuestBtn" data-i18n="auth.guest">Continue as guest</button>
+      <p class="modal-footer-note" data-i18n="auth.note">Demo auth: accounts are stored locally in this browser (no real server). Admin: admin@chembio.local / admin123</p>
+    </div>
+  </div>
+
+<div class="modal-overlay" id="roleModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="roleModalTitle">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow" data-i18n="role.eyebrow">Personalize your experience</p>
+          <h2 class="modal-title" id="roleModalTitle" data-i18n="role.title">Who is learning today?</h2>
+          <p class="modal-sub" data-i18n="role.sub">Choose your profile. The platform will adapt its tone, recommendations, and question difficulty for you. You can switch anytime.</p>
+        </div>
+      </div>
+      <div class="role-cards" id="roleCards">
+        <button class="role-card" data-role="student">
+          <div class="role-card-icon role-card-icon--teal" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 3 2 8l10 5 10-5-10-5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 10v5c0 0 2.5 2 6 2s6-2 6-2v-5" stroke="currentColor" stroke-width="1.6"/></svg>
+          </div>
+          <div class="role-card-badge">მოსწავლე</div>
+          <h3 data-i18n="role.student">Student</h3>
+          <p data-i18n="role.studentDesc">Visual, intuitive explanations and guided practice to build strong foundations.</p>
+          <ul class="role-card-points">
+            <li><span class="check-dot"></span><span data-i18n="role.studentP1">Step-by-step explanations</span></li>
+            <li><span class="check-dot"></span><span data-i18n="role.studentP2">Foundational practice questions</span></li>
+            <li><span class="check-dot"></span><span data-i18n="role.studentP3">Learn by exploring simulations</span></li>
+          </ul>
+          <span class="role-card-select"><span data-i18n="role.chooseStudent">Choose Student</span> <span aria-hidden="true">→</span></span>
+        </button>
+        <button class="role-card" data-role="applicant">
+          <div class="role-card-icon role-card-icon--violet" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2 14.5 7.5 20 8.3l-4 4.1.9 5.6-4.9-2.7L7.1 18l.9-5.6-4-4.1 5.5-.8L12 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="role-card-badge">აბიტურიენტი</div>
+          <h3 data-i18n="role.applicant">Exam Applicant</h3>
+          <p data-i18n="role.applicantDesc">Intensive prep, exam-style practice, and focused tracking to master every topic.</p>
+          <ul class="role-card-points">
+            <li><span class="check-dot"></span><span data-i18n="role.applicantP1">Harder, exam-style questions</span></li>
+            <li><span class="check-dot"></span><span data-i18n="role.applicantP2">Timed practice mode</span></li>
+            <li><span class="check-dot"></span><span data-i18n="role.applicantP3">Weak-spot driven study plan</span></li>
+          </ul>
+          <span class="role-card-select"><span data-i18n="role.chooseApplicant">Choose Applicant</span> <span aria-hidden="true">→</span></span>
+        </button>
+        <button class="role-card" data-role="teacher">
+          <div class="role-card-icon role-card-icon--amber" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M17 21v-1a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M23 21v-1a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <div class="role-card-badge">მასწავლებელი</div>
+          <h3 data-i18n="role.teacher">Teacher</h3>
+          <p data-i18n="role.teacherDesc">Ready-to-use question banks, difficulty filters, and class readiness insights.</p>
+          <ul class="role-card-points">
+            <li><span class="check-dot"></span><span data-i18n="role.teacherP1">Browse & filter question bank</span></li>
+            <li><span class="check-dot"></span><span data-i18n="role.teacherP2">Difficulty and topic coverage</span></li>
+            <li><span class="check-dot"></span><span data-i18n="role.teacherP3">Lesson-ready explanations</span></li>
+          </ul>
+          <span class="role-card-select"><span data-i18n="role.chooseTeacher">Choose Teacher</span> <span aria-hidden="true">→</span></span>
+        </button>
+      </div>
+      <div class="modal-footer">
+        <p class="modal-footer-note" data-i18n="role.footerNote">Your profile and progress are saved locally in this browser.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic confirm/info toast area -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <footer class="app-footer">
+    <p><span class="footer-brand">ChemBio Lab</span> — <span data-i18n="footer.tagline">an interactive learning space for Chemistry & Biology.</span></p>
+    <p class="footer-note" data-i18n="footer.note">Built for learning. Simulations are simplified models for educational purposes.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
