@@ -2295,3 +2295,8 @@ html[data-theme="dark"] .chat-messages { background: #141A22; }
   .pricing-grid { grid-template-columns: 1fr; padding: 0 18px 8px; }
   .pricing-card { padding: 24px 20px; }
 }
+
+/* Detailed step-by-step organ explanations */
+.sim-steps { margin: 8px 0 2px; padding-left: 20px; display: grid; gap: 7px; }
+.sim-steps li { font-size: 13px; line-height: 1.6; color: var(--ink-muted); padding-left: 2px; }
+.sim-steps li::marker { color: var(--teal); font-weight: 800; }

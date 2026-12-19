@@ -1339,8 +1339,216 @@ const ORGAN_SIM_LIBRARY = [
   G("joints","Joints","🔗","Musculoskeletal system","სახსრები","ჩონჩხ-კუნთოვანი სისტემა","Joints connect bones and allow movement while providing stability.","Ligaments, cartilage, and synovial fluid reduce friction and absorb shock.",["movement", "load"],[["Joint mobility", "%", 68, 0.55, 0.2, 0, 100, "low"], ["Stability", "%", 76, 0.2, 0.35, 0, 100, "low"], ["Synovial lubrication", "%", 72, 0.2, 0.4, 0, 100, "low"], ["Joint stress", "%", 34, 0.5, 0.35, 0, 100, "high"]],["Stiff joint", "Balanced joint", "Highly mobile joint"],["შეზღუდული სახსარი", "დაბალანსებული სახსარი", "მოძრავი სახსარი"],"high"),
 ];
 
+/* ============================================
+   PER-ORGAN DETAIL: unique controls, mechanisms, visuals
+   cl = [control1 EN, control1 KA, control2 EN, control2 KA]
+   cv = [default1, default2]
+   v  = visual family, n = variant within family
+   steps = 3 mechanism steps [EN, KA]
+   ============================================ */
+const ORGAN_DETAIL = {
+  brain: { cl:['Task difficulty','დავალების სირთულე','Oxygen supply','ჟანგბადის მიწოდება'], cv:[45,85], v:'neural', n:0, steps:[
+    ['Harder tasks recruit more cortical networks, so neurons fire more often and consume more ATP.','მძიმე დავალება რთავს მეტ ნერვულ ქსელს: ნეირონები უფრო ხშირად ისვრიან და მეტ ATP-ს მოიხმარენ.'],
+    ['Astrocytes and blood vessels match local blood flow to active regions, delivering oxygen and glucose.','ასტროციტები და სისხლძარღვები აქტიურ უბნებს მეტ სისხლს აწვდიან — ჟანგბადს და გლუკოზას.'],
+    ['Neural output rises with difficulty but drops when oxygen falls, because ATP production becomes limited.','გამოყოფა იზრდება სირთულესთან ერთად, მაგრამ ჟანგბადის ნაკლებობისას ATP წარმოება შეფერხდება.']]},
+  'spinal-cord': { cl:['Stimulus intensity','სტიმულის ძალა','Pathway integrity','გზების მთლიანობა'], cv:[50,88], v:'neural', n:1, steps:[
+    ['A sensory neuron enters the dorsal horn and synapses with an interneuron in the reflex arc.','გრძნობითი ნეირონი ზურგის ტვინის უკანა რქაში შედის და რეფლექსის რკალში შუალედურ უჯრედს უერთდება.'],
+    ['Stronger stimuli raise firing frequency, while damage to the pathway weakens transmission.','ძლიერი სტიმული ზრდის გატარების სიხშირეს; გზის დაზიანება სიგნალს ასუსტებს.'],
+    ['The motor neuron exits the ventral horn and contracts the muscle before the brain registers pain.','მოძრავი ნეირონი წინა რქიდან გამოდის და კუნთს აკუმშვს, სანამ ტვინი ტკივილს აღიქვამს.']]},
+  nerves: { cl:['Stimulus strength','სტიმულის ძალა','Myelination','მიელინიზაცია'], cv:[55,80], v:'neural', n:2, steps:[
+    ['A stimulus opens ion channels, producing a depolarization that travels as an action potential.','სტიმული ხსნის იონურ არხებს და წარმოიქმნება დეპოლარიზაცია — მოქმედების პოტენციალი.'],
+    ['Myelin insulates the axon, so the impulse jumps between nodes of Ranvier and travels faster.','მიელინი აქსონს აიზოლირებს: იმპულსი რანვიეს კვანძებს შორის „ხტომით“ გადაადგილდება.'],
+    ['Firing frequency encodes stimulus strength; a stronger stimulus means more impulses per second.','გატარების სიხშირე სტიმულის ძალას ასახავს: ძლიერი სტიმული = მეტი იმპულსი წამში.']]},
+  smell: { cl:['Odor concentration','სუნის კონცენტრაცია','Nasal airflow','ცხვირის ნაკადი'], cv:[50,70], v:'sense', n:0, steps:[
+    ['Airflow carries odor molecules into the nasal cavity and up to the olfactory epithelium.','ჰაერის ნაკადი სუნის მოლეკულებს ცხვირის ღრუში და ყნოსვით ეპითელუმში ატანს.'],
+    ['Odorants bind receptors; more molecules activate more receptors and strengthen the signal.','სუნის მოლეკულები რეცეპტორებს უკავშირდებიან: მეტი მოლეკულა = ძლიერი სიგნალი.'],
+    ['Signals travel through the olfactory nerve to the brain, where adaptation reduces continued sensing.','სიგნალი ყნოსვითი ნერვით ტვინში მიდის; ადაპტაცია ხანგრძლივ შეგრძნებას ასუსტებს.']]},
+  taste: { cl:['Tastant concentration','გემოს ნივთიერების კონცენტრაცია','Saliva mixing','ნერწყვის შერევა'], cv:[55,72], v:'sense', n:1, steps:[
+    ['Food molecules dissolve in saliva before they can reach the taste receptors.','საკვების მოლეკულები ჯერ ნერწყვში იხსნებიან და მხოლოდ შემდეგ აღწევენ რეცეპტორებს.'],
+    ['Sweet, sour, salty, bitter and umami receptor cells respond to different chemical shapes.','ტკბილი, მჟავე, მარილიანი, მწარე და უმამი რეცეპტორები სხვადასხვა ქიმიურ ფორმას ამოიცნობენ.'],
+    ['Stronger solutions activate more taste buds; prolonged exposure causes adaptation.','უფრო კონცენტრირებული ხსნარი მეტ გემოს კვირტს ააქტიურებს; ხანგრძლივობა ადაპტაციას იწვევს.']]},
+  arteries: { cl:['Cardiac output demand','გულის გამოყოფის მოთხოვნა','Wall pressure','კედლის წნევა'], cv:[45,88], v:'vessel', n:0, steps:[
+    ['The left ventricle ejects blood into elastic arteries at high pressure with each beat.','მარცხენა პარკუჭი ყოველ დარტყმაზე სისხლს მაღალი წნევით არტერიებში აგდებს.'],
+    ['Elastic walls stretch during systole and recoil during diastole, smoothing the pulsatile flow.','ელასტიური კედლები სისტოლაში იჭიმება და დიასტოლაში უბრუნდება — ნაკადი გლუვდება.'],
+    ['Higher output raises pressure and wall stress; chronic high pressure stiffens the arteries.','მეტი გამოყოფა ზრდის წნევას და კედლის სტრესს; მუდმივი მაღალი წნევა არტერიებს ამკვრივებს.']]},
+  veins: { cl:['Muscle pump activity','კუნთის ტუმბოს აქტივობა','Venous return pressure','ვენური დაბრუნების წნევა'], cv:[50,70], v:'vessel', n:1, steps:[
+    ['Veins carry blood back to the heart at low pressure through larger, thinner-walled channels.','ვენები სისხლს გულში დაბალი წნევით აბრუნებენ ფართო, თხელკედლიანი არხებით.'],
+    ['Contracting skeletal muscles squeeze veins; one-way valves stop blood from flowing backward.','კუნთების შეკუმშვა ვენებს აჭყლეტს; ცალმხრივი სარქვლები უკუდინებას უშლის.'],
+    ['Prolonged standing weakens the pump, so blood pools and venous return falls.','ხანგრძლივი დგომა ტუმბოს ასუსტებს: სისხლი გროვდება და დაბრუნება მცირდება.']]},
+  capillaries: { cl:['Oxygen gradient','ჟანგბადის გრადიენტი','Nutrient concentration','საკვები ნივთიერების კონცენტრაცია'], cv:[75,70], v:'vessel', n:2, steps:[
+    ['Capillaries are only one cell thick, so gases and nutrients diffuse across a tiny distance.','კაპილარები ერთუჯრედიანია: აირები და საკვები მცირე მანძილზე დიფუნდირდება.'],
+    ['Oxygen leaves blood for tissues while carbon dioxide and wastes move in the opposite direction.','ჟანგბადი სისხლიდან ქსოვილში გადადის, CO₂ და ნარჩენები — საპირისპიროდ.'],
+    ['Steeper gradients and slower flow give more time for exchange before blood leaves the bed.','უფრო დიდი გრადიენტი და ნელი ნაკადი გაცვლას მეტ დროს აძლევს.']]},
+  spleen: { cl:['Pathogen load','პათოგენების რაოდენობა','Splenic blood flow','ელენთის სისხლის ნაკადი'], cv:[45,80], v:'lymph', n:0, steps:[
+    ['Blood enters the red pulp, where macrophages remove old or damaged red cells.','სისხლი წითელ რბილობაში შედის, სადაც მაკროფაგები ძველ წითელ უჯრედებს შლიან.'],
+    ['In the white pulp, lymphocytes sample antigens and start an immune response if needed.','თეთრ რბილობაში ლიმფოციტები ანტიგენებს „ამოწმებენ“ და საჭიროებისას იმუნურ პასუხს იწყებენ.'],
+    ['More flow and more pathogens raise filtration work and antibody production.','მეტი ნაკადი და პათოგენი ზრდის ფილტრაციას და ანტისხეულების გამოყოფას.']]},
+  thymus: { cl:['T-cell precursor supply','T-უჯრედების წინამორბედები','Selection signal','შერჩევის სიგნალი'], cv:[70,60], v:'lymph', n:1, steps:[
+    ['Immature T cells arrive from the bone marrow and develop inside the thymic cortex.','მოუმწიფებელი T-უჯრედები ძვლის ტვინიდან მოდიან და თიმუსის ქერქში ვითარდებიან.'],
+    ['Cells that recognize self-antigens too strongly are removed; useful cells survive selection.','რომლებიც საკუთარ ანტიგენებს ძლიერ ამოიცნობენ, იხსნებიან; სასარგებლოები შერჩევას გადიან.'],
+    ['Mature, self-tolerant T cells leave to patrol the body for infection.','მომწიფებული, თვითტოლერანტული T-უჯრედები გამოდიან და ინფექციას ეძებენ.']]},
+  'lymph-nodes': { cl:['Antigen load','ანტიგენების რაოდენობა','Lymph flow','ლიმფის ნაკადი'], cv:[45,70], v:'lymph', n:2, steps:[
+    ['Lymph enters through afferent vessels and slows down in the sinuses of the node.','ლიმფი შემომყვანი ჭურჭლით შედის და კვანძის სინუსებში ნელდება.'],
+    ['Macrophages trap antigens while B and T lymphocytes gather in separate zones.','მაკროფაგები ანტიგენებს იჭერენ, B და T ლიმფოციტები კი ცალკე ზონებში გროვდებიან.'],
+    ['Stronger antigen load activates more lymphocytes, which can make the node swell.','მეტი ანტიგენი ააქტიურებს მეტ ლიმფოციტს — კვანძი შეიძლება გაიზარდოს.']]},
+  'lymphatic-vessels': { cl:['Muscle movement','კუნთის მოძრაობა','Tissue fluid load','ქსოვილის სითხის დატვირთვა'], cv:[55,70], v:'lymph', n:3, steps:[
+    ['Excess fluid and proteins leave tissues and enter blind-ended lymphatic capillaries.','ჭარბი სითხე და ცილები ქსოვილიდან ბრმაბოლოიან ლიმფურ კაპილარებში გადადის.'],
+    ['One-way valves and nearby muscle contractions push lymph toward the thoracic duct.','ცალმხრივი სარქვლები და კუნთების შეკუმშვა ლიმფს გულმკერდის სადინრისკენ ამოძრავებს.'],
+    ['More tissue fluid raises drainage demand; poor movement allows congestion and swelling.','მეტი სითხე ზრდის დრენაჟის მოთხოვნას; მოძრაობის ნაკლებობა შეგუბებას იწვევს.']]},
+  'bone-marrow': { cl:['Blood cell demand','სისხლის უჯრედების მოთხოვნა','Nutrient supply','საკვები ნივთიერებები'], cv:[55,72], v:'lymph', n:4, steps:[
+    ['Hematopoietic stem cells in red marrow divide to replace blood cells throughout life.','წითელ ტვინში ჰემატოპოეზური ღეროვანი უჯრედები მუდმივად იყოფიან.'],
+    ['Hormones such as erythropoietin steer cells toward red cells when oxygen is low.','ერითროპოეტინი და სხვა ჰორმონები უჯრედებს წითელი რიგისკენ მიმართავენ, როცა ჟანგბადი მცირეა.'],
+    ['High demand speeds production; poor nutrition limits how many cells can be made.','მაღალი მოთხოვნა აჩქარებს წარმოებას; ცუდი კვება ზღუდავს უჯრედების რაოდენობას.']]},
+  'nasal-cavity': { cl:['Airflow','ჰაერის ნაკადი','Ambient temperature','გარემოს ტემპერატურა'], cv:[70,50], v:'airway', n:0, steps:[
+    ['Turbinates create turbulence, giving air more contact time with the warm moist lining.','ცხვირის ჭურჭელი ჰაერს ატრიალებს: მეტი კონტაქტი = უკეთესი გათბობა და დატენიანება.'],
+    ['Mucus traps dust and microbes, while cilia sweep the film toward the throat.','ლორწო მტვერს და მიკრობებს იჭერს; წამწამები მას ყელისკენ ატანს.'],
+    ['Cold dry air increases the work of conditioning and can dry the mucosa.','ცივი მშრალი ჰაერი ართულებს მომზადებას და ლორწოვანს აშრობს.']]},
+  pharynx: { cl:['Swallow effort','ყლაპვის ძალისხმევა','Airway openness','სასუნთქი გზების გამართულობა'], cv:[60,78], v:'airway', n:1, steps:[
+    ['The pharynx is a shared passage: air goes to the larynx, food to the esophagus.','ხახა საერთო გზაა: ჰაერი ხორხში მიდის, საკვები — საყლაპავში.'],
+    ['During swallowing the soft palate lifts and the epiglottis folds over the airway.','ყლაპვისას რბილი სასწორი იწევა, ეპიგლოტისი კი სასუნთქ გზას ფარავს.'],
+    ['Poor coordination lets food approach the airway, raising aspiration risk.','კოორდინაციის დარღვევისას საკვები სასუნთქ გზას უახლოვდება — იზრდება ასპირაციის რისკი.']]},
+  larynx: { cl:['Airflow','ჰაერის ნაკადი','Vocal effort','ხმის ძალისხმევა'], cv:[70,50], v:'airway', n:2, steps:[
+    ['Air pressure from the lungs sets the vocal folds vibrating in the larynx.','ფილტვებიდან მომავალი ჰაერის წნევა ხმის იოგებს არყევს.'],
+    ['Muscle tension changes fold length and thickness, which sets the pitch of the voice.','კუნთების დაჭიმულობა ცვლის იოგების სიგრძეს და სისქეს — ეს განსაზღვრავს ხმის სიმაღლეს.'],
+    ['The epiglottis closes during swallowing to protect the airway from food.','ყლაპვისას ეპიგლოტისი იკეტება და საკვებს სასუნთქი გზისგან იცავს.']]},
+  trachea: { cl:['Airflow','ჰაერის ნაკადი','Mucus irritation','ლორწოს გაღიზიანება'], cv:[72,40], v:'airway', n:3, steps:[
+    ['C-shaped cartilage rings keep the trachea open as air moves toward the bronchi.','C-ფორმის ხრტილის რგოლები ტრაქეას ღიად ინახავენ, სანამ ჰაერი ბრონქებში გადადის.'],
+    ['Goblet cells make mucus that traps particles; cilia sweep it upward like an escalator.','ლორწოს უჯრედები ნაწილაკებს იჭერენ; წამწამები ლორწოს ზემოთ, ყელისკენ ატანს.'],
+    ['Irritation increases mucus and coughing, which helps clear the airway.','გაღიზიანება ზრდის ლორწოს და ხველას — ეს გზის გაწმენდას ეხმარება.']]},
+  bronchi: { cl:['Ventilation demand','ვენტილაციის მოთხოვნა','Airway diameter','სასუნთქი გზის დიამეტრი'], cv:[55,80], v:'airway', n:4, steps:[
+    ['The trachea splits into left and right bronchi, each entering a lung.','ტრაქეა მარცხენა და მარჯვენა ბრონქებად იყოფა — თითოეული ფილტვში შედის.'],
+    ['Smooth muscle adjusts bronchial diameter: wider means less resistance and more airflow.','გლუვი კუნთი არეგულირებს დიამეტრს: უფრო ფართო = ნაკლები წინაღობა და მეტი ჰაერი.'],
+    ['Higher ventilation demand needs open airways; narrowing raises the work of breathing.','მეტი ვენტილაცია ღია გზებს საჭიროებს; შევიწროება სუნთქვას ართულებს.']]},
+  bronchioles: { cl:['Airflow demand','ჰაერის მოთხოვნა','Oxygen need','ჟანგბადის საჭიროება'], cv:[60,75], v:'airway', n:5, steps:[
+    ['Bronchioles branch repeatedly and end in clusters of alveoli.','ბრონქიოლები მრავალჯერ იტოტება და ალვეოლების გროვებით მთავრდება.'],
+    ['Their smooth muscle directs air toward alveoli with the best ventilation and perfusion.','მათი გლუვი კუნთი ჰაერს იმ ალვეოლებში მიმართავს, სადაც ვენტილაცია და პერფუზია კარგია.'],
+    ['Greater oxygen need increases flow; constriction limits ventilation to those regions.','ჟანგბადის მეტი საჭიროება ნაკადს ზრდის; შეკუმშვა ვენტილაციას ზღუდავს.']]},
+  diaphragm: { cl:['Breathing effort','სუნთქვის ძალისხმევა','Lung load','ფილტვების დატვირთვა'], cv:[50,60], v:'airway', n:6, steps:[
+    ['The diaphragm contracts and flattens, enlarging the chest cavity for inhalation.','დიაფრაგმა იკუმშება და ბრტყელდება — გულმკერდის ღრუ ფართოვდება ჩასუნთქვისას.'],
+    ['Thoracic pressure falls below atmospheric pressure, so air flows into the lungs.','გულმკერდის წნევა ატმოსფერულზე დაბალი ხდება და ჰაერი ფილტვებში შედის.'],
+    ['Relaxation allows passive exhalation; heavier loads need stronger, faster contractions.','მოდუნება პასიურ ამოსუნთქვას იძლევა; მეტი დატვირთვა ძლიერ და ხშირ შეკუმშვას მოითხოვს.']]},
+  mouth: { cl:['Chewing force','ღეჭვის ძალა','Saliva enzyme','ნერწყვის ფერმენტი'], cv:[60,70], v:'digest', n:0, steps:[
+    ['Teeth cut and grind food, increasing the surface area available to enzymes.','კბილები საკვებს ჭრიან და ფქვიან — იზრდება ფერმენტებისთვის ხელმისაწვდომი ზედაპირი.'],
+    ['Saliva moistens the bolus and salivary amylase starts breaking starch into sugars.','ნერწყვი ლუკმას ატენიანებს და ამილაზა სახამებელს შაქრებად იწყებს დაშლას.'],
+    ['The tongue shapes the bolus and pushes it to the pharynx for swallowing.','ენა ლუკმას აყალიბებს და ყლაპვისთვის ხახაში აგდებს.']]},
+  'salivary-glands': { cl:['Taste stimulus','გემოს სტიმული','Food nutrients','საკვები ნივთიერებები'], cv:[55,70], v:'digest', n:1, steps:[
+    ['Parotid, submandibular and sublingual glands secrete saliva into the mouth.','ყბისშორისი, ყბისქვეშა და ენისქვეშა ჯირკვლები ნერწყვს პირში გამოყოფენ.'],
+    ['Saliva contains amylase, mucus and antibodies that start digestion and protect tissues.','ნერწყვი შეიცავს ამილაზას, ლორწოს და ანტისხეულებს — იწყებს მონელებას და იცავს ქსოვილს.'],
+    ['Stronger taste or chewing raises secretion; dehydration reduces saliva flow.','ძლიერი გემო ან ღეჭვა გამოყოფას ზრდის; დეჰიდრატაცია ნერწყვს ამცირებს.']]},
+  esophagus: { cl:['Bolus size','ლუკმის ზომა','Peristaltic wave','პერისტალტური ტალღა'], cv:[55,70], v:'digest', n:2, steps:[
+    ['The swallowed bolus enters the esophagus behind the epiglottis.','გადაყლაპული ლუკმა ეპიგლოტისის უკან საყლაპავში შედის.'],
+    ['Circular muscle contracts behind the bolus and relaxes ahead, pushing it downward.','წრიული კუნთი ლუკმის უკან იკუმშება, წინ კი მოდუნდება — ლუკმა ქვემოთ მიდის.'],
+    ['The lower sphincter opens briefly, then closes to prevent stomach contents from refluxing.','ქვედა სფინქტერი მცირე ხნით იხსნება, შემდეგ იკეტება და რეფლუქსს უშლის.']]},
+  'small-intestine': { cl:['Nutrient load','საკვების დატვირთვა','Enzyme activity','ფერმენტული აქტივობა'], cv:[60,75], v:'digest', n:3, steps:[
+    ['Chyme from the stomach mixes with bile and pancreatic enzymes in the duodenum.','კუჭიდან მოსული ქიმუსი თორმეტგოჯაში ნაღველს და პანკრეასის ფერმენტებს ერევა.'],
+    ['Villi and microvilli hugely increase surface area for absorbing sugars, amino acids and fats.','ღირს წარმონაქცევები და მიკროღირსები ზრდიან ზედაპირს შაქრების, ამინომჟავების და ცხიმების ათვისებისთვის.'],
+    ['Segmental contractions mix contents while slow waves move them toward the colon.','სეგმენტური შეკუმშვა შიგთავსს ურევს, ნელი ტალღები კი მსხვილი ნაწლავისკენ ატანს.']]},
+  'large-intestine': { cl:['Fluid load','სითხის დატვირთვა','Fiber intake','ბოჭკოს მიღება'], cv:[65,60], v:'digest', n:4, steps:[
+    ['The colon reclaims water and electrolytes from the remaining liquid residue.','მსხვილი ნაწლავი დარჩენილი სითხიდან წყალს და ელექტროლიტებს იბრუნებს.'],
+    ['Gut bacteria ferment fiber into short-chain fatty acids that feed colon cells.','ნაწლავის ბაქტერიები ბოჭკოს აფერმენტირებენ მოკლეჯაჭვიან ცხიმოვან მჟავებად, რომლებიც კვებავენ უჯრედებს.'],
+    ['Slower transit means more water removal; fiber speeds transit and softens stool.','ნელი გადაადგილება მეტ წყალს აშორებს; ბოჭკო აჩქარებს გადაადგილებას და არბილებს განავალს.']]},
+  rectum: { cl:['Fecal volume','განავლის მოცულობა','Stretch stimulus','გაჭიმვის სტიმული'], cv:[55,60], v:'digest', n:5, steps:[
+    ['The rectum stores feces until elimination is convenient.','სწორი ნაწლავი განავალს ინახავს, სანამ გამოყოფა შესაძლებელი იქნება.'],
+    ['Wall stretch receptors signal fullness and create the urge to defecate.','კედლის გაჭიმვის რეცეპტორები სისრულეს აღნიშნავენ და გამოყოფის სურვილს იწვევენ.'],
+    ['The internal sphincter relaxes automatically; the external sphincter allows voluntary control.','შიგნითა სფინქტერი ავტომატურად მოდუნდება; გარეთა სფინქტერი ნებაყოფლობით კონტროლს იძლევა.']]},
+  anus: { cl:['Rectal urge','სწორი ნაწლავის სურვილი','Bolus pressure','ლუკმის წნევა'], cv:[55,60], v:'digest', n:6, steps:[
+    ['The anal canal has an internal involuntary and an external voluntary sphincter.','ანუსის არხს აქვს შიგნითა უნებაყოფლობითი და გარეთა ნებაყოფლობითი სფინქტერი.'],
+    ['Rectal pressure triggers the gastrocolic reflex and relaxation of the internal sphincter.','წნევა იწვევს კუჭ-მსხვილი ნაწლავის რეფლექსს და შიგნითა სფინქტერის მოდუნებას.'],
+    ['The external sphincter decides when release happens; higher pressure makes control harder.','გარეთა სფინქტერი წყვეტს გამოყოფის დროს; მაღალი წნევა კონტროლს ართულებს.']]},
+  gallbladder: { cl:['Dietary fat','საკვები ცხიმი','CCK hormone','CCK ჰორმონი'], cv:[45,60], v:'digest', n:7, steps:[
+    ['The liver makes bile continuously; the gallbladder stores and concentrates it.','ღვიძლი ნაღველს მუდმივად გამოიმუშავებს; ნაღვლის ბუშტი მას ინახავს და აკონცენტრირებს.'],
+    ['Fat in the duodenum triggers CCK, which contracts the gallbladder and relaxes the duct.','თორმეტგოჯაში ცხიმი იწვევს CCK-ს: ბუშტი იკუმშება, სადინარი იხსნება.'],
+    ['Bile emulsifies fat into small droplets so pancreatic lipase can digest it efficiently.','ნაღველი ცხიმს წვრილ წვეთებად ემულსირებს, რომ ლიპაზამ ეფექტურად დაშალოს.']]},
+  mesentery: { cl:['Intestinal blood supply','ნაწლავების სისხლმომარაგება','Bowel movement','ნაწლავების მოძრაობა'], cv:[72,60], v:'digest', n:8, steps:[
+    ['The mesentery attaches the bowel to the back wall and carries its vessels and nerves.','მეზენტერიუმი ნაწლავებს უკანა კედელთან ამაგრებს და მათ ჭურჭლებს ატარებს.'],
+    ['Its fan-like folds let the intestines move while keeping blood and lymph drainage connected.','მისი ვენტილატორისებრი ნაკეცები ნაწლავებს მოძრაობის საშუალებას აძლევს, სისხლის და ლიმფის კავშირს კი ინარჩუნებს.'],
+    ['Better perfusion supports absorption; strong movement tests the structural support.','უკეთესი პერფუზია ათვისებას ეხმარება; ძლიერი მოძრაობა სტრუქტურას ამოწმებს.']]},
+  ureters: { cl:['Urine output','შარდის გამოყოფა','Peristaltic activity','პერისტალტური აქტივობა'], cv:[60,70], v:'urinary', n:0, steps:[
+    ['Urine leaves each kidney through a ureter, a narrow muscular tube.','შარდი თითოეული თირკმელიდან ვიწრო კუნთოვანი შარდსაწვევით გამოდის.'],
+    ['Smooth-muscle waves push urine downward, even against gravity.','გლუვი კუნთის ტალღები შარდს ქვემოთ ამოძრავებს — გრავიტაციის წინააღმდეგაც კი.'],
+    ['The angled entry into the bladder acts as a valve that limits backflow.','ბუშტში დახრილი შესასვლელი სარქვლის როლს ასრულებს და უკუდინებას ზღუდავს.']]},
+  bladder: { cl:['Urine volume','შარდის მოცულობა','Stretch stimulus','გაჭიმვის სტიმული'], cv:[55,60], v:'urinary', n:1, steps:[
+    ['The detrusor muscle relaxes so the bladder can store urine at low pressure.','დეტრუზორი მოდუნდება, რათა ბუშტმა შარდი დაბალი წნევით ინახოს.'],
+    ['As volume rises, stretch receptors in the wall send signals to the spinal cord.','მოცულობის ზრდასთან ერთად კედლის რეცეპტორები სიგნალს ზურგის ტვინში აგზავნიან.'],
+    ['Voiding occurs when the detrusor contracts and the sphincters relax together.','გამოყოფა ხდება, როცა დეტრუზორი იკუმშება და სფინქტერები ერთდროულად მოდუნდებიან.']]},
+  urethra: { cl:['Bladder pressure','ბუშტის წნევა','Sphincter relaxation','სფინქტერის მოდუნება'], cv:[60,55], v:'urinary', n:2, steps:[
+    ['The urethra is the final channel from the bladder to the outside of the body.','შარდსადენი ბუშტიდან გარეთ გამავალი ბოლო არხია.'],
+    ['Internal and external sphincters keep it closed until voiding is appropriate.','შიგნითა და გარეთა სფინქტერები არხს დახურულს ინახავენ, სანამ გამოყოფა შესაფერისი არ იქნება.'],
+    ['When they relax, bladder pressure drives urine out through the channel.','როცა ისინი მოდუნდებიან, ბუშტის წნევა შარდს არხში აგდებს.']]},
+  pituitary: { cl:['Hypothalamic signal','ჰიპოთალამუსის სიგნალი','Target-gland feedback','სამიზნე ჯირკვლის უკუკავშირი'], cv:[55,70], v:'endocrine', n:0, steps:[
+    ['The hypothalamus sends releasing hormones to the anterior pituitary.','ჰიპოთალამუსი წინა ჰიპოფიზს გამათავისუფლებელ ჰორმონებს უგზავნის.'],
+    ['The pituitary releases tropic hormones that control the thyroid, adrenals and gonads.','ჰიპოფიზი გამოყოფს ტროპულ ჰორმონებს, რომლებიც ფარისებრ, თირკმელზედა და სასქესო ჯირკვლებს არეგულირებენ.'],
+    ['Rising target hormones feed back to reduce pituitary output and keep the system stable.','სამიზნე ჰორმონების მატება უკუკავშირით ამცირებს ჰიპოფიზის გამოყოფას და სისტემას ასტაბილურებს.']]},
+  pineal: { cl:['Light exposure','სინათლის ზემოქმედება','Melatonin drive','მელატონინის სიგნალი'], cv:[35,70], v:'endocrine', n:1, steps:[
+    ['Darkness allows the pineal gland to convert serotonin into melatonin.','სიბნელეში პინელური ჯირკვალი სეროტონინს მელატონინად გარდაქმნის.'],
+    ['Light detected by the retina suppresses melatonin release through a neural pathway.','ბადურას მიერ აღმოჩენილი სინათლე ნერვული გზით მელატონინის გამოყოფას აჩერებს.'],
+    ['Melatonin signals night length and helps align sleep with the circadian clock.','მელატონინი ღამის ხანგრძლივობას ამცნობს და ძილს ცირკადულ რიტმთან ასინქრონიზებს.']]},
+  parathyroid: { cl:['Calcium intake','კალციუმის მიღება','PTH level','PTH დონე'], cv:[60,50], v:'endocrine', n:2, steps:[
+    ['Low blood calcium is detected by calcium-sensing receptors on parathyroid cells.','სისხლის დაბალი კალციუმი პარაფარისებრი ჯირკვლის რეცეპტორებით აღმოჩნდება.'],
+    ['PTH raises calcium by increasing bone resorption, kidney reabsorption and vitamin D activation.','PTH ზრდის კალციუმს: აძლიერებს ძვლის რეზორბციას, თირკმელში უკუთვისებას და D ვიტამინის აქტივაციას.'],
+    ['As calcium returns to normal, PTH secretion falls — a classic negative feedback loop.','კალციუმის ნორმალიზებისას PTH გამოყოფა მცირდება — ეს უარყოფითი უკუკავშირია.']]},
+  adrenal: { cl:['Stress stimulus','სტრესის სტიმული','Cortex signal','ქერქის სიგნალი'], cv:[55,60], v:'endocrine', n:3, steps:[
+    ['The adrenal medulla releases adrenaline and noradrenaline during acute stress.','თირკმელზედა ჯირკვლის ტვინი მწვავე სტრესისას ადრენალინს და ნორადრენალინს გამოყოფს.'],
+    ['The cortex releases cortisol for longer-term stress and aldosterone for salt balance.','ქერქი გამოყოფს კორტიზოლს ხანგრძლივი სტრესისთვის და ალდოსტერონს მარილის ბალანსისთვის.'],
+    ['These hormones raise heart rate, glucose and blood volume to prepare the body for action.','ეს ჰორმონები ზრდიან გულის რიტმს, გლუკოზას და სისხლის მოცულობას — ორგანიზმი მოქმედებისთვის ემზადება.']]},
+  ovaries: { cl:['Follicle stimulus','ფოლიკულის სტიმული','Estrogen level','ესტროგენის დონე'], cv:[60,60], v:'reproF', n:0, steps:[
+    ['Follicles containing immature eggs grow under FSH stimulation each cycle.','მოუმწიფებელ კვერცხებს შემცველი ფოლიკულები ყოველ ციკლში FSH-ის გავლენით იზრდებიან.'],
+    ['Growing follicles release estrogen, which thickens the uterine lining.','მზარდი ფოლიკულები ესტროგენს გამოყოფენ — ის საშვილოსნოს ლორწოვანს ასქელებს.'],
+    ['A surge of LH triggers ovulation; progesterone then supports a possible pregnancy.','LH-ის მკვეთრი მატება იწვევს ოვულაციას; პროგესტერონი კი შესაძლო ორსულობას უჭერს მხარს.']]},
+  'fallopian-tubes': { cl:['Ciliary movement','წამწამების მოძრაობა','Cycle hormone','ციკლის ჰორმონი'], cv:[70,60], v:'reproF', n:1, steps:[
+    ['Fimbriae sweep the released egg from the ovary into the tube.','ფიმბრიები გამოყოფილ კვერცხს საკვერცხიდან მილში ატანს.'],
+    ['Cilia and muscular waves carry the egg toward the uterus over several days.','წამწამები და კუნთის ტალღები კვერცხს რამდენიმე დღეში საშვილოსნოსკენ მიატანს.'],
+    ['Fertilization usually occurs in the tube; hormones adjust cilia and muscle activity.','განაყოფიერება უმეტესად მილში ხდება; ჰორმონები არეგულირებენ წამწამებს და კუნთს.']]},
+  uterus: { cl:['Cycle hormone','ციკლის ჰორმონი','Implantation signal','იმპლანტაციის სიგნალი'], cv:[60,50], v:'reproF', n:2, steps:[
+    ['Estrogen rebuilds the endometrium after menstruation.','ესტროგენი მენსტრუაციის შემდეგ ენდომეტრიუმს აღადგენს.'],
+    ['Progesterone makes the lining secretory and ready to receive an embryo.','პროგესტერონი საფარს სეკრეტორულს და ემბრიონის მისაღებად მზადს ხდის.'],
+    ['If no pregnancy occurs, hormone withdrawal causes shedding; contractions help expel the lining.','ორსულობის არარსებობისას ჰორმონების ვარდნა საფარს აშორებს; შეკუმშვები გამოდევნას ეხმარებიან.']]},
+  vagina: { cl:['Arousal stimulus','აღგზნების სტიმული','Estrogen level','ესტროგენის დონე'], cv:[50,60], v:'reproF', n:3, steps:[
+    ['The vaginal lining changes thickness and acidity under estrogen control.','საშოს ლორწოვანი ესტროგენის გავლენით იცვლის სისქეს და მჟავიანობას.'],
+    ['Arousal increases blood flow and lubrication from the vaginal walls and glands.','აღგზნება ზრდის სისხლის ნაკადს და კედლების შეზეთვას.'],
+    ['The muscular wall and normal flora form a protective barrier against infection.','კუნთოვანი კედელი და ნორმალური ფლორა ინფექციისგან დამცავ ბარიერს ქმნიან.']]},
+  'mammary-glands': { cl:['Prolactin level','პროლაქტინის დონე','Suckling stimulus','წოვის სტიმული'], cv:[55,60], v:'reproF', n:4, steps:[
+    ['Estrogen and progesterone prepare the duct system during pregnancy.','ესტროგენი და პროგესტერონი ორსულობისას სადინრების სისტემას ამზადებენ.'],
+    ['After birth, prolactin stimulates milk synthesis in the glandular cells.','მშობიარობის შემდეგ პროლაქტინი ჯირკვლის უჯრედებში რძის სინთეზს ასტიმულირებს.'],
+    ['Suckling triggers oxytocin, which contracts the ducts and ejects milk.','წოვა იწვევს ოქსიტოცინს: სადინრები იკუმშებიან და რძე გამოდის.']]},
+  testicles: { cl:['FSH / LH signal','FSH / LH სიგნალი','Scrotal temperature','სათესლე ჩანთის ტემპერატურა'], cv:[65,55], v:'reproM', n:0, steps:[
+    ['Seminiferous tubules produce sperm through meiosis and maturation.','თესლის მილაკები სპერმას მეიოზით და მომწიფებით წარმოქმნიან.'],
+    ['Leydig cells release testosterone under LH stimulation, supporting sperm development.','ლეიდიგის უჯრედები LH-ის გავლენით ტესტოსტერონს გამოყოფენ, რაც სპერმის განვითარებას ეხმარება.'],
+    ['Spermatogenesis needs temperatures below core body temperature; heat reduces sperm quality.','სპერმატოგენეზს სჭირდება სხეულის ტემპერატურაზე დაბალი სითბო; გადახურება ამცირებს ხარისხს.']]},
+  prostate: { cl:['Androgen level','ანდროგენის დონე','Secretory stimulus','გამოყოფის სტიმული'], cv:[65,55], v:'reproM', n:1, steps:[
+    ['The prostate surrounds the urethra and produces fluid for semen.','პროსტატა შარდსადენს გარს აკრავს და სპერმის სითხეს აწარმოებს.'],
+    ['Androgens keep the glandular cells active and maintain secretion.','ანდროგენები ჯირკვლის უჯრედებს აქტიურს და გამომყოფს ინახავენ.'],
+    ['During ejaculation smooth muscle contracts, pushing prostatic fluid into the urethra.','ეიაკულაციისას გლუვი კუნთი იკუმშება და პროსტატის სითხეს შარდსადენში აგდებს.']]},
+  penis: { cl:['Sexual stimulus','სექსუალური სტიმული','Arterial supply','არტერიული მიწოდება'], cv:[60,75], v:'reproM', n:2, steps:[
+    ['Sexual arousal relaxes arteries in the erectile tissue, increasing blood inflow.','აღგზნება ერექციული ქსოვილის არტერიებს ამოდუნებს და სისხლის შემოდინებას ზრდის.'],
+    ['Expanded sinusoids compress veins, trapping blood and producing an erection.','გაფართოებული სინუსები ვენებს აჭყლეტენ: სისხლი ჩერდება და ერექცია წარმოიქმნება.'],
+    ['After arousal, sympathetic tone contracts arteries and blood drains away.','აღგზნების შემდეგ სიმპათიკური ტონუსი არტერიებს იკუმშებს და სისხლი გამოდის.']]},
+  scrotum: { cl:['Ambient temperature','გარემოს ტემპერატურა','Muscle response','კუნთის პასუხი'], cv:[50,60], v:'reproM', n:3, steps:[
+    ['The scrotum keeps the testes slightly cooler than the abdomen for sperm production.','სათესლე ჩანთა ჯირკვლებს მუცელზე ოდნავ გრილად ინახავს — სპერმისთვის ეს აუცილებელია.'],
+    ['In cold, the cremaster and dartos muscles pull the testes closer to the body for warmth.','სიცივეში კრემასტერი და დარტოსი ჯირკვლებს სხეულთან აახლოებენ გათბობისთვის.'],
+    ['In heat they relax and drop the testes, increasing surface cooling; heat stress lowers sperm quality.','სიცხეში ისინი მოდუნდებიან და ჯირკვლებს აქვეითებენ; გადახურება სპერმის ხარისხს ამცირებს.']]},
+  bones: { cl:['Mechanical load','მექანიკური დატვირთვა','Calcium supply','კალციუმის მიწოდება'], cv:[60,70], v:'musculo', n:0, steps:[
+    ['Osteoblasts lay down new matrix while osteoclasts resorb old bone.','ოსტეობლასტები ახალ მატრიქსს აშენებენ, ოსტეოკლასტები კი ძველ ძვალს შლიან.'],
+    ['Mechanical loading stimulates formation, so weight-bearing exercise increases density.','მექანიკური დატვირთვა ფორმირებას ასტიმულირებს — წონითი ვარჯიში სიმკვრივეს ზრდის.'],
+    ['Adequate calcium and vitamin D mineralize the matrix; deficiency weakens bone.','საკმარისი კალციუმი და D ვიტამინი ამინერალიზებს მატრიქსს; ნაკლებობა ძვალს ასუსტებს.']]},
+  'skeletal-muscles': { cl:['Workload','დატვირთვა','Oxygen supply','ჟანგბადის მიწოდება'], cv:[55,78], v:'musculo', n:1, steps:[
+    ['Motor units recruit fibers; more units produce a stronger contraction.','მოტორული ერთეულები ბოჭკოებს აერთიანებენ: მეტი ერთეული = ძლიერი შეკუმშვა.'],
+    ['Actin and myosin slide past each other, shortening sarcomeres using ATP.','აქტინი და მიოზინი ATP-ის გამოყენებით ერთმანეთზე გადაადგილდებიან — სარკომერი მოკლდება.'],
+    ['When oxygen or fuel is short, anaerobic metabolism adds lactate and fatigue develops.','ჟანგბადის ან საწვავის ნაკლებობისას ანაერობული მეტაბოლიზმი ლაქტატს ამატებს და დაღლილობა იწყება.']]},
+  joints: { cl:['Range of motion','მოძრაობის დიაპაზონი','Load bearing','დატვირთვა'], cv:[60,55], v:'musculo', n:2, steps:[
+    ['Synovial joints have cartilage-covered bone ends inside a fluid-filled capsule.','სინოვიალურ სახსარში ძვლის ბოლოები ხრტილითაა დაფარული და სითხით სავსე კაფსულაში მდებარეობს.'],
+    ['Synovial fluid lubricates the surfaces while ligaments limit excessive movement.','სინოვიალური სითხე ზედაპირებს აზეთებს, იოგები კი ზედმეტ მოძრაობას ზღუდავენ.'],
+    ['More load compresses cartilage; controlled movement keeps it healthy and mobile.','მეტი დატვირთვა ხრტილს აჭყლეტს; კონტროლირებული მოძრაობა მას ჯანსაღს და მოძრავს ინახავს.']]}
+};
+
 function makeGeneratedOrganSim(def) {
-  const controls = def.c.map(key => { const x = GEN_CONTROLS[key]; return { id:x[0], label:x[1], min:x[2], max:x[3], value:x[4], step:1, unit:x[5], left:x[6], right:x[7], hint:x[8] }; });
+  const D = ORGAN_DETAIL[def.id] || {};
+  const controls = def.c.map((key, i) => {
+    const x = GEN_CONTROLS[key];
+    const label = (D.cl && D.cl[i*2]) || x[1];
+    const value = (D.cv && typeof D.cv[i] === 'number') ? D.cv[i] : x[4];
+    return { id:x[0], label, min:x[2], max:x[3], value, step:1, unit:x[5], left:x[6], right:x[7], hint:x[8] };
+  });
   const defaults = Object.fromEntries(controls.map(c => [c.id, c.value]));
   const c1 = controls[0], c2 = controls[1];
   const metrics = def.r.map((x, i) => ({ key:"m"+i, label:x[0], unit:x[1], base:x[2], d1:x[3], d2:x[4], lo:x[5], hi:x[6], warn:x[7] }));
@@ -1355,26 +1563,32 @@ function makeGeneratedOrganSim(def) {
     id:def.id, name:def.n, icon:def.i, system:def.s, description:def.f, controls,
     concepts:[def.n, def.s, 'Homeostasis', 'Feedback'],
     compute(values) { const out={}; metrics.forEach(m => { const raw = m.base + (values[c1.id]-defaults[c1.id])*m.d1 + (values[c2.id]-defaults[c2.id])*m.d2; out[m.key] = Math.round(genClamp(raw, m.lo, m.hi)); }); return out; },
-    readouts(values, r) { return metrics.map(m => { const span = Math.max(1, m.hi-m.lo); const bar = m.unit === "%" ? r[m.key] : genClamp(((r[m.key]-m.lo)/span)*100, 0, 100); const tone = (m.warn === "high" && r[m.key] > m.lo+span*0.78) ? "amber" : (m.warn === "low" && r[m.key] < m.lo+span*0.22) ? "rose" : "teal"; return { label:m.label, value:r[m.key], unit:m.unit, note:`${m.label} changes with the current settings.`, bar, tone }; }); },
+    readouts(values, r) { return metrics.map((m, i) => { const span = Math.max(1, m.hi-m.lo); const bar = m.unit === "%" ? r[m.key] : genClamp(((r[m.key]-m.lo)/span)*100, 0, 100); const tone = (m.warn === "high" && r[m.key] > m.lo+span*0.78) ? "amber" : (m.warn === "low" && r[m.key] < m.lo+span*0.22) ? "rose" : "teal"; const step = (D.steps && D.steps[i % D.steps.length]) ? D.steps[i % D.steps.length][0] : (def.m || ''); const note = step.length > 105 ? step.slice(0,102).trim() + '…' : step; return { label:m.label, value:r[m.key], unit:m.unit, note, bar, tone }; }); },
     state(values, r) { return stateFor(r, def.st); },
     explain(values, r) {
-      const settings = `${c1.label} is <strong>${values[c1.id]}${c1.unit}</strong> and ${c2.label} is <strong>${values[c2.id]}${c2.unit}</strong>.`;
-      const results = metrics.slice(0,3).map(m => `${m.label} is <strong>${r[m.key]}${m.unit}</strong>`).join(", ");
-      return `<p>${def.f}</p><p>${settings} ${results}.</p><p>${def.m}</p>`;
+      const st = (D.steps || []).map(x => x[0]);
+      if (!st.length) return `<p>${def.f}</p><p>${def.m}</p>`;
+      const st0 = st[0].replace(/\.$/, '') + ` with ${c1.label.toLowerCase()} at <strong>${values[c1.id]}${c1.unit}</strong> and ${c2.label.toLowerCase()} at <strong>${values[c2.id]}${c2.unit}</strong>.`;
+      const stLast = st[st.length-1].replace(/\.$/, '') + `. Current ${metrics[0].label.toLowerCase()} is <strong>${r[metrics[0].key]}${metrics[0].unit}</strong> and ${metrics[1].label.toLowerCase()} is <strong>${r[metrics[1].key]}${metrics[1].unit}</strong>.`;
+      const steps = [st0, ...st.slice(1, -1), stLast];
+      return `<p style="font-weight:700;margin-bottom:8px;">${escapeHTML(def.n)} — step by step</p><ol class="sim-steps">${steps.map(x => `<li>${x}</li>`).join('')}</ol>`;
     }
   };
   SIM_TEXT.ka[def.id] = {
     name:def.ka, system:def.kas, description:`${def.ka} — ${def.kas}. შეცვალე პარამეტრები და ნახე ფუნქციის ცვლილება.`,
-    controls:def.c.map(key => { const x=GEN_CONTROLS[key]; return { label:x[9], left:x[10], right:x[11], hint:x[12] }; }),
+    controls:def.c.map((key, i) => { const x=GEN_CONTROLS[key]; return { label:(D.cl && D.cl[i*2+1]) || x[9], left:x[10], right:x[11], hint:x[12] }; }),
     concepts:[def.ka, def.kas, 'ჰომეოსტაზი', 'უკუკავშირი'],
     readoutLabels:(KA_METRIC_LABELS[def.id] || metrics.map(m => m.label)), readoutUnits:metrics.map(m => m.unit),
-    notesList:metrics.map((m, i) => `${(KA_METRIC_LABELS[def.id] || [])[i] || m.label}: მიმდინარე პარამეტრების მიხედვით.`),
+    notesList:metrics.map((m, i) => { const st = (D.steps && D.steps[i % D.steps.length]) ? D.steps[i % D.steps.length][1] : ''; const note = st.length > 105 ? st.slice(0,102).trim() + '…' : st; return note || `${(KA_METRIC_LABELS[def.id] || [])[i] || m.label}: მიმდინარე პარამეტრების მიხედვით.`; }),
     stateFor:(values, r) => stateFor(r, def.kast),
     explain:(values, r) => {
+      const st = (D.steps || []).map(x => x[1]);
+      if (!st.length) return `<p><strong>${def.ka}</strong> — ${def.kas}.</p>`;
       const kaLabels = KA_METRIC_LABELS[def.id] || metrics.map(m => m.label);
-      const settings = `${GEN_CONTROLS[def.c[0]][9]} — <strong>${values[c1.id]}${c1.unit}</strong>, ${GEN_CONTROLS[def.c[1]][9]} — <strong>${values[c2.id]}${c2.unit}</strong>.`;
-      const results = metrics.slice(0,3).map((m, i) => `${kaLabels[i] || m.label} — <strong>${r[m.key]}${m.unit}</strong>`).join(", ");
-      return `<p><strong>${def.ka}</strong> — ${def.kas}.</p><p>${settings} ${results}.</p>`;
+      const st0 = st[0].replace(/\.$/, '') + `. ${(D.cl && D.cl[1]) || GEN_CONTROLS[def.c[0]][9]} — <strong>${values[c1.id]}${c1.unit}</strong>, ${(D.cl && D.cl[3]) || GEN_CONTROLS[def.c[1]][9]} — <strong>${values[c2.id]}${c2.unit}</strong>.`;
+      const stLast = st[st.length-1].replace(/\.$/, '') + `. ${kaLabels[0] || metrics[0].label} — <strong>${r[metrics[0].key]}${metrics[0].unit}</strong>, ${kaLabels[1] || metrics[1].label} — <strong>${r[metrics[1].key]}${metrics[1].unit}</strong>.`;
+      const steps = [st0, ...st.slice(1, -1), stLast];
+      return `<p style="font-weight:700;margin-bottom:8px;"><strong>${def.ka}</strong> — ნაბიჯ-ნაბიჯ</p><ol class="sim-steps">${steps.map(x => `<li>${x}</li>`).join('')}</ol>`;
     }
   };
   return sim;
@@ -3228,9 +3442,395 @@ function skinSVG(values, r) {
 </svg>`;
 }
 
+function oDur(r, min, max) {
+  const level = genClamp((r.m0 || 50), 0, 100) / 100;
+  return (max - (max-min)*level).toFixed(2);
+}
+function oChip(x, y, label, value, unit, color) {
+  return `<g transform="translate(${x},${y})">
+    <rect x="0" y="0" width="128" height="26" rx="8" fill="#FFFFFF" stroke="#E3E9EF"/>
+    <circle cx="12" cy="13" r="4" fill="${color}"/>
+    <text x="22" y="17" font-family="DM Sans, sans-serif" font-size="9" fill="#7C8A9A">${escapeHTML(label)}</text>
+    <text x="120" y="17" text-anchor="end" font-family="DM Sans, sans-serif" font-size="10" font-weight="700" fill="#304050">${escapeHTML(String(value))}${escapeHTML(unit)}</text>
+  </g>`;
+}
+function oDot(pathD, color, dur, delay, rad) {
+  const rr = rad || 4;
+  return `<circle cx="0" cy="0" r="${rr}" fill="${color}" opacity="0.92">
+    <animateMotion dur="${dur}s" begin="${delay || 0}s" repeatCount="indefinite" path="${pathD}"/>
+  </circle>`;
+}
+function oPulse(content, dur, cx, cy) {
+  return `<g class="oPulse" style="animation-duration:${dur}s;transform-origin:${cx}px ${cy}px">${content}</g>`;
+}
+
+function artNeural(def, values, r, D) {
+  const n = D.n || 0, dur = oDur(r, 2.6, 0.8);
+  if (n === 0) {
+    const brainPath = 'M210 74 C176 62 142 78 138 108 C120 116 118 144 136 156 C132 184 158 200 184 194 C196 208 224 208 236 194 C262 200 288 184 284 156 C302 144 300 116 282 108 C278 78 244 62 210 74 Z';
+    const syn = [[172,108],[196,132],[224,118],[246,146],[186,166],[232,174]].map((p,i) =>
+      `<circle cx="${p[0]}" cy="${p[1]}" r="${3 + (r.m0/40)}" fill="#FFFFFF" opacity="0.85"/><circle cx="${p[0]}" cy="${p[1]}" r="${1.5 + (r.m2/60)}" fill="#6E62B8"/>`).join('');
+    return `${oPulse(`<path d="${brainPath}" fill="#B9AEE0" stroke="#6E62B8" stroke-width="2.5"/><path d="M160 120 C180 110 190 128 176 142 M204 84 C222 100 208 116 224 128 M252 100 C238 116 260 128 246 142 M170 170 C190 158 196 178 184 186 M232 160 C252 150 258 172 244 182" fill="none" stroke="#8F82C9" stroke-width="2" opacity="0.7"/>${syn}<text x="210" y="150" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" font-weight="700" fill="#463B86">CORTEX</text>`, dur, 210, 135)}
+      ${oDot('M136 134 C160 96 200 100 236 122', '#FFFFFF', dur, 0, 3)}
+      ${oDot('M284 150 C250 180 210 176 176 154', '#FFD98A', dur, 0.6, 3)}
+      ${oChip(24, 62, 'Neural output', r.m0, '%', '#6E62B8')}${oChip(268, 62, 'Oxygen', values.oxygen, '%', '#45C6A4')}
+      <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">synapses · local blood flow · ATP use</text>`;
+  }
+  if (n === 1) {
+    const vert = [80,106,132,158,184].map(y => `<path d="M170 ${y} Q210 ${y+14} 250 ${y} Q244 ${y+18} 210 ${y+22} Q176 ${y+18} 170 ${y}Z" fill="#E7EDF4" stroke="#B7C5D4" stroke-width="1.5"/>`).join('');
+    return `${oPulse(`<rect x="194" y="70" width="32" height="136" rx="16" fill="#C8D8E8" stroke="#6C8FD9" stroke-width="2.5"/><path d="M210 76 V200" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="6 8" opacity="0.8"/>`, dur, 210, 140)}${vert}
+      ${oDot('M210 206 C210 164 210 122 210 72', '#D96C7A', dur, 0, 4)}
+      ${oDot('M210 72 C210 118 210 162 210 206', '#6C8FD9', dur, 0.7, 4)}
+      <text x="150" y="100" font-family="DM Sans, sans-serif" font-size="9" fill="#7C8A9A">sensory in</text><text x="264" y="190" font-family="DM Sans, sans-serif" font-size="9" fill="#7C8A9A">motor out</text>
+      ${oChip(24, 62, 'Reflex strength', r.m0, '%', '#D96C7A')}${oChip(268, 62, 'Pathway', values.supply, '%', '#45C6A4')}
+      <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">reflex arc · dorsal horn · ventral horn</text>`;
+  }
+  const myelin = [0,1,2,3,4,5].map(i => `<rect x="${112+i*36}" y="118" width="28" height="22" rx="7" fill="#F1D9A8" stroke="#C79A4A" stroke-width="1.5"/>`).join('');
+  return `<path d="M92 129 H340" stroke="#8E7BB8" stroke-width="10" stroke-linecap="round"/>${myelin}
+    <path d="M92 129 H340" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="4 10" opacity="0.7"/>
+    ${oDot('M96 129 H336', '#D96C7A', dur, 0, 5)}${oDot('M96 129 H336', '#D96C7A', dur, 0.8, 5)}
+    <text x="210" y="94" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">myelin · nodes of Ranvier · saltatory conduction</text>
+    ${oChip(24, 62, 'Firing rate', r.m0, 'Hz', '#6E62B8')}${oChip(268, 62, 'Myelination', values.supply, '%', '#D8A93B')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">axon signal · insulation · impulse speed</text>`;
+}
+
+function artSense(def, values, r, D) {
+  const n = D.n || 0, dur = oDur(r, 2.4, 0.9);
+  if (n === 0) {
+    return `<path d="M118 186 C118 130 142 92 178 84 C196 80 210 88 222 104 C234 120 250 124 262 116 C274 108 280 118 276 132 C272 146 258 152 246 150 C254 166 248 184 230 190 Z" fill="#F3D6C8" stroke="#C98E78" stroke-width="2.5"/>
+      <path d="M150 160 C176 142 190 118 196 96 M166 172 C190 150 208 130 216 112" fill="none" stroke="#D9A992" stroke-width="3"/>
+      <circle cx="206" cy="102" r="9" fill="#8F82C9"/><circle cx="224" cy="118" r="7" fill="#8F82C9" opacity="0.75"/>
+      <text x="160" y="200" font-family="DM Sans, sans-serif" font-size="9" fill="#7C8A9A">olfactory epithelium</text>
+      ${oDot('M152 178 C178 150 196 120 206 102', '#D8A93B', dur, 0, 4)}${oDot('M166 180 C192 150 212 128 224 118', '#D8A93B', dur, 0.6, 4)}
+      ${oChip(24, 62, 'Odor detection', r.m0, '%', '#C98E78')}${oChip(268, 62, 'Airflow', values.airway, '%', '#7FA9BE')}
+      <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">odorants · receptors · adaptation</text>`;
+  }
+  const buds = [0,1,2,3,4,5,6].map(i => `<circle cx="${132+i*25}" cy="${116 + (i%2)*10}" r="6" fill="#F0A6A6" stroke="#D96C7A" stroke-width="1.4"/><circle cx="${132+i*25}" cy="${116 + (i%2)*10}" r="2" fill="#FFFFFF"/>`).join('');
+  return `<path d="M110 168 C130 106 178 86 226 96 C268 104 300 130 306 164 C262 184 158 190 110 168 Z" fill="#F6C0C0" stroke="#D96C7A" stroke-width="2.5"/>
+    <path d="M150 150 C196 136 250 138 286 156" fill="none" stroke="#D98E8E" stroke-width="2"/>${buds}
+    ${oDot('M124 176 C170 150 232 140 292 160', '#D8A93B', dur, 0, 4)}
+    ${oDot('M130 186 C180 166 240 160 292 170', '#7FA9BE', dur, 0.7, 3)}
+    ${oChip(24, 62, 'Taste intensity', r.m0, '%', '#D96C7A')}${oChip(268, 62, 'Saliva mixing', values.nutrient, '%', '#45C6A4')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">taste buds · dissolved molecules · cranial nerves</text>`;
+}
+
+function artVessel(def, values, r, D) {
+  const n = D.n || 0, dur = oDur(r, 2.2, 0.8);
+  if (n === 0) {
+    const rings = [0,1,2,3,4].map(i => `<path d="M${128+i*42} 112 Q${140+i*42} 129 ${128+i*42} 146" fill="none" stroke="#E7B6B6" stroke-width="3"/>`).join('');
+    return `<rect x="98" y="104" width="224" height="50" rx="25" fill="#F6D5D5" stroke="#D96C7A" stroke-width="2.5"/>${rings}
+      <path d="M104 129 H316" stroke="#FFFFFF" stroke-width="2" opacity="0.55"/>
+      ${oDot('M110 129 H312', '#C8445A', dur, 0, 5)}${oDot('M110 129 H312', '#C8445A', dur, 0.5, 5)}${oDot('M110 129 H312', '#C8445A', dur, 1, 5)}
+      <text x="210" y="88" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">elastic wall · systolic expansion · recoil</text>
+      ${oChip(24, 62, 'Arterial flow', r.m0, '%', '#D96C7A')}${oChip(268, 62, 'Wall pressure', r.m1, 'mmHg', '#D8A93B')}
+      <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">oxygen-rich blood away from the heart</text>`;
+  }
+  if (n === 1) {
+    const valves = [0,1,2].map(i => `<path d="M${150+i*62} 108 Q${166+i*62} 129 ${150+i*62} 150" fill="#FFFFFF" stroke="#6C8FD9" stroke-width="2" opacity="0.9"/>`).join('');
+    return `<rect x="98" y="100" width="224" height="58" rx="24" fill="#DCE6F6" stroke="#6C8FD9" stroke-width="2.5"/>${valves}
+      ${oDot('M316 129 H106', '#3F68B8', dur, 0, 5)}${oDot('M316 129 H106', '#3F68B8', dur, 0.7, 5)}
+      <text x="210" y="88" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">one-way valves · muscle pump · low pressure</text>
+      ${oChip(24, 62, 'Venous return', r.m0, '%', '#6C8FD9')}${oChip(268, 62, 'Pooling risk', r.m2, '%', '#D8A93B')}
+      <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">oxygen-poor blood toward the heart</text>`;
+  }
+  const cells = [[148,104],[196,104],[244,104],[292,104]].map(p => `<rect x="${p[0]}" y="${p[1]}" width="26" height="20" rx="7" fill="#DDECE6" stroke="#8FB8A8" stroke-width="1.5"/>`).join('');
+  return `<rect x="104" y="120" width="212" height="22" rx="10" fill="#F3C7C7" stroke="#D96C7A" stroke-width="2"/>
+    <path d="M140 120 V106 M190 120 V106 M240 120 V106 M286 120 V106" stroke="#8FB8A8" stroke-width="1.5" stroke-dasharray="3 4"/>${cells}
+    ${oDot('M112 131 H308', '#C8445A', dur, 0, 4)}
+    ${oDot('M154 118 C170 100 180 96 196 90', '#45C6A4', dur, 0.2, 3)}
+    ${oDot('M244 118 C260 100 270 96 286 90', '#45C6A4', dur, 0.9, 3)}
+    <text x="210" y="86" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">one-cell-thick wall · diffusion distance</text>
+    ${oChip(24, 62, 'Exchange', r.m0, '%', '#45C6A4')}${oChip(268, 62, 'O2 transfer', r.m1, '%', '#D96C7A')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">blood ⇄ tissue gases, nutrients, wastes</text>`;
+}
+
+function artLymph(def, values, r, D) {
+  const n = D.n || 0, dur = oDur(r, 2.5, 0.9);
+  if (n === 0) return `${oPulse(`<path d="M150 92 C118 92 108 128 124 160 C140 192 180 198 220 186 C260 174 288 142 276 112 C264 82 226 78 200 92 C184 84 164 84 150 92Z" fill="#D7C6E6" stroke="#8B6FAE" stroke-width="2.5"/>`, dur, 210, 138)}
+    <ellipse cx="242" cy="120" rx="26" ry="18" fill="#F1E8F7" stroke="#B99BD2" stroke-width="1.5"/><ellipse cx="170" cy="160" rx="30" ry="22" fill="#EBD8EE" stroke="#B99BD2" stroke-width="1.5"/>
+    <text x="242" y="124" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8" fill="#6E518C">white pulp</text><text x="170" y="164" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8" fill="#6E518C">red pulp</text>
+    ${oDot('M126 150 C160 170 206 172 260 138', '#D96C7A', dur, 0, 4)}
+    ${oChip(24, 62, 'Filtration', r.m0, '%', '#8B6FAE')}${oChip(268, 62, 'Immune response', r.m1, '%', '#D96C7A')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">old red cells · antigen sampling · antibodies</text>`;
+  if (n === 1) return `${oPulse(`<path d="M178 92 C150 82 132 104 138 134 C142 160 164 170 184 164 C194 184 226 184 236 164 C258 170 278 156 276 132 C274 104 254 84 226 94 C210 84 192 84 178 92Z" fill="#E6D9F2" stroke="#8B6FAE" stroke-width="2.5"/>`, dur, 210, 132)}
+    <circle cx="186" cy="130" r="9" fill="#FFFFFF" opacity="0.85"/><circle cx="228" cy="138" r="9" fill="#FFFFFF" opacity="0.85"/><circle cx="208" cy="158" r="8" fill="#FFFFFF" opacity="0.85"/>
+    ${oDot('M166 120 C186 110 206 118 220 138', '#7FA9BE', dur, 0, 3)}
+    <text x="210" y="94" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#6E518C">cortex → medulla selection</text>
+    ${oChip(24, 62, 'T-cell training', r.m0, '%', '#8B6FAE')}${oChip(268, 62, 'Selection', r.m1, '%', '#45C6A4')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">self-tolerance · mature T cells</text>`;
+  if (n === 2) return `${oPulse(`<ellipse cx="210" cy="134" rx="78" ry="50" fill="#DCE9D8" stroke="#6FA86F" stroke-width="2.5"/>`, dur, 210, 134)}
+    <path d="M154 112 C180 124 240 124 266 112 M150 150 C180 138 240 138 270 150" fill="none" stroke="#A9CCA5" stroke-width="3"/>
+    <circle cx="190" cy="134" r="12" fill="#F1F7EF" stroke="#8BBA87"/><circle cx="232" cy="134" r="12" fill="#F1F7EF" stroke="#8BBA87"/>
+    ${oDot('M138 134 H282', '#7FA9BE', dur, 0, 4)}${oDot('M138 134 H282', '#D8A93B', dur, 0.8, 3)}
+    ${oChip(24, 62, 'Lymph filtering', r.m0, '%', '#6FA86F')}${oChip(268, 62, 'Immune activation', r.m1, '%', '#D96C7A')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">antigens · B/T zones · lymphocyte response</text>`;
+  if (n === 3) return `<rect x="104" y="112" width="212" height="42" rx="18" fill="#E1EFDD" stroke="#6FA86F" stroke-width="2.5"/>
+    ${[0,1,2].map(i => `<path d="M${146+i*62} 112 Q${162+i*62} 133 ${146+i*62} 154" fill="#FFFFFF" stroke="#6FA86F" stroke-width="2"/>`).join('')}
+    ${oDot('M112 133 H308', '#7FA9BE', dur, 0, 4)}${oDot('M112 133 H308', '#7FA9BE', dur, 0.7, 4)}
+    <text x="210" y="94" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#557F55">valves · muscle-driven flow · tissue drainage</text>
+    ${oChip(24, 62, 'Drainage', r.m0, '%', '#6FA86F')}${oChip(268, 62, 'Congestion', r.m3, '%', '#D8A93B')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">excess fluid returns to the bloodstream</text>`;
+  return `<path d="M146 92 C116 100 112 150 146 172 C176 190 232 190 268 168 C296 148 292 108 262 94 C232 82 176 80 146 92Z" fill="#F3E7DA" stroke="#C79A6A" stroke-width="2.5"/>
+    <path d="M176 96 C164 130 170 160 192 182 M214 90 C204 128 210 162 228 184" fill="none" stroke="#D9B692" stroke-width="2"/>
+    ${[[176,120],[208,132],[242,118],[190,158],[228,162],[252,148]].map((p,i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${4+(i%2)*2}" fill="${i%2 ? '#D96C7A' : '#6C8FD9'}" opacity="0.85"/>`).join('')}
+    ${oPulse(`<circle cx="210" cy="140" r="26" fill="none" stroke="#C79A6A" stroke-width="2" stroke-dasharray="5 6"/>`, dur, 210, 140)}
+    ${oChip(24, 62, 'Blood-cell output', r.m0, '%', '#C79A6A')}${oChip(268, 62, 'Marrow load', r.m3, '%', '#D8A93B')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">stem cells · red / white lines · platelets</text>`;
+}
+
+function artAirway(def, values, r, D) {
+  const n = D.n || 0, dur = oDur(r, 2.4, 0.7);
+  if (n === 0) return `<path d="M130 176 C130 118 156 86 194 84 C216 82 226 96 236 112 C246 128 262 132 272 124 C282 116 288 128 282 142 C276 156 260 160 248 156 C256 170 246 186 228 190 Z" fill="#F3D6C8" stroke="#C98E78" stroke-width="2.5"/>
+    <path d="M158 150 C180 130 188 104 194 88 M172 166 C196 142 210 118 216 104" fill="none" stroke="#D9A992" stroke-width="4"/>
+    ${oDot('M148 175 C176 144 192 112 198 92', '#7FA9BE', dur, 0, 5)}
+    ${oDot('M166 180 C196 150 212 124 220 108', '#7FA9BE', dur, 0.6, 5)}
+    ${oChip(24, 62, 'Nasal airflow', r.m0, '%', '#7FA9BE')}${oChip(268, 62, 'Particle filtering', r.m2, '%', '#45C6A4')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">turbinates · mucus · cilia · warming</text>`;
+  if (n === 1) return `<path d="M124 92 C150 78 176 88 186 112 C196 136 208 150 232 152 C262 154 284 168 286 186" fill="none" stroke="#E3B9A9" stroke-width="30" stroke-linecap="round"/>
+    <path d="M124 92 C150 78 176 88 186 112 C196 136 208 150 232 152 C262 154 284 168 286 186" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-dasharray="5 7" opacity="0.6"/>
+    ${oDot('M132 96 C166 88 184 112 200 140 C220 166 252 164 280 182', '#7FA9BE', dur, 0, 5)}
+    ${oDot('M132 96 C166 88 184 112 200 140 C220 166 252 164 280 182', '#D8A93B', dur, 0.9, 5)}
+    <text x="128" y="72" font-family="DM Sans, sans-serif" font-size="9" fill="#7C8A9A">nasal</text><text x="292" y="176" font-family="DM Sans, sans-serif" font-size="9" fill="#7C8A9A">esophagus</text>
+    ${oChip(24, 62, 'Swallow control', r.m1, '%', '#45C6A4')}${oChip(268, 62, 'Aspiration risk', r.m3, '%', '#D96C7A')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">shared passage · epiglottis · coordination</text>`;
+  if (n === 2) return `${oPulse(`<path d="M172 92 C158 108 158 156 172 174 M248 92 C262 108 262 156 248 174" fill="none" stroke="#C98E78" stroke-width="10" stroke-linecap="round"/>`, dur, 210, 133)}
+    <path d="M180 112 C196 124 196 142 180 154 M240 112 C224 124 224 142 240 154" fill="none" stroke="#D96C7A" stroke-width="6" stroke-linecap="round"/>
+    <path d="M210 102 V166" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="4 6" opacity="0.8"/>
+    ${oDot('M210 178 V90', '#7FA9BE', dur, 0, 5)}
+    <text x="210" y="86" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#7C8A9A">vocal folds vibrate as air passes</text>
+    ${oChip(24, 62, 'Voice production', r.m2, '%', '#D96C7A')}${oChip(268, 62, 'Airway protection', r.m1, '%', '#45C6A4')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">pitch · airflow · epiglottis</text>`;
+  if (n === 3) return `<rect x="170" y="88" width="80" height="104" rx="16" fill="#E7F0F6" stroke="#7FA9BE" stroke-width="2.5"/>
+    ${[0,1,2,3,4].map(i => `<path d="M170 ${98+i*20} Q210 ${108+i*20} 250 ${98+i*20}" fill="none" stroke="#A9C4D6" stroke-width="4"/>`).join('')}
+    ${oDot('M210 196 C210 154 210 112 210 84', '#7FA9BE', dur, 0, 5)}
+    ${oDot('M196 182 C186 150 190 120 196 96', '#D8A93B', dur, 0.8, 3)}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">cartilage rings · mucus escalator · airflow</text>
+    ${oChip(24, 62, 'Air conduction', r.m0, '%', '#7FA9BE')}${oChip(268, 62, 'Mucus clearance', r.m1, '%', '#D8A93B')}`;
+  if (n === 4) return `<path d="M210 96 V132 M210 132 C180 148 148 158 132 184 M210 132 C240 148 272 158 288 184" fill="none" stroke="#B7D2DC" stroke-width="16" stroke-linecap="round"/>
+    <path d="M210 96 V132 M210 132 C180 148 148 158 132 184 M210 132 C240 148 272 158 288 184" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-dasharray="5 7" opacity="0.65"/>
+    ${oDot('M210 88 C210 120 210 132 210 140 C182 154 148 166 132 186', '#7FA9BE', dur, 0, 4)}
+    ${oDot('M210 88 C210 120 210 132 210 140 C238 154 272 166 288 186', '#7FA9BE', dur, 0.7, 4)}
+    ${oChip(24, 62, 'Bronchial flow', r.m0, '%', '#7FA9BE')}${oChip(268, 62, 'Airway resistance', r.m1, '%', '#D8A93B')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">left / right branching · smooth muscle tone</text>`;
+  if (n === 5) return `${[0,1,2,3,4,5].map(i => `<circle cx="${150+i*25}" cy="${132+(i%2)*24}" r="${11+(r.m0/12)}" fill="#DCEEF0" stroke="#8FBFC6" stroke-width="1.8"/>`).join('')}
+    <path d="M126 118 H296" stroke="#B7D2DC" stroke-width="8" stroke-linecap="round"/>
+    ${oDot('M130 118 H292', '#7FA9BE', dur, 0, 4)}
+    ${oDot('M160 132 C170 146 178 154 190 158', '#D96C7A', dur, 0.4, 3)}
+    <text x="210" y="88" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#7C8A9A">terminal bronchioles → alveoli</text>
+    ${oChip(24, 62, 'Small-airway flow', r.m0, '%', '#7FA9BE')}${oChip(268, 62, 'Alveolar ventilation', r.m2, '%', '#45C6A4')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">muscle tone · gas-exchange surface</text>`;
+  const dome = 150 - (r.m1/40);
+  return `<path d="M112 186 C120 120 168 92 210 92 C252 92 300 120 308 186 Z" fill="#E3B7B7" stroke="#C96C6C" stroke-width="2.5"/>
+    <path d="M116 ${dome+10} C150 ${dome-14} 270 ${dome-14} 304 ${dome+10}" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="7 6" opacity="0.7"/>
+    ${[0,1,2,3,4].map(i => `<path d="M${146+i*32} 180 V${150-i*8}" stroke="#D98E8E" stroke-width="3" opacity="0.5"/>`).join('')}
+    ${oDot('M210 92 C210 130 210 160 210 190', '#7FA9BE', dur, 0, 5)}
+    ${oDot('M210 190 C210 160 210 130 210 92', '#D96C7A', dur, 0.8, 5)}
+    ${oChip(24, 62, 'Contraction', r.m0, '%', '#C96C6C')}${oChip(268, 62, 'Tidal volume', r.m1, 'mL', '#7FA9BE')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">dome muscle · thoracic pressure · breathing</text>`;
+}
+
+function artDigest(def, values, r, D) {
+  const n = D.n || 0, dur = oDur(r, 2.5, 0.8);
+  if (n === 0) return `<path d="M128 170 C128 112 164 90 210 90 C256 90 292 112 292 170 C256 190 164 190 128 170Z" fill="#F6C0C0" stroke="#D96C7A" stroke-width="2.5"/>
+    ${[0,1,2,3,4,5].map(i => `<rect x="${150+i*22}" y="112" width="16" height="22" rx="4" fill="#FFFFFF" stroke="#E0A0A0" stroke-width="1.2"/>`).join('')}
+    <path d="M160 158 C196 146 240 146 272 158" fill="none" stroke="#D98E8E" stroke-width="3"/>
+    ${oDot('M150 176 C190 152 240 152 276 176', '#D8A93B', dur, 0, 4)}
+    ${oChip(24, 62, 'Chewing effort', r.m0, '%', '#D96C7A')}${oChip(268, 62, 'Saliva mixing', r.m1, '%', '#45C6A4')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">teeth · amylase · bolus formation</text>`;
+  if (n === 1) return `${[0,1,2,3].map(i => `<circle cx="${152+i*36}" cy="130" r="17" fill="#EAF3E6" stroke="#8FB889" stroke-width="2"/><circle cx="${152+i*36}" cy="130" r="7" fill="#FFFFFF" opacity="0.85"/>`).join('')}
+    <path d="M140 156 C180 168 250 168 286 156" fill="none" stroke="#8FB889" stroke-width="8" stroke-linecap="round"/>
+    ${oDot('M150 130 C190 144 240 144 278 130', '#D8A93B', dur, 0, 4)}
+    <text x="210" y="90" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#557F55">acini → duct → mouth</text>
+    ${oChip(24, 62, 'Saliva flow', r.m0, '%', '#8FB889')}${oChip(268, 62, 'Amylase', r.m1, '%', '#D8A93B')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">lubrication · starch digestion · protection</text>`;
+  if (n === 2) return `<rect x="176" y="80" width="68" height="118" rx="30" fill="#F3D4D4" stroke="#D96C7A" stroke-width="2.5"/>
+    ${oPulse(`<ellipse cx="210" cy="${140-(r.m0/12)}" rx="25" ry="16" fill="#D8A93B" opacity="0.8"/>`, dur, 210, 132)}
+    ${oDot('M210 196 V86', '#D8A93B', dur, 0, 5)}
+    <path d="M246 190 Q272 176 258 156" fill="none" stroke="#C96C6C" stroke-width="3"/>
+    ${oChip(24, 62, 'Peristaltic wave', r.m0, '%', '#D96C7A')}${oChip(268, 62, 'Sphincter tone', r.m2, '%', '#45C6A4')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">circular muscle · bolus transit · anti-reflux</text>`;
+  if (n === 3) return `<path d="M112 128 C150 104 180 152 220 128 C260 104 290 152 316 128" fill="none" stroke="#EAB6B6" stroke-width="34" stroke-linecap="round"/>
+    ${[0,1,2,3,4,5,6,7].map(i => `<path d="M${130+i*23} ${118+(i%2)*18} l8 -12 l8 12" fill="#F6D9D9" stroke="#D98E8E" stroke-width="1.4"/>`).join('')}
+    ${oDot('M116 140 C160 112 180 156 222 132 C262 108 288 152 312 132', '#D8A93B', dur, 0, 4)}
+    ${oDot('M146 128 C154 112 160 106 168 100', '#45C6A4', dur, 0.5, 3)}
+    ${oChip(24, 62, 'Digestion', r.m0, '%', '#D96C7A')}${oChip(268, 62, 'Absorption', r.m1, '%', '#45C6A4')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">villi · microvilli · villus capillary</text>`;
+  if (n === 4) return `<path d="M126 100 H294 C284 128 300 146 288 176 H134 C122 146 138 128 126 100Z" fill="#E7D6C6" stroke="#B99572" stroke-width="2.5"/>
+    ${[0,1,2,3,4].map(i => `<path d="M${142+i*32} 104 C${134+i*32} 130 ${150+i*32} 152 ${142+i*32} 174" fill="none" stroke="#C9A887" stroke-width="2"/>`).join('')}
+    ${oDot('M150 110 C146 136 154 156 150 172', '#7FA9BE', dur, 0, 4)}
+    ${oDot('M272 110 C278 136 270 156 274 172', '#7FA9BE', dur, 0.7, 4)}
+    <circle cx="210" cy="138" r="18" fill="#F1E2D2" stroke="#C9A887" stroke-width="1.5"/><text x="210" y="142" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8" fill="#8B6C4E">microbiota</text>
+    ${oChip(24, 62, 'Water reclaim', r.m0, '%', '#7FA9BE')}${oChip(268, 62, 'Fermentation', r.m2, '%', '#D8A93B')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">haustra · electrolytes · short-chain fats</text>`;
+  if (n === 5) return `${oPulse(`<ellipse cx="210" cy="138" rx="66" ry="50" fill="#E7D6C6" stroke="#B99572" stroke-width="2.5"/>`, dur, 210, 138)}
+    <ellipse cx="210" cy="138" rx="${30+(r.m0/5)}" ry="${22+(r.m0/8)}" fill="#D8C3A8" opacity="0.8"/>
+    ${[0,1,2,3,4,5].map(i => `<circle cx="${170+i*16}" cy="158" r="2.5" fill="#B99572"/>`).join('')}
+    <text x="210" y="112" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#8B6C4E">stretch receptors</text>
+    ${oChip(24, 62, 'Storage capacity', r.m0, '%', '#B99572')}${oChip(268, 62, 'Urge', r.m2, '%', '#D96C7A')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">wall stretch · defecation reflex</text>`;
+  if (n === 6) return `<circle cx="210" cy="136" r="64" fill="#F2DEDE" stroke="#D96C7A" stroke-width="2.5"/>
+    <circle cx="210" cy="136" r="${34-r.m0/8}" fill="#FFFFFF" stroke="#C96C6C" stroke-width="3"/>
+    <circle cx="210" cy="136" r="${18-r.m1/6}" fill="#E9C7C7" stroke="#C96C6C" stroke-width="2"/>
+    ${oDot('M210 200 C210 172 210 148 210 132', '#D8A93B', dur, 0, 5)}
+    <text x="210" y="90" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#8B5A5A">internal + external sphincter</text>
+    ${oChip(24, 62, 'Sphincter tone', r.m0, '%', '#D96C7A')}${oChip(268, 62, 'Release readiness', r.m2, '%', '#D8A93B')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">voluntary control · continence</text>`;
+  if (n === 7) return `${oPulse(`<path d="M166 92 C138 92 130 132 142 164 C154 194 196 198 224 178 C250 160 260 126 244 104 C230 84 192 82 166 92Z" fill="#D9E7C7" stroke="#8FA96F" stroke-width="2.5"/>`, dur, 194, 140)}
+    <path d="M230 128 C262 128 282 142 298 164" fill="none" stroke="#8FA96F" stroke-width="8" stroke-linecap="round"/>
+    ${oDot('M164 150 C190 166 218 158 236 136 C262 130 280 142 296 162', '#D8A93B', dur, 0, 4)}
+    <circle cx="320" cy="172" r="10" fill="#F2D9A0" stroke="#D8A93B" stroke-width="1.5"/>
+    ${oChip(24, 62, 'Bile storage', r.m0, '%', '#8FA96F')}${oChip(268, 62, 'Bile release', r.m1, '%', '#D8A93B')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">CCK · fat emulsification · bile duct</text>`;
+  return `<path d="M210 88 L210 184" stroke="#D9B692" stroke-width="4"/>
+    ${[0,1,2,3].map(i => `<path d="M210 ${100+i*22} C180 ${92+i*22} 150 ${108+i*22} 132 ${128+i*16} M210 ${100+i*22} C240 ${92+i*22} 270 ${108+i*22} 288 ${128+i*16}" fill="none" stroke="#E3C6A6" stroke-width="8" stroke-linecap="round"/>`).join('')}
+    ${oDot('M210 90 C210 120 210 150 210 184', '#D96C7A', dur, 0, 4)}
+    ${oDot('M210 90 C210 120 210 150 210 184', '#6C8FD9', dur, 0.7, 4)}
+    ${oChip(24, 62, 'Support', r.m0, '%', '#B99572')}${oChip(268, 62, 'Bowel perfusion', r.m1, '%', '#D96C7A')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">peritoneal fold · vessels · lymphatics</text>`;
+}
+
+function artUrinary(def, values, r, D) {
+  const n = D.n || 0, dur = oDur(r, 2.3, 0.8);
+  if (n === 0) return `<path d="M158 82 C140 116 148 156 168 190 M262 82 C280 116 272 156 252 190" fill="none" stroke="#E0C79A" stroke-width="14" stroke-linecap="round"/>
+    <path d="M158 82 C140 116 148 156 168 190 M262 82 C280 116 272 156 252 190" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-dasharray="6 8" opacity="0.6"/>
+    ${oDot('M158 84 C142 118 150 156 168 188', '#D8A93B', dur, 0, 5)}
+    ${oDot('M262 84 C278 118 270 156 252 188', '#D8A93B', dur, 0.8, 5)}
+    ${oChip(24, 62, 'Urine transport', r.m0, '%', '#D8A93B')}${oChip(268, 62, 'Peristalsis', r.m1, '%', '#D96C7A')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">smooth-muscle waves · oblique entry · no backflow</text>`;
+  if (n === 1) return `${oPulse(`<path d="M148 102 C128 126 128 168 148 190 C176 208 244 208 272 190 C292 168 292 126 272 102 C244 86 176 86 148 102Z" fill="#F2E3BE" stroke="#C9A44E" stroke-width="2.5"/>`, dur, 210, 146)}
+    <path d="M158 190 C180 202 240 202 262 190" fill="none" stroke="#B9953E" stroke-width="3"/>
+    ${[0,1,2,3,4].map(i => `<circle cx="${170+i*20}" cy="${120+(i%2)*10}" r="3" fill="#C9A44E"/>`).join('')}
+    ${oDot('M168 102 C150 132 152 166 172 188', '#D8A93B', dur, 0, 5)}
+    <text x="210" y="92" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#8B7030">detrusor · stretch receptors</text>
+    ${oChip(24, 62, 'Wall stretch', r.m1, '%', '#C9A44E')}${oChip(268, 62, 'Urge to void', r.m2, '%', '#D96C7A')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">low-pressure storage · voluntary release</text>`;
+  return `<rect x="184" y="84" width="52" height="112" rx="22" fill="#F2E3BE" stroke="#C9A44E" stroke-width="2.5"/>
+    <path d="M184 132 H236" stroke="#C96C6C" stroke-width="8" stroke-linecap="round" opacity="0.85"/>
+    ${oDot('M210 194 C210 160 210 122 210 88', '#D8A93B', dur, 0, 5)}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">sphincters · channel patency · urine flow</text>
+    ${oChip(24, 62, 'Urine flow', r.m0, '%', '#D8A93B')}${oChip(268, 62, 'Sphincter tone', r.m1, '%', '#C96C6C')}`;
+}
+
+function artEndocrine(def, values, r, D) {
+  const n = D.n || 0, dur = oDur(r, 2.6, 0.9);
+  if (n === 0) return `${oPulse(`<path d="M178 92 C154 96 146 124 154 148 C160 170 182 180 210 180 C238 180 260 168 266 146 C274 122 264 96 242 92 C228 84 192 84 178 92Z" fill="#D7C6E6" stroke="#8B6FAE" stroke-width="2.5"/>`, dur, 210, 136)}
+    <circle cx="210" cy="136" r="12" fill="#FFFFFF" opacity="0.8"/>
+    ${[0,1,2,3,4].map(i => `<path d="M250 ${112+i*16} C278 ${108+i*16} 300 ${104+i*16} 322 ${100+i*16}" fill="none" stroke="#B99BD2" stroke-width="2"/>`).join('')}
+    ${oDot('M226 136 C260 124 288 112 320 100', '#D96C7A', dur, 0, 4)}
+    ${oDot('M226 148 C260 156 288 168 320 176', '#D8A93B', dur, 0.7, 4)}
+    ${oChip(24, 62, 'Hormone output', r.m0, '%', '#8B6FAE')}${oChip(268, 62, 'Feedback control', r.m1, '%', '#45C6A4')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">hypothalamus · tropic hormones · target glands</text>`;
+  if (n === 1) return `<circle cx="210" cy="136" r="40" fill="#CFC4E8" stroke="#7A6BAA" stroke-width="2.5"/>
+    <circle cx="210" cy="136" r="14" fill="#F4F1FB" stroke="#A99BD0" stroke-width="1.5"/>
+    <path d="M74 96 H138 M282 96 H346" stroke="#D8A93B" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+    <circle cx="98" cy="96" r="14" fill="#F6DF9A" stroke="#D8A93B" stroke-width="2"/>
+    ${oDot('M104 98 C140 106 170 120 190 132', '#D8A93B', dur, 0, 4)}
+    ${oDot('M232 138 C262 150 292 166 326 180', '#8B6FAE', dur, 0.6, 4)}
+    <text x="98" y="128" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8" fill="#8B7030">light</text>
+    ${oChip(24, 62, 'Melatonin', r.m0, '%', '#7A6BAA')}${oChip(268, 62, 'Light suppression', r.m3, '%', '#D8A93B')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">darkness · retina signal · circadian clock</text>`;
+  if (n === 2) return `<path d="M152 110 C152 86 268 86 268 110 C268 138 152 138 152 110Z" fill="#E3C7CF" stroke="#C98E9E" stroke-width="2.5"/>
+    ${[0,1,2,3].map(i => `<circle cx="${172+i*24}" cy="162" r="12" fill="#EED9DC" stroke="#C98E9E" stroke-width="2"/>`).join('')}
+    ${oDot('M210 190 C210 168 210 146 210 128', '#D8A93B', dur, 0, 4)}
+    ${oDot('M180 130 C160 148 148 166 140 186', '#D96C7A', dur, 0.6, 3)}
+    <text x="210" y="92" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#8B5A68">PTH · calcium feedback</text>
+    ${oChip(24, 62, 'Blood calcium', r.m0, 'mg/dL', '#D8A93B')}${oChip(268, 62, 'PTH release', r.m1, '%', '#C98E9E')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">bone · kidney · vitamin D axis</text>`;
+  return `${[0,1].map(i => { const x = i ? 252 : 120; return `<path d="M${x} 92 C${x-16} 100 ${x-16} 128 ${x} 138 C${x+16} 128 ${x+16} 100 ${x} 92Z" fill="#D7C6E6" stroke="#8B6FAE" stroke-width="2.5"/><ellipse cx="${x}" cy="166" rx="28" ry="18" fill="#EAD9C8" stroke="#B99572" stroke-width="2"/>`; }).join('')}
+    <path d="M150 166 C176 176 226 176 250 166" stroke="#C9A887" stroke-width="3" fill="none"/>
+    ${oDot('M120 100 C122 132 138 154 148 176', '#D96C7A', dur, 0, 4)}
+    ${oDot('M252 100 C250 132 234 154 224 176', '#D8A93B', dur, 0.7, 4)}
+    ${oChip(24, 62, 'Stress response', r.m0, '%', '#8B6FAE')}${oChip(268, 62, 'Cortisol', r.m1, '%', '#D8A93B')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">medulla · cortex · adrenaline / aldosterone</text>`;
+}
+
+function artReproF(def, values, r, D) {
+  const n = D.n || 0, dur = oDur(r, 2.5, 0.9);
+  if (n === 0) return `${oPulse(`<ellipse cx="210" cy="136" rx="62" ry="48" fill="#F0CFDA" stroke="#C97A96" stroke-width="2.5"/>`, dur, 210, 136)}
+    ${[0,1,2,3,4].map(i => `<circle cx="${178+i*16}" cy="${118+(i%2)*30}" r="${6+r.m0/18}" fill="#FBE4EC" stroke="#D996AC" stroke-width="1.5"/>`).join('')}
+    ${oDot('M180 122 C200 110 228 118 248 138', '#D96C7A', dur, 0, 4)}
+    <text x="210" y="94" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#8B5068">developing follicles</text>
+    ${oChip(24, 62, 'Follicles', r.m0, '%', '#C97A96')}${oChip(268, 62, 'Estrogen', r.m1, '%', '#D96C7A')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">FSH · LH surge · ovulation</text>`;
+  if (n === 1) return `<path d="M142 128 C168 100 186 100 210 128 C234 156 252 156 278 128" fill="none" stroke="#E8BFCF" stroke-width="18" stroke-linecap="round"/>
+    ${[0,1,2,3,4].map(i => `<path d="M${140+i*4} ${130+i*2} l-12 -8 M${276-i*4} ${130+i*2} l12 -8" stroke="#D996AC" stroke-width="3"/>`).join('')}
+    <circle cx="210" cy="128" r="${9+r.m0/15}" fill="#F6E2A8" stroke="#D8A93B" stroke-width="2"/>
+    ${oDot('M148 122 C172 100 188 104 210 128 C232 152 252 152 274 130', '#D96C7A', dur, 0, 4)}
+    ${oChip(24, 62, 'Egg transport', r.m0, '%', '#C97A96')}${oChip(268, 62, 'Ciliary action', r.m1, '%', '#45C6A4')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">fimbriae · cilia · fertilization site</text>`;
+  if (n === 2) return `${oPulse(`<path d="M160 92 C136 110 136 166 160 184 C186 200 234 200 260 184 C284 166 284 110 260 92 C234 78 186 78 160 92Z" fill="#F0CFDA" stroke="#C97A96" stroke-width="2.5"/>`, dur, 210, 138)}
+    <path d="M170 178 C190 188 230 188 250 178" fill="none" stroke="#C97A96" stroke-width="4"/>
+    <path d="M166 ${168-r.m0/4} C190 ${158-r.m0/4} 230 ${158-r.m0/4} 254 ${168-r.m0/4}" fill="none" stroke="#E39BB4" stroke-width="6"/>
+    <text x="210" y="124" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#8B5068">endometrium</text>
+    ${oChip(24, 62, 'Lining thickness', r.m0, '%', '#C97A96')}${oChip(268, 62, 'Contractility', r.m2, '%', '#D8A93B')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">estrogen · progesterone · implantation</text>`;
+  if (n === 3) return `<path d="M170 84 C150 112 150 164 170 190 C196 204 224 204 250 190 C270 164 270 112 250 84 Z" fill="#F0CFDA" stroke="#C97A96" stroke-width="2.5"/>
+    ${[0,1,2,3].map(i => `<path d="M180 ${110+i*20} C200 ${118+i*20} 220 ${118+i*20} 240 ${110+i*20}" fill="none" stroke="#E39BB4" stroke-width="2"/>`).join('')}
+    ${oDot('M210 194 C210 160 210 116 210 88', '#45C6A4', dur, 0, 4)}
+    ${oChip(24, 62, 'Lubrication', r.m0, '%', '#45C6A4')}${oChip(268, 62, 'Muscle tone', r.m1, '%', '#C97A96')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">lining · flora · protective barrier</text>`;
+  return `${[0,1,2,3].map(i => `<path d="M${150+i*40} 182 C${146+i*40} 150 ${156+i*40} 120 ${170+i*40} 100" fill="none" stroke="#E8BFCF" stroke-width="5" stroke-linecap="round"/>`).join('')}
+    ${oPulse(`<circle cx="210" cy="126" r="46" fill="#F0CFDA" stroke="#C97A96" stroke-width="2.5"/>`, dur, 210, 126)}
+    ${oDot('M210 162 C210 148 210 134 210 120', '#F6E2A8', dur, 0, 4)}${oDot('M210 162 C210 148 210 134 210 120', '#F6E2A8', dur, 0.6, 4)}
+    ${oChip(24, 62, 'Milk production', r.m0, '%', '#C97A96')}${oChip(268, 62, 'Milk ejection', r.m1, '%', '#D8A93B')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">ducts · alveoli · prolactin / oxytocin</text>`;
+}
+
+function artReproM(def, values, r, D) {
+  const n = D.n || 0, dur = oDur(r, 2.5, 0.9);
+  if (n === 0) return `${oPulse(`<ellipse cx="210" cy="136" rx="66" ry="50" fill="#D8C8E6" stroke="#8B6FAE" stroke-width="2.5"/>`, dur, 210, 136)}
+    ${[0,1,2,3,4,5].map(i => `<path d="M${166+i*16} 104 C${158+i*16} 128 ${174+i*16} 148 ${166+i*16} 170" fill="none" stroke="#A99BD0" stroke-width="2"/>`).join('')}
+    ${oDot('M180 118 C196 134 208 148 224 160', '#F6E2A8', dur, 0, 3)}
+    ${oChip(24, 62, 'Sperm output', r.m0, '%', '#8B6FAE')}${oChip(268, 62, 'Testosterone', r.m1, '%', '#D96C7A')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">seminiferous tubules · Leydig cells · meiosis</text>`;
+  if (n === 1) return `${oPulse(`<path d="M170 92 C142 96 136 132 148 160 C158 184 190 192 210 184 C238 192 264 178 270 152 C278 124 266 96 242 94 C224 84 188 84 170 92Z" fill="#E6CFD8" stroke="#B97C96" stroke-width="2.5"/>`, dur, 210, 138)}
+    ${[0,1,2,3].map(i => `<circle cx="${178+i*22}" cy="136" r="7" fill="#F4E2E8" stroke="#D996AC" stroke-width="1.5"/>`).join('')}
+    <path d="M210 186 V196" stroke="#D996AC" stroke-width="10" stroke-linecap="round"/>
+    ${oDot('M210 196 V180', '#D8A93B', dur, 0, 4)}
+    ${oChip(24, 62, 'Prostatic secretion', r.m0, '%', '#B97C96')}${oChip(268, 62, 'Duct flow', r.m2, '%', '#D8A93B')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">androgens · semen fluid · ejaculation</text>`;
+  if (n === 2) return `<path d="M182 96 H238 C238 126 250 142 250 172 C250 188 232 196 210 196 C188 196 170 188 170 172 C170 142 182 126 182 96Z" fill="#E6CFD8" stroke="#B97C96" stroke-width="2.5"/>
+    ${[0,1,2].map(i => `<ellipse cx="210" cy="${126+i*22}" rx="${18+r.m0/8}" ry="9" fill="#F4E2E8" stroke="#D996AC" stroke-width="1.5"/>`).join('')}
+    ${oDot('M210 90 C210 124 210 160 210 194', '#D96C7A', dur, 0, 5)}
+    ${oDot('M186 180 C186 160 186 140 186 122', '#6C8FD9', dur, 0.7, 3)}
+    ${oChip(24, 62, 'Blood filling', r.m0, '%', '#D96C7A')}${oChip(268, 62, 'Arterial supply', values.supply, '%', '#6C8FD9')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">sinusoids · trapped blood · erection</text>`;
+  return `${oPulse(`<path d="M148 96 C124 118 124 164 148 186 C176 204 244 204 272 186 C296 164 296 118 272 96 C244 80 176 80 148 96Z" fill="#E6D5C8" stroke="#B99572" stroke-width="2.5"/>`, dur, 210, 140)}
+    <ellipse cx="210" cy="140" rx="46" ry="34" fill="#D8C8E6" stroke="#8B6FAE" stroke-width="2"/>
+    <path d="M164 106 C178 96 196 92 210 92" stroke="#D96C7A" stroke-width="4" fill="none"/>
+    <text x="210" y="146" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8" fill="#6E518C">testes</text>
+    ${oChip(24, 62, 'Cooling', r.m0, '%', '#7FA9BE')}${oChip(268, 62, 'Heat stress', r.m3, '%', '#D96C7A')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">cremaster · dartos · temperature control</text>`;
+}
+
+function artMusculo(def, values, r, D) {
+  const n = D.n || 0, dur = oDur(r, 2.4, 0.8);
+  if (n === 0) return `<path d="M148 88 C128 112 126 160 148 184 C172 204 248 204 272 184 C294 160 292 112 272 88 C248 70 172 70 148 88Z" fill="#EDE6D8" stroke="#B9A98A" stroke-width="2.5"/>
+    ${[0,1,2,3,4,5].map(i => `<circle cx="${172+(i%3)*34}" cy="${112+Math.floor(i/3)*44}" r="12" fill="#F8F4EA" stroke="#C7B79A" stroke-width="1.5"/><circle cx="${172+(i%3)*34}" cy="${112+Math.floor(i/3)*44}" r="4" fill="#D9C7A6"/>`).join('')}
+    ${oDot('M160 110 C190 128 230 128 262 110', '#D8A93B', dur, 0, 3)}
+    ${oChip(24, 62, 'Bone strength', r.m0, '%', '#B9A98A')}${oChip(268, 62, 'Remodeling', r.m1, '%', '#D8A93B')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">osteons · osteoblasts / osteoclasts · mineral</text>`;
+  if (n === 1) return `<path d="M110 122 H310 V158 H110 Z" fill="#E7B7B7" stroke="#C96C6C" stroke-width="2.5"/>
+    ${[0,1,2,3,4,5,6,7].map(i => `<path d="M${122+i*23} 126 V154" stroke="#FFFFFF" stroke-width="${3-r.m0/30}" opacity="0.8"/>`).join('')}
+    ${oPulse(`<path d="M110 140 H310" stroke="#D96C7A" stroke-width="4" stroke-dasharray="8 6"/>`, dur, 210, 140)}
+    ${oDot('M116 140 H304', '#D8A93B', dur, 0, 4)}
+    ${oChip(24, 62, 'Muscle force', r.m0, '%', '#C96C6C')}${oChip(268, 62, 'Fatigue', r.m3, '%', '#D8A93B')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">sarcomeres · actin/myosin · motor units</text>`;
+  return `<path d="M110 96 C136 86 166 92 184 112 L184 128 L110 128 Z" fill="#EDE6D8" stroke="#B9A98A" stroke-width="2.5"/>
+    <path d="M310 96 C284 86 254 92 236 112 L236 128 L310 128 Z" fill="#EDE6D8" stroke="#B9A98A" stroke-width="2.5"/>
+    <path d="M184 112 C196 104 224 104 236 112 L236 126 C224 118 196 118 184 126 Z" fill="#DCE7E1" stroke="#8FB8A8" stroke-width="2"/>
+    <rect x="168" y="128" width="84" height="34" rx="10" fill="#EAF2EE" stroke="#8FB8A8" stroke-width="2"/>
+    ${oDot('M184 140 C200 132 220 132 236 140', '#7FA9BE', dur, 0, 3)}
+    ${oDot('M180 120 C196 112 224 112 240 120', '#D8A93B', dur, 0.6, 3)}
+    ${oChip(24, 62, 'Joint mobility', r.m0, '%', '#8FB8A8')}${oChip(268, 62, 'Stability', r.m1, '%', '#B9A98A')}
+    <text x="210" y="214" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">cartilage · synovial fluid · ligaments</text>`;
+}
+
+const ORGAN_ART = { neural:artNeural, sense:artSense, vessel:artVessel, lymph:artLymph, airway:artAirway, digest:artDigest, urinary:artUrinary, endocrine:artEndocrine, reproF:artReproF, reproM:artReproM, musculo:artMusculo };
+
 function generatedOrganSVG(def, values, r) {
+  const D = ORGAN_DETAIL[def.id] || {};
   const primary = def.r[0], secondary = def.r[1];
-  const pulse = Math.max(0.7, 2.4 - (r.m0 / 70));
   const bars = def.r.map((x, i) => {
     const label = x[0], unit = x[1], lo = x[5], hi = x[6], val = r['m'+i];
     const w = Math.round(genClamp(unit === '%' ? val : ((val-lo)/(hi-lo))*100, 4, 100));
@@ -3241,38 +3841,21 @@ function generatedOrganSVG(def, values, r) {
       <rect x="136" y="${y}" width="${w*2.32}" height="12" rx="6" fill="${color}"/>
       <text x="392" y="${y+9}" text-anchor="end" font-family="DM Sans, sans-serif" font-size="9" font-weight="700" fill="#304050">${val}${escapeHTML(unit)}</text>`;
   }).join('');
+  const artist = ORGAN_ART[D.v] || artNeural;
+  const body = artist(def, values, r, D);
+  const ka = getLang() === 'ka';
   return `
 <svg viewBox="0 0 420 356" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHTML(def.n)} simulation">
   <defs>
     <style>
-      .organPulse { animation: organPulse ${pulse.toFixed(2)}s ease-in-out infinite; transform-origin: 210px 132px; }
-      @keyframes organPulse { 0%,100%{ transform:scale(1); opacity:0.93; } 50%{ transform:scale(1.045); opacity:1; } }
-      .flowDot { animation: flowDot 2.2s linear infinite; }
-      @keyframes flowDot { 0%{ transform:translateX(0); opacity:0; } 20%{opacity:1;} 100%{ transform:translateX(118px); opacity:0; } }
+      .oPulse { animation: oPulseKey 1.8s ease-in-out infinite; transform-box: view-box; will-change: transform; }
+      @keyframes oPulseKey { 0%,100%{ transform:scale(1); opacity:0.95; } 50%{ transform:scale(1.035); opacity:1; } }
     </style>
-    <linearGradient id="organGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#8FD3C0"/><stop offset="100%" stop-color="#4E9E8B"/>
-    </linearGradient>
   </defs>
-  <text x="210" y="26" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#304050">${escapeHTML(def.n)}</text>
-  <text x="210" y="44" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">${escapeHTML(def.s)}</text>
-
-  <g class="organPulse">
-    <ellipse cx="210" cy="132" rx="86" ry="62" fill="url(#organGrad)" stroke="#3C7F70" stroke-width="2.5"/>
-    <path d="M166 104 C190 122 230 122 254 104" fill="none" stroke="#D8F2EB" stroke-width="3" opacity="0.65"/>
-    <path d="M168 160 C192 144 228 144 252 160" fill="none" stroke="#2F7264" stroke-width="3" opacity="0.45"/>
-    <text x="210" y="128" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">${escapeHTML(def.n.split(' ')[0])}</text>
-    <text x="210" y="148" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#D8F2EB">live model</text>
-  </g>
-
-  <g opacity="0.9">
-    <path d="M60 132 C90 132 105 132 124 132" fill="none" stroke="#7FA9BE" stroke-width="6" opacity="0.28" stroke-linecap="round"/>
-    <circle cx="66" cy="132" r="4" fill="#7FA9BE" class="flowDot"/>
-    <path d="M296 132 C315 132 330 132 360 132" fill="none" stroke="#D8A93B" stroke-width="6" opacity="0.28" stroke-linecap="round"/>
-    <circle cx="302" cy="132" r="4" fill="#D8A93B" class="flowDot" style="animation-delay:0.7s"/>
-  </g>
-
-  <text x="24" y="205" font-family="DM Sans, sans-serif" font-size="9" fill="#7C8A9A">${escapeHTML(primary[0])}: ${r.m0}${escapeHTML(primary[1])} · ${escapeHTML(secondary[0])}: ${r.m1}${escapeHTML(secondary[1])}</text>
+  <rect x="0" y="0" width="420" height="356" rx="14" fill="#F8FAFB"/>
+  <text x="210" y="24" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#304050">${escapeHTML(ka && SIM_TEXT.ka[def.id] ? SIM_TEXT.ka[def.id].name : def.n)}</text>
+  <text x="210" y="42" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">${escapeHTML(ka && SIM_TEXT.ka[def.id] ? SIM_TEXT.ka[def.id].system : def.s)}</text>
+  ${body}
   ${bars}
 </svg>`;
 }
