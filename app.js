@@ -540,6 +540,162 @@ const SIM_TEXT = {
         }
         return parts.join('');
       }
+    },
+
+    liver: {
+      name:'ღვიძლის მეტაბოლიზმი', system:'საჭმლის მომნელებელი სისტემა · დამხმარე ორგანო',
+      description:'ღვიძლი ამუშავებს საკვებ ნივთიერებებს, ქმნის ნაღვლს, ინახავს გლიკოგენს და ანეიტრალებს მავნე ნივთიერებებს. შეცვალე ცილისა და ცხიმის რაოდენობა და ნახე დატვირთვის ცვლილება.',
+      controls:[
+        {label:'საკვები ცილა', left:'ცილა მცირე', right:'ცილა მეტი', hint:'ამინომჟავების აზოტი გარდაიქმნება შარდოვანად, რომელიც თირკმელებს გამოაქვთ.'},
+        {label:'საკვები ცხიმი', left:'ცხიმი მცირე', right:'ცხიმი მეტი', hint:'ცხიმი წვრილ ნაწლავში იწვევს ნაღვლის გამოყოფას ნაღვლის ბუშტიდან.'}
+      ],
+      concepts:['შარდოვანას ციკლი','ნაღვლის გამოყოფა','გლიკოგენის მარაგი','დეტოქსიკაცია'],
+      readoutLabels:['შარდოვანას სინთეზი','ნაღვლის წარმოება','გლიკოგენის მარაგი','დეტოქსიკაციის დატვირთვა'],
+      readoutUnits:['%','%','%','%'],
+      notesList:[
+        (v,r)=> `ამიაკი გარდაიქმნება შარდოვანად და სისხლით თირკმელებს ეგზავნება (${r.urea}%).`,
+        (v,r)=> `ნაღვლის მჟავები ემულგირებენ ცხიმს წვრილ ნაწლავში (${r.bile}%).`,
+        (v,r)=> `ჰეპატოციტები გლუკოზას გლიკოგენად ინახავენ (${r.glycogen}%).`,
+        (v,r)=> `I და II ფაზის რეაქციების მოდელური დატვირთვა: ${r.detox}%.`
+      ],
+      stateFor:(v,r)=> r.detox>85 ? {label:'მაღალი მეტაბოლური დატვირთვა',tone:'amber'} : (v.fat>70 ? {label:'ნაღვლის დომინანტური რეჟიმი',tone:'teal'} : {label:'სტაბილური მეტაბოლიზმი',tone:'teal'}),
+      explain:(v,r)=>{
+        const parts=[];
+        parts.push(`<p>ცილის რაოდენობა <strong>${v.protein}%</strong>-ია. ჰეპატოციტები ამინომჟავების აზოტს შარდოვანად გარდაქმნიან <strong>${r.urea}%</strong> სიჩქარით. ამიაკი ტოქსიკურია, ამიტომ ღვიძლი მას უსაფრთხო შარდოვანად აქცევს.</p>`);
+        parts.push(`<p>ცხიმის რაოდენობა <strong>${v.fat}%</strong> ზრდის ნაღვლის წარმოებას <strong>${r.bile}%</strong>-მდე. ნაღველი გროვდება ნაღვლის ბუშტში და გამოიყოფა წვრილ ნაწლავში, სადაც ცხიმს ემულგირებს ლიპაზებისთვის.</p>`);
+        parts.push(`<p>გლიკოგენის მარაგი არის <strong>${r.glycogen}%</strong>. ღვიძლი არეგულირებს გლუკოზას: ჭამის შემდეგ ინახავს, შიმშილისას კი სისხლში აბრუნებს.</p>`);
+        return parts.join('');
+      }
+    },
+
+    pancreas: {
+      name:'პანკრეასი და გლუკოზის კონტროლი', system:'ენდოკრინული და საჭმლის მომნელებელი სისტემები',
+      description:'პანკრეასი ინსულინსა და გლუკაგონს უშვებს სისხლის გლუკოზის დასარეგულირებლად და წვრილ ნაწლავში ფერმენტებს აგზავნის. შეცვალე გლუკოზა და ნახშირწყლოვანი საკვები.',
+      controls:[
+        {label:'სისხლის გლუკოზა', left:'დაბალი', right:'მაღალი', hint:'β-უჯრედები მაღალ გლუკოზაზე ინსულინს უშვებენ, α-უჯრედები კი დაბალზე — გლუკაგონს.'},
+        {label:'ნახშირწყლოვანი საკვები', left:'მცირე', right:'მეტი', hint:'ნახშირწყლოვანი კერძი ზრდის გლუკოზას და ფერმენტების გამოყოფას.'}
+      ],
+      concepts:['ინსულინი','გლუკაგონი','β-უჯრედები','პანკრეასის ფერმენტები'],
+      readoutLabels:['ინსულინის გამოყოფა','გლუკაგონის გამოყოფა','ფერმენტების გამოყოფა','პროგნოზირებული გლუკოზა'],
+      readoutUnits:['%','%','%','მგ/დლ'],
+      notesList:[
+        (v,r)=> `β-უჯრედები უჯრედებს გლუკოზის ათვისებას ეხმარებიან (${r.insulin}%).`,
+        (v,r)=> `α-უჯრედები ღვიძლს გლუკოზის გამოშვებას სთხოვენ (${r.glucagon}%).`,
+        (v,r)=> `ამილაზა, ლიპაზა და პროტეაზები პანკრეასის სადინრით წვრილ ნაწლავში მიედინებიან (${r.enzymes}%).`,
+        (v,r)=> `მოდელური პროგნოზი პანკრეასის პასუხის შემდეგ: ${r.after} მგ/დლ.`
+      ],
+      stateFor:(v,r)=> r.insulin>75 ? {label:'ინსულინის დომინანტური პასუხი',tone:'amber'} : (r.glucagon>60 ? {label:'გლუკაგონის დომინანტური პასუხი',tone:'amber'} : {label:'გლუკოზა დაბალანსებულია',tone:'teal'}),
+      explain:(v,r)=>{
+        const parts=[];
+        parts.push(`<p>გლუკოზა <strong>${v.glucose} მგ/დლ</strong>-ია, ამიტომ β-უჯრედები ინსულინს <strong>${r.insulin}%</strong>-ზე უშვებენ. ინსულინი უჯრედებს გლუკოზის ათვისებასა და გლიკოგენად შენახვას ეხმარება.</p>`);
+        parts.push(`<p>α-უჯრედები გლუკაგონს <strong>${r.glucagon}%</strong>-ზე არეგულირებენ. გლუკაგონი ძირითადად ღვიძლზე მოქმედებს და გლუკოზას სისხლში აბრუნებს — ეს ინსულინის უარყოფითი უკუკავშირის პარტნიორია.</p>`);
+        parts.push(`<p>ნახშირწყლოვანი საკვები <strong>${v.carb}%</strong> ფერმენტების გამოყოფას <strong>${r.enzymes}%</strong>-მდე ზრდის. ამ პასუხის შემდეგ სავარაუდო გლუკოზაა <strong>${r.after} მგ/დლ</strong>.</p>`);
+        return parts.join('');
+      }
+    },
+
+    thyroid: {
+      name:'ფარისებრი ჯირკვლის უკუკავშირი', system:'ენდოკრინული სისტემა',
+      description:'ფარისებრი ჯირკვალი იოდს იყენებს T3/T4 ჰორმონებისთვის, რომლებიც მეტაბოლიზმს განსაზღვრავენ. შეცვალე იოდი და TSH და ნახე უკუკავშირის ციკლი.',
+      controls:[
+        {label:'იოდის ხელმისაწვდომობა', left:'დეფიციტი', right:'საკმარისი', hint:'იოდი T3 და T4 ჰორმონების შესაქმნელადაა საჭირო.'},
+        {label:'TSH სტიმულაცია', left:'დაბალი', right:'მაღალი', hint:'ჰიპოფიზის TSH ასტიმულებს ჯირკვალს; მაღალი T3/T4 კი TSH-ს ამცირებს.'}
+      ],
+      concepts:['T3 / T4','TSH','უარყოფითი უკუკავშირი','ბაზალური მეტაბოლიზმი'],
+      readoutLabels:['T3/T4 გამოყოფა','ბაზალური მეტაბოლიზმი','გულის ცემის ტენდენცია','სხეულის ტემპერატურა'],
+      readoutUnits:['%','%','დარტყმა/წთ','°C'],
+      notesList:[
+        (v,r)=> `იოდის ჩართვა თირეოგლობულინში ჰორმონებს ქმნის (${r.hormone}%).`,
+        (v,r)=> `მეტაბოლიზმის შეფარებითი დონე: ${r.bmr}%.`,
+        (v,r)=> `თირეოიდული ჰორმონი გულის ცემას აჩქარებს (${r.hr} დარტყმა/წთ).`,
+        (v,r)=> `თერმოგენური ეფექტი: სავარაუდო ტემპერატურა ${r.temp.toFixed(1)}°C.`
+      ],
+      stateFor:(v,r)=> r.hormone<30 ? {label:'ჰორმონის დაბალი გამოყოფა',tone:'rose'} : (r.hormone>80 ? {label:'ჰორმონის მაღალი გამოყოფა',tone:'amber'} : {label:'ევთირეოიდული დიაპაზონი',tone:'teal'}),
+      explain:(v,r)=>{
+        const parts=[];
+        parts.push(`<p>იოდი <strong>${v.iodine}%</strong> და ჰიპოფიზის TSH <strong>${v.tsh}%</strong> T3/T4-ის გამოყოფას <strong>${r.hormone}%</strong>-ზე განსაზღვრავენ. იოდი თირეოგლობულინში შედის და ამ ჰორმონებს ქმნის.</p>`);
+        parts.push(`<p>ჰორმონები ბაზალურ მეტაბოლიზმს <strong>${r.bmr}%</strong>-მდე ზრდიან, გულის ცემას <strong>${r.hr} დარტყმა/წთ</strong>-მდე აჩქარებენ და სხეულის ტემპერატურას <strong>${r.temp.toFixed(1)}°C</strong>-მდე ზრდიან.</p>`);
+        parts.push(`<p><strong>უარყოფითი უკუკავშირი:</strong> როცა T3/T4 მაღალია, ჰიპოფიზი TSH-ს ამცირებს; როცა დაბალია — ზრდის. ასე მეტაბოლიზმი სტაბილურ დიაპაზონში რჩება.</p>`);
+        return parts.join('');
+      }
+    },
+
+    vision: {
+      name:'თვალი და აკომოდაცია', system:'ნერვული სისტემა · გრძნობის ორგანო',
+      description:'თვალი სინათლის მიხედვით გუგას ავიწროებს, ლინზას კი სიშორის მიხედვით აფორმებს. შეცვალე სინათლე და ფოკუსირების მოთხოვნა.',
+      controls:[
+        {label:'სინათლის ინტენსივობა', left:'მკრთალი', right:'კაშკაშა', hint:'კაშკაშა შუქზე გუგა ვიწროვდება, რათა ბადურა დაიცვას.'},
+        {label:'აკომოდაციის მოთხოვნა', left:'შორეული', right:'ახლო', hint:'ახლო საგნისთვის ცილიარული კუნთი ლინზას უფრო ამრგვალებს.'}
+      ],
+      concepts:['გუგის რეფლექსი','ლინზის აკომოდაცია','ბადურა','მხედველობის სიმახვილე'],
+      readoutLabels:['გუგის დიამეტრი','ლინზის აკომოდაცია','ბადურას გაღიზიანება','სავარაუდო სიმახვილე'],
+      readoutUnits:['%','%','%','%'],
+      notesList:[
+        (v,r)=> `გუგა ${r.pupil}%-ია: კაშკაშა შუქზე ვიწროვდება, მკრთალზე — ფართოვდება.`,
+        (v,r)=> `ცილიარული კუნთი ლინზას აკომოდაციის ${r.accommodation}%-ზე ცვლის.`,
+        (v,r)=> `ფოტორეცეპტორების გააქტიურება: ${r.retinal}%.`,
+        (v,r)=> `ფოკუსის ხარისხი ფოვეაზე: ${r.acuity}%.`
+      ],
+      stateFor:(v,r)=> r.acuity<60 ? {label:'ფოკუსი დაძაბულია',tone:'amber'} : (v.light>85 ? {label:'გუგის შეკუმშვა კაშკაშა შუქზე',tone:'teal'} : {label:'მკაფიო ფოკუსი',tone:'teal'}),
+      explain:(v,r)=>{
+        const parts=[];
+        parts.push(`<p>სინათლე <strong>${v.light}%</strong> გუგას ზომას <strong>${r.pupil}%</strong>-მდე ცვლის. კაშკაშა შუქზე გუგა ვიწროვდება და ბადურას ნაკლები შუქი აღწევს; მკრთალზე ფართოვდება და მეტ ფოტონს იჭერს.</p>`);
+        parts.push(`<p>ფოკუსირების მოთხოვნა <strong>${v.focus}%</strong> ლინზის აკომოდაციას <strong>${r.accommodation}%</strong>-მდე ზრდის. ახლო მხედველობისას ცილიარული კუნთი იკუმშება და ლინზა უფრო მრგვალი და ძლიერი ხდება.</p>`);
+        parts.push(`<p>ბადურას გაღიზიანება <strong>${r.retinal}%</strong>, სავარაუდო სიმახვილე კი <strong>${r.acuity}%</strong>-ია. მკაფიო მხედველობისთვის საჭიროა როგორც საკმარისი შუქი, ისე სწორი ფოკუსი ფოვეაზე.</p>`);
+        return parts.join('');
+      }
+    },
+
+    hearing: {
+      name:'ყური და სმენა', system:'ნერვული სისტემა · გრძნობის ორგანო',
+      description:'კოხლეა ბგერას სიხშირის მიხედვით ანაწილებს, თმის უჯრედები კი ვიბრაციას ნერვულ სიგნალად აქცევენ. შეცვალე სიხშირე და ხმის სიძლიერე.',
+      controls:[
+        {label:'ბგერის სიხშირე', left:'დაბალი ტონი', right:'მაღალი ტონი', hint:'მაღალი სიხშირე კოხლეის ფუძესთან მწვერვალობს, დაბალი — წვერთან.'},
+        {label:'ბგერის ინტენსივობა', left:'ჩუმი', right:'ხმამაღალი', hint:'უფრო ხმამაღალი ბგერა თმის უჯრედების ბევრ ღრძილს ახრის და იმპულსებს ახშირებს.'}
+      ],
+      concepts:['კოხლეა','ბაზილარული მემბრანა','თმის უჯრედები','ტონოტოპია'],
+      readoutLabels:['მაქსიმალური ადგილი','თმის უჯრედების აქტივობა','აღქმული ხმამაღლება','ხმაურის რისკის ინდექსი'],
+      readoutUnits:['%','%','%','%'],
+      notesList:[
+        (v,r)=> `ბაზილარული მემბრანის მაქსიმალური რხევა: ${r.place}% (ფუძე = მაღალი ტონი, წვერი = დაბალი).`,
+        (v,r)=> `მექანოტრანსდუქცია ნერვულ სიგნალად გარდაიქმნება (${r.hair}%).`,
+        (v,r)=> `აღქმული სიძლიერე: ${r.loudness}%.`,
+        (v,r)=> r.risk>0 ? `ხანგრძლივმა ხმამაღალმა ზემოქმედებამ შეიძლება თმის უჯრედები დააზიანოს (${r.risk}%).` : 'ხმაურის რისკი ამ დონეზე მცირეა.'
+      ],
+      stateFor:(v,r)=> r.risk>25 ? {label:'ხმამაღალი ზემოქმედება',tone:'rose'} : (r.hair<15 ? {label:'სმენის ზღურბლთან ახლოს',tone:'amber'} : {label:'სმენადი სიგნალი',tone:'teal'}),
+      explain:(v,r)=>{
+        const parts=[];
+        parts.push(`<p><strong>${v.freq} ჰც</strong> ტონი ბაზილარულ მემბრანას ყველაზე მეტად ააქტიურებს კოხლეის <strong>${r.place}%</strong>-ზე. მაღალი სიხშირეები მყარ ფუძესთან მწვერვალობენ, დაბალები უფრო შორს, მოქნილ წვერთან მიედინებიან.</p>`);
+        parts.push(`<p>ინტენსივობა <strong>${v.intensity}%</strong> თმის უჯრედების სტერეოცილიებს ახრის და მათ აქტივობას <strong>${r.hair}%</strong>-მდე ზრდის. სმენის ნერვი ამ ნიმუშს ტვინს გადასცემს.</p>`);
+        if (r.risk>0) parts.push(`<p><strong>ხმაურის რისკის ინდექსი ${r.risk}%:</strong> ხანგრძლივმა ხმამაღალმა ზემოქმედებამ შეიძლება თმის უჯრედები დააზიანოს, ხოლო ადამიანის თმის უჯრედები არ აღდგება.</p>`);
+        return parts.join('');
+      }
+    },
+
+    skin: {
+      name:'კანი და თერმორეგულაცია', system:'კანის სისტემა',
+      description:'კანი სხეულის უდიდესი ორგანოა. შეცვალე გარემოს ტემპერატურა და ოფლის გამოყოფა და ნახე, როგორ არეგულირებს სისხლის ნაკადი და აორთქლება სხეულის ტემპერატურას.',
+      controls:[
+        {label:'გარემოს ტემპერატურა', left:'ცივი', right:'ცხელი', hint:'ცხელ გარემოში მცირდება სითბოს დაკარგვა გამოსხივებით და კონვექციით.'},
+        {label:'ოფლის გამოყოფა', left:'მინიმალური', right:'უხვი', hint:'ოფლის აორთქლება კანის ზედაპირიდან სითბოს აშორებს.'}
+      ],
+      concepts:['ვაზოდილატაცია','საოფლე ჯირკვლები','აორთქლებით გაგრილება','ჰომეოსტაზი'],
+      readoutLabels:['კანის სისხლის ნაკადი','სითბოს დაკარგვის უნარი','კანის ტემპერატურა','აორთქლებით გაგრილება'],
+      readoutUnits:['%','%','°C','%'],
+      notesList:[
+        (v,r)=> `ვაზოდილატაცია თბილ სისხლს კანის ზედაპირზე მოაქვს (${r.vaso}%).`,
+        (v,r)=> `გამოსხივება, კონვექცია და ოფლი ერთად სითბოს დაკარგვას უზრუნველყოფენ (${r.heatLoss}%).`,
+        (v,r)=> `სავარაუდო ზედაპირის ტემპერატურა: ${r.skinTemp.toFixed(1)}°C.`,
+        (v,r)=> `ოფლის აორთქლება ფარულ სითბოს აშორებს (${r.evap}%).`
+      ],
+      stateFor:(v,r)=> r.heatLoss<25 ? {label:'სითბოს შენარჩუნება',tone:'amber'} : (r.evap>60 ? {label:'აქტიური გაგრილება',tone:'teal'} : {label:'თერმორეგულაცია',tone:'teal'}),
+      explain:(v,r)=>{
+        const parts=[];
+        parts.push(`<p>გარემოს ტემპერატურა <strong>${v.ambient}°C</strong>-ია, კანის სისხლის ნაკადი კი <strong>${r.vaso}%</strong>-ია. სიცხეში დერმის ჭურჭლები ფართოვდებიან და მეტი თბილი სისხლი ზედაპირზე მოდის; სიცივეში ვიწროვდებიან და სითბოს ინახავენ.</p>`);
+        parts.push(`<p>ოფლის გამოყოფა <strong>${v.sweat}%</strong> აორთქლებით გაგრილებას <strong>${r.evap}%</strong>-მდე ზრდის. ოფლის აორთქლებისას კანიდან ფარული სითბო აშორდება, თუნდაც ჰაერი ცხელი იყოს.</p>`);
+        parts.push(`<p>საერთო სითბოს დაკარგვის უნარი <strong>${r.heatLoss}%</strong>-ია, სავარაუდო კანის ტემპერატურა კი <strong>${r.skinTemp.toFixed(1)}°C</strong>. კანი ასევე ბარიერია, გრძნობის ზედაპირი და იმუნური დაცვის ნაწილი.</p>`);
+        return parts.join('');
+      }
     }
   }
 };
@@ -867,8 +1023,417 @@ const SIMULATIONS = {
       }
       return parts.join('');
     }
+  },
+
+  liver: {
+    id: 'liver',
+    name: 'Liver Metabolism',
+    icon: '🫀',
+    system: 'Digestive system · Accessory organ',
+    description: 'The liver processes nutrients, makes bile, stores glycogen, and detoxifies blood. Change dietary protein and fat to see how its workloads shift.',
+    controls: [
+      { id: 'protein', label: 'Dietary protein', min: 0, max: 100, value: 50, step: 1, unit: '%', left: 'Low protein', right: 'High protein', hint: 'Amino-acid nitrogen is converted into urea for safe excretion.' },
+      { id: 'fat', label: 'Dietary fat', min: 0, max: 100, value: 30, step: 1, unit: '%', left: 'Low fat', right: 'High fat', hint: 'Fat in the duodenum triggers bile release from the gallbladder.' }
+    ],
+    concepts: ['Urea cycle', 'Bile production', 'Glycogen storage', 'Detoxification'],
+    compute(values) {
+      const urea = Math.max(20, Math.min(100, Math.round(30 + values.protein * 0.65)));
+      const bile = Math.max(10, Math.min(100, Math.round(20 + values.fat * 0.75)));
+      const glycogen = Math.max(20, Math.min(100, Math.round(90 - values.protein * 0.25 - values.fat * 0.2)));
+      const detox = Math.max(40, Math.min(100, Math.round(70 + values.protein * 0.2)));
+      return { urea, bile, glycogen, detox };
+    },
+    readouts(values, r) {
+      return [
+        { label: 'Urea synthesis', value: r.urea, unit: '%', note: 'Ammonia → urea for safe kidney excretion.', bar: r.urea, tone: r.urea > 85 ? 'amber' : 'teal' },
+        { label: 'Bile production', value: r.bile, unit: '%', note: 'Emulsifies dietary fats in the duodenum.', bar: r.bile, tone: 'teal' },
+        { label: 'Glycogen storage', value: r.glycogen, unit: '%', note: 'Hepatocytes store glucose as glycogen.', bar: r.glycogen, tone: r.glycogen < 45 ? 'amber' : 'teal' },
+        { label: 'Detoxification load', value: r.detox, unit: '%', note: 'Phase I / II metabolic capacity model.', bar: r.detox, tone: r.detox > 85 ? 'amber' : 'teal' }
+      ];
+    },
+    state(values, r) {
+      if (r.detox > 85) return { label: 'High metabolic load', tone: 'amber' };
+      if (values.fat > 70) return { label: 'Bile-dominant', tone: 'teal' };
+      return { label: 'Stable metabolism', tone: 'teal' };
+    },
+    explain(values, r) {
+      const parts = [];
+      parts.push(`<p>With protein intake <strong>${values.protein}%</strong>, hepatocytes convert amino-acid nitrogen into urea at <strong>${r.urea}%</strong> capacity. Ammonia is toxic, so the liver packages it into urea for the kidneys to excrete.</p>`);
+      parts.push(`<p>Fat intake <strong>${values.fat}%</strong> raises bile production to <strong>${r.bile}%</strong>. Bile is stored in the gallbladder and released into the duodenum, where it emulsifies fat so lipases can work.</p>`);
+      parts.push(`<p>Glycogen storage is <strong>${r.glycogen}%</strong>. The liver balances storage and release of glucose to keep blood sugar steady between meals.</p>`);
+      return parts.join('');
+    }
+  },
+
+  pancreas: {
+    id: 'pancreas',
+    name: 'Pancreas & Glucose Control',
+    icon: '🧬',
+    system: 'Endocrine & digestive systems',
+    description: 'The pancreas releases insulin and glucagon to control blood glucose, and digestive enzymes into the small intestine. Adjust glucose and carbohydrate load.',
+    controls: [
+      { id: 'glucose', label: 'Blood glucose', min: 60, max: 240, value: 95, step: 1, unit: ' mg/dL', left: 'Low', right: 'High', hint: 'β-cells sense high glucose and release insulin; α-cells respond to low glucose.' },
+      { id: 'carb', label: 'Carbohydrate load', min: 0, max: 100, value: 40, step: 1, unit: '%', left: 'Low', right: 'High', hint: 'A carbohydrate-rich meal raises glucose and stimulates digestive enzyme output.' }
+    ],
+    concepts: ['Insulin', 'Glucagon', 'β-cells', 'Digestive enzymes'],
+    compute(values) {
+      const insulin = Math.max(0, Math.min(100, Math.round((values.glucose - 70) * 0.8 + values.carb * 0.25)));
+      const glucagon = Math.max(5, Math.min(100, Math.round((100 - values.glucose) * 0.9 + 20)));
+      const enzymes = Math.max(10, Math.min(100, Math.round(30 + values.carb * 0.65)));
+      const after = Math.max(65, Math.min(240, Math.round(values.glucose - values.carb * 0.35 - insulin * 0.12)));
+      return { insulin, glucagon, enzymes, after };
+    },
+    readouts(values, r) {
+      return [
+        { label: 'Insulin secretion', value: r.insulin, unit: '%', note: 'β-cells lower blood glucose.', bar: r.insulin, tone: r.insulin > 75 ? 'amber' : 'teal' },
+        { label: 'Glucagon secretion', value: r.glucagon, unit: '%', note: 'α-cells raise blood glucose.', bar: r.glucagon, tone: r.glucagon > 60 ? 'amber' : 'teal' },
+        { label: 'Digestive enzyme output', value: r.enzymes, unit: '%', note: 'Pancreatic juice enters the duodenum.', bar: r.enzymes, tone: 'teal' },
+        { label: 'Projected glucose', value: r.after, unit: 'mg/dL', note: 'After the pancreatic response (model).', bar: Math.min(100, (r.after / 240) * 100), tone: r.after > 180 ? 'rose' : r.after > 140 ? 'amber' : 'teal' }
+      ];
+    },
+    state(values, r) {
+      if (r.insulin > 75) return { label: 'Insulin-dominant', tone: 'amber' };
+      if (r.glucagon > 60) return { label: 'Glucagon-dominant', tone: 'amber' };
+      return { label: 'Glucose balanced', tone: 'teal' };
+    },
+    explain(values, r) {
+      const parts = [];
+      parts.push(`<p>At glucose <strong>${values.glucose} mg/dL</strong>, pancreatic β-cells release insulin at <strong>${r.insulin}%</strong>. Insulin helps cells take up glucose and stores excess as glycogen.</p>`);
+      parts.push(`<p>α-cells adjust glucagon to <strong>${r.glucagon}%</strong>. Glucagon acts mainly on the liver, raising blood glucose when it falls too low — a negative-feedback pair with insulin.</p>`);
+      parts.push(`<p>A carbohydrate load of <strong>${values.carb}%</strong> drives enzyme output to <strong>${r.enzymes}%</strong>. Pancreatic amylase, lipase, and proteases reach the duodenum through the pancreatic duct.</p>`);
+      parts.push(`<p>The projected glucose after this response is <strong>${r.after} mg/dL</strong> in this simplified model.</p>`);
+      return parts.join('');
+    }
+  },
+
+  thyroid: {
+    id: 'thyroid',
+    name: 'Thyroid Feedback Loop',
+    icon: '🦋',
+    system: 'Endocrine system',
+    description: 'The thyroid uses iodine to make T3/T4, which set metabolic rate. Adjust iodine availability and TSH stimulation to explore the feedback loop.',
+    controls: [
+      { id: 'iodine', label: 'Iodine availability', min: 0, max: 100, value: 70, step: 1, unit: '%', left: 'Deficient', right: 'Abundant', hint: 'Iodine is required to synthesize thyroid hormones T3 and T4.' },
+      { id: 'tsh', label: 'TSH stimulation', min: 0, max: 100, value: 45, step: 1, unit: '%', left: 'Low', right: 'High', hint: 'Pituitary TSH stimulates the thyroid; high T3/T4 feeds back to reduce TSH.' }
+    ],
+    concepts: ['T3 / T4', 'TSH', 'Negative feedback', 'Basal metabolic rate'],
+    compute(values) {
+      const hormone = Math.max(5, Math.min(100, Math.round(values.iodine * 0.65 + values.tsh * 0.45)));
+      const bmr = Math.max(60, Math.min(130, Math.round(60 + hormone * 0.65)));
+      const hr = Math.max(55, Math.min(115, Math.round(58 + hormone * 0.45)));
+      const temp = Math.max(36.1, Math.min(38.2, +(36.4 + hormone * 0.02).toFixed(1)));
+      return { hormone, bmr, hr, temp };
+    },
+    readouts(values, r) {
+      return [
+        { label: 'T3/T4 output', value: r.hormone, unit: '%', note: 'Thyroid hormone synthesis.', bar: r.hormone, tone: r.hormone < 30 ? 'rose' : r.hormone > 80 ? 'amber' : 'teal' },
+        { label: 'Basal metabolic rate', value: r.bmr, unit: '%', note: 'Relative to reference metabolism.', bar: Math.min(100, r.bmr), tone: 'teal' },
+        { label: 'Heart-rate tendency', value: r.hr, unit: 'bpm', note: 'Thyroid hormone increases chronotropy.', bar: Math.min(100, r.hr), tone: r.hr > 95 ? 'amber' : 'teal' },
+        { label: 'Core temperature', value: r.temp.toFixed(1), unit: '°C', note: 'Thermogenic effect of T3/T4.', bar: Math.min(100, (r.temp / 40) * 100), tone: r.temp > 37.5 ? 'amber' : 'teal' }
+      ];
+    },
+    state(values, r) {
+      if (r.hormone < 30) return { label: 'Low thyroid output', tone: 'rose' };
+      if (r.hormone > 80) return { label: 'High thyroid output', tone: 'amber' };
+      return { label: 'Euthyroid range', tone: 'teal' };
+    },
+    explain(values, r) {
+      const parts = [];
+      parts.push(`<p>Iodine <strong>${values.iodine}%</strong> and pituitary TSH <strong>${values.tsh}%</strong> set T3/T4 output near <strong>${r.hormone}%</strong>. Iodine is incorporated into thyroglobulin to make these hormones.</p>`);
+      parts.push(`<p>Thyroid hormone raises basal metabolic rate to <strong>${r.bmr}%</strong> and nudges heart rate toward <strong>${r.hr} bpm</strong>. It also increases heat production, giving an estimated core temperature of <strong>${r.temp.toFixed(1)}°C</strong>.</p>`);
+      parts.push(`<p><strong>Negative feedback:</strong> when T3/T4 is high, the pituitary reduces TSH; when it is low, TSH rises to stimulate the gland. This keeps metabolism within a workable range.</p>`);
+      return parts.join('');
+    }
+  },
+
+  vision: {
+    id: 'vision',
+    name: 'Eye & Accommodation',
+    icon: '👁️',
+    system: 'Nervous system · Sense organ',
+    description: 'The eye adjusts pupil size for light and lens shape for focus. Change light intensity and focusing demand to see pupil, lens, and acuity responses.',
+    controls: [
+      { id: 'light', label: 'Light intensity', min: 0, max: 100, value: 60, step: 1, unit: '%', left: 'Dim', right: 'Bright', hint: 'Bright light constricts the pupil to protect the retina.' },
+      { id: 'focus', label: 'Accommodation demand', min: 0, max: 100, value: 70, step: 1, unit: '%', left: 'Distant', right: 'Near', hint: 'Near objects require the ciliary muscle to thicken the lens.' }
+    ],
+    concepts: ['Pupil reflex', 'Lens accommodation', 'Retina', 'Visual acuity'],
+    compute(values) {
+      const pupil = Math.max(8, Math.min(75, Math.round(75 - values.light * 0.55)));
+      const accommodation = Math.max(0, Math.min(100, Math.round(values.focus * 0.9)));
+      const retinal = Math.max(5, Math.min(100, Math.round(values.light * 0.9)));
+      const acuity = Math.max(35, Math.min(100, Math.round(100 - Math.abs(values.focus - 60) * 0.55)));
+      return { pupil, accommodation, retinal, acuity };
+    },
+    readouts(values, r) {
+      return [
+        { label: 'Pupil diameter', value: r.pupil, unit: '%', note: 'Constricts in bright light.', bar: r.pupil, tone: 'teal' },
+        { label: 'Lens accommodation', value: r.accommodation, unit: '%', note: 'Ciliary muscle changes lens shape.', bar: r.accommodation, tone: 'teal' },
+        { label: 'Retinal stimulus', value: r.retinal, unit: '%', note: 'Photoreceptor activation.', bar: r.retinal, tone: r.retinal < 15 ? 'amber' : 'teal' },
+        { label: 'Estimated acuity', value: r.acuity, unit: '%', note: 'Focus quality (model).', bar: r.acuity, tone: r.acuity < 60 ? 'amber' : 'teal' }
+      ];
+    },
+    state(values, r) {
+      if (r.acuity < 60) return { label: 'Focus strained', tone: 'amber' };
+      if (values.light > 85) return { label: 'Bright-light constriction', tone: 'teal' };
+      return { label: 'Clear focus', tone: 'teal' };
+    },
+    explain(values, r) {
+      const parts = [];
+      parts.push(`<p>Light intensity <strong>${values.light}%</strong> changes pupil size to <strong>${r.pupil}%</strong>. In bright light the pupil constricts, reducing the light reaching the retina; in dim light it dilates to capture more photons.</p>`);
+      parts.push(`<p>Focus demand <strong>${values.focus}%</strong> drives lens accommodation to <strong>${r.accommodation}%</strong>. The ciliary muscle contracts for near vision, making the lens rounder and more powerful.</p>`);
+      parts.push(`<p>Retinal stimulus is <strong>${r.retinal}%</strong> and estimated acuity <strong>${r.acuity}%</strong>. Sharp vision requires both enough light and correct focus onto the fovea.</p>`);
+      return parts.join('');
+    }
+  },
+
+  hearing: {
+    id: 'hearing',
+    name: 'Ear & Hearing',
+    icon: '👂',
+    system: 'Nervous system · Sense organ',
+    description: 'The cochlea separates sound by frequency and hair cells convert vibrations into nerve signals. Adjust pitch and loudness to explore tonotopy.',
+    controls: [
+      { id: 'freq', label: 'Sound frequency', min: 100, max: 8000, value: 1000, step: 10, unit: ' Hz', left: 'Low pitch', right: 'High pitch', hint: 'High frequencies peak near the cochlear base; low frequencies near the apex.' },
+      { id: 'intensity', label: 'Sound intensity', min: 0, max: 100, value: 50, step: 1, unit: '%', left: 'Quiet', right: 'Loud', hint: 'Louder sounds bend more hair-cell stereocilia and raise firing rate.' }
+    ],
+    concepts: ['Cochlea', 'Basilar membrane', 'Hair cells', 'Tonotopy'],
+    compute(values) {
+      const place = Math.max(0, Math.min(100, Math.round(((Math.log10(values.freq) - 2) / 1.9) * 100)));
+      const hair = Math.max(0, Math.min(100, Math.round(values.intensity * (0.6 + place / 300))));
+      const loudness = Math.max(0, Math.min(100, Math.round(values.intensity * 0.9)));
+      const risk = values.intensity > 75 ? Math.max(0, Math.min(100, Math.round((values.intensity - 70) * 3))) : 0;
+      return { place, hair, loudness, risk };
+    },
+    readouts(values, r) {
+      return [
+        { label: 'Peak location', value: r.place, unit: '%', note: 'Base = high pitch, apex = low pitch.', bar: r.place, tone: 'teal' },
+        { label: 'Hair-cell activation', value: r.hair, unit: '%', note: 'Mechanotransduction into nerve signals.', bar: r.hair, tone: r.hair < 15 ? 'amber' : 'teal' },
+        { label: 'Perceived loudness', value: r.loudness, unit: '%', note: 'Intensity model.', bar: r.loudness, tone: 'teal' },
+        { label: 'Noise-risk index', value: r.risk, unit: '%', note: 'Prolonged loud exposure risk.', bar: r.risk, tone: r.risk > 25 ? 'rose' : 'teal' }
+      ];
+    },
+    state(values, r) {
+      if (r.risk > 25) return { label: 'Loud exposure', tone: 'rose' };
+      if (r.hair < 15) return { label: 'Near threshold', tone: 'amber' };
+      return { label: 'Audible signal', tone: 'teal' };
+    },
+    explain(values, r) {
+      const parts = [];
+      parts.push(`<p>A tone of <strong>${values.freq} Hz</strong> makes the basilar membrane vibrate maximally near <strong>${r.place}%</strong> along the cochlea. High frequencies peak at the stiff base; low frequencies travel farther to the flexible apex.</p>`);
+      parts.push(`<p>Intensity <strong>${values.intensity}%</strong> bends stereocilia on hair cells, activating them to <strong>${r.hair}%</strong> and producing a perceived loudness of <strong>${r.loudness}%</strong>. The auditory nerve carries this pattern to the brain.</p>`);
+      if (r.risk > 0) parts.push(`<p><strong>Noise-risk index ${r.risk}%:</strong> prolonged loud exposure can damage hair cells, which do not regenerate in humans.</p>`);
+      return parts.join('');
+    }
+  },
+
+  skin: {
+    id: 'skin',
+    name: 'Skin & Thermoregulation',
+    icon: '🌡️',
+    system: 'Integumentary system',
+    description: 'Skin is the largest organ. Adjust ambient temperature and sweating to see how blood flow and evaporation regulate body temperature.',
+    controls: [
+      { id: 'ambient', label: 'Ambient temperature', min: 0, max: 40, value: 22, step: 1, unit: '°C', left: 'Cold', right: 'Hot', hint: 'Hot surroundings reduce heat loss by radiation and convection.' },
+      { id: 'sweat', label: 'Sweating response', min: 0, max: 100, value: 30, step: 1, unit: '%', left: 'Minimal', right: 'Profuse', hint: 'Evaporation of sweat removes heat from the skin surface.' }
+    ],
+    concepts: ['Vasodilation', 'Sweat glands', 'Evaporative cooling', 'Homeostasis'],
+    compute(values) {
+      const vaso = Math.max(5, Math.min(100, Math.round(30 + (values.ambient - 18) * 4 + values.sweat * 0.25)));
+      const heatLoss = Math.max(5, Math.min(100, Math.round(25 + (values.ambient - 15) * 2.2 + values.sweat * 0.55)));
+      const skinTemp = Math.max(30, Math.min(37, +(32 + (values.ambient - 20) * 0.08 - values.sweat * 0.02).toFixed(1)));
+      const evap = Math.max(0, Math.min(100, Math.round(values.sweat * 0.85)));
+      return { vaso, heatLoss, skinTemp, evap };
+    },
+    readouts(values, r) {
+      return [
+        { label: 'Cutaneous blood flow', value: r.vaso, unit: '%', note: 'Vasodilation brings warm blood to the surface.', bar: r.vaso, tone: 'teal' },
+        { label: 'Heat-loss capacity', value: r.heatLoss, unit: '%', note: 'Radiation, convection, and sweat.', bar: r.heatLoss, tone: r.heatLoss < 25 ? 'amber' : 'teal' },
+        { label: 'Skin temperature', value: r.skinTemp.toFixed(1), unit: '°C', note: 'Estimated surface temperature.', bar: Math.min(100, (r.skinTemp / 40) * 100), tone: 'teal' },
+        { label: 'Evaporative cooling', value: r.evap, unit: '%', note: 'Sweat evaporation removes heat.', bar: r.evap, tone: r.evap > 60 ? 'amber' : 'teal' }
+      ];
+    },
+    state(values, r) {
+      if (r.heatLoss < 25) return { label: 'Conserving heat', tone: 'amber' };
+      if (r.evap > 60) return { label: 'Cooling actively', tone: 'teal' };
+      return { label: 'Thermoregulating', tone: 'teal' };
+    },
+    explain(values, r) {
+      const parts = [];
+      parts.push(`<p>At ambient <strong>${values.ambient}°C</strong>, skin blood flow is <strong>${r.vaso}%</strong>. In heat, dermal vessels dilate so more warm blood reaches the surface; in cold, they constrict to conserve heat.</p>`);
+      parts.push(`<p>Sweating <strong>${values.sweat}%</strong> adds evaporative cooling <strong>${r.evap}%</strong>. As sweat evaporates, it takes latent heat from the skin, cooling the body even when air temperature is high.</p>`);
+      parts.push(`<p>Combined heat-loss capacity is <strong>${r.heatLoss}%</strong>, giving an estimated skin temperature of <strong>${r.skinTemp.toFixed(1)}°C</strong>. The skin also acts as a barrier, sensory surface, and immune defense.</p>`);
+      return parts.join('');
+    }
   }
 };
+
+/* ============================================
+   GENERATED ORGAN SIMULATIONS
+   ============================================ */
+function genClamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+const GEN_CONTROLS = {
+  demand: ["demand", "Functional demand", 0, 100, 40, "%", "Rest", "Maximum", "Higher activity increases workload.", "ფუნქციური მოთხოვნა", "დასვენება", "მაქსიმუმი", "მეტი აქტივობა დატვირთვას ზრდის."],
+  supply: ["supply", "Blood flow / supply", 40, 100, 80, "%", "Reduced", "Optimal", "Better perfusion supports function.", "სისხლის ნაკადი", "შემცირებული", "ოპტიმალური", "უკეთესი მიმოქცევა ფუნქციას ეხმარება."],
+  oxygen: ["oxygen", "Oxygen availability", 40, 100, 85, "%", "Low", "High", "Oxygen delivery limits metabolic processes.", "ჟანგბადის ხელმისაწვდომობა", "დაბალი", "მაღალი", "ჟანგბადი მეტაბოლურ პროცესებს განსაზღვრავს."],
+  nutrient: ["nutrient", "Nutrient availability", 20, 100, 65, "%", "Low", "High", "More substrate supports synthesis and energy.", "საკვები ნივთიერებები", "დაბალი", "მაღალი", "მეტი სუბსტრატი ენერგიას ეხმარება."],
+  fluid: ["fluid", "Fluid load", 20, 100, 60, "%", "Low", "High", "Fluid balance affects filtration and transit.", "სითხის დატვირთვა", "დაბალი", "მაღალი", "სითხის ბალანსი ფილტრაციას ეხმარება."],
+  stimulus: ["stimulus", "Stimulus strength", 0, 100, 45, "%", "Weak", "Strong", "A stronger stimulus increases the response.", "სტიმულის ძალა", "სუსტი", "ძლიერი", "ძლიერი სტიმული პასუხს აძლიერებს."],
+  hormone: ["hormone", "Hormone level", 0, 100, 50, "%", "Low", "High", "Hormones regulate target tissues via feedback.", "ჰორმონის დონე", "დაბალი", "მაღალი", "ჰორმონები უკუკავშირით არეგულირებენ."],
+  load: ["load", "Workload", 0, 100, 40, "%", "Light", "Heavy", "Higher workload raises demand and strain.", "დატვირთვა", "მსუბუქი", "მძიმე", "მაღალი დატვირთვა მოთხოვნას ზრდის."],
+  airway: ["airway", "Airway openness", 30, 100, 80, "%", "Narrow", "Open", "Wider airways reduce airflow resistance.", "სასუნთქი გზები", "ვიწრო", "ღია", "ფართო გზები წინაღობას ამცირებს."],
+  enzyme: ["enzyme", "Enzyme activity", 20, 100, 70, "%", "Low", "High", "Enzymes speed digestion when conditions are favorable.", "ფერმენტული აქტივობა", "დაბალი", "მაღალი", "ფერმენტები მონელებას აჩქარებენ."],
+  movement: ["movement", "Movement demand", 0, 100, 40, "%", "Still", "Active", "Movement drives muscle pumps and transport.", "მოძრაობა", "უძრავი", "აქტიური", "მოძრაობა კუნთის ტუმბოს ააქტიურებს."],
+  temp: ["temp", "Temperature challenge", 0, 100, 50, "%", "Cold", "Hot", "Temperature shifts can stress enzymes and tissues.", "ტემპერატურული ზემოქმედება", "ცივი", "ცხელი", "ტემპერატურა ქსოვილებს მოქმედებს."],
+  light: ["light", "Light intensity", 0, 100, 60, "%", "Dim", "Bright", "Light changes hormonal and sensory signaling.", "სინათლე", "მკრთალი", "კაშკაშა", "სინათლე ჰორმონულ სიგნალებს ცვლის."],
+};
+
+function G(id,n,i,s,ka,kas,f,m,c,r,st,kast,warn) { return {id,n,i,s,ka,kas,f,m,c,r,st,kast,warn:warn||'high'}; }
+const ORGAN_SIM_LIBRARY = [
+  G("brain","Brain","🧠","Nervous system","ტვინი","ნერვული სისტემა","The brain integrates sensory input, controls movement, and regulates body systems.","Neurons communicate by electrical impulses and chemical synapses; oxygen supply and demand change signal output.",["demand", "oxygen"],[["Neural output", "%", 60, 0.55, 0.25, 0, 100, "high"], ["Conduction speed", "m/s", 70, 0.35, 0.2, 20, 120, "low"], ["Processing focus", "%", 72, 0.45, 0.18, 0, 100, "low"], ["Metabolic load", "%", 45, 0.5, -0.3, 0, 100, "high"]],["Low neural activity", "Balanced signaling", "High neural activity"],["დაბალი ნერვული აქტივობა", "დაბალანსებული სიგნალი", "მაღალი ნერვული აქტივობა"],"high"),
+  G("spinal-cord","Spinal Cord","🦴","Nervous system","ზურგის ტვინი","ნერვული სისტემა","The spinal cord carries signals between brain and body and coordinates rapid reflexes.","Reflex arcs respond before the brain processes the stimulus; conduction depends on intact pathways.",["stimulus", "supply"],[["Reflex strength", "%", 55, 0.6, 0.2, 0, 100, "high"], ["Signal transmission", "%", 78, 0.25, 0.25, 0, 100, "low"], ["Sensory input", "%", 60, 0.55, 0.1, 0, 100, "high"], ["Motor output", "%", 58, 0.5, 0.15, 0, 100, "high"]],["Weak reflex", "Normal reflex", "Strong reflex"],["სუსტი რეფლექსი", "ნორმალური რეფლექსი", "ძლიერი რეფლექსი"],"high"),
+  G("nerves","Nerves","⚡","Nervous system","ნერვები","ნერვული სისტემა","Nerves transmit electrical signals between the CNS and muscles, organs, and skin.","Myelinated axons conduct faster; stronger stimuli increase firing frequency up to a maximum.",["stimulus", "supply"],[["Firing rate", "Hz", 42, 0.7, 0.15, 0, 100, "high"], ["Conduction speed", "m/s", 55, 0.2, 0.35, 5, 110, "low"], ["Signal reach", "%", 82, 0.2, 0.25, 0, 100, "low"], ["Neural load", "%", 40, 0.55, 0.1, 0, 100, "high"]],["Quiet nerves", "Active signaling", "Intense firing"],["მშვიდი ნერვები", "აქტიური სიგნალი", "ინტენსიური გატარება"],"high"),
+  G("smell","Nose & Smell","👃","Nervous system · Sensory","ცხვირი და ყნოსვა","ნერვული სისტემა · გრძნობა","The nasal cavity detects odor molecules and sends smell information to the brain.","Odorants bind receptors in the olfactory epithelium; higher concentration increases receptor activation.",["stimulus", "airway"],[["Odor detection", "%", 58, 0.65, 0.2, 0, 100, "high"], ["Receptor activation", "%", 62, 0.55, 0.25, 0, 100, "high"], ["Nasal airflow", "%", 70, 0.15, 0.45, 0, 100, "low"], ["Adaptation", "%", 35, 0.4, 0.1, 0, 100, "high"]],["Faint odor", "Clear odor", "Strong odor"],["სუსტი სუნი", "მკაფიო სუნი", "ძლიერი სუნი"],"high"),
+  G("taste","Tongue & Taste","👅","Nervous system · Sensory","ენა და გემო","ნერვული სისტემა · გრძნობა","Taste buds detect sweet, sour, salty, bitter, and umami chemicals in food.","Dissolved molecules stimulate taste receptor cells, which signal through gustatory nerves.",["stimulus", "nutrient"],[["Taste intensity", "%", 60, 0.7, 0.15, 0, 100, "high"], ["Taste-bud activation", "%", 64, 0.6, 0.2, 0, 100, "high"], ["Saliva mixing", "%", 68, 0.2, 0.35, 0, 100, "low"], ["Adaptation", "%", 30, 0.35, 0.1, 0, 100, "high"]],["Mild taste", "Balanced taste", "Strong taste"],["სუსტი გემო", "დაბალანსებული გემო", "ძლიერი გემო"],"high"),
+  G("arteries","Arteries","🩸","Circulatory system","არტერიები","სისხლძარღვთა სისტემა","Arteries carry oxygen-rich blood away from the heart under relatively high pressure.","Elastic walls expand and recoil with each heartbeat, smoothing pulsatile flow.",["demand", "supply"],[["Arterial flow", "%", 68, 0.55, 0.3, 0, 100, "high"], ["Wall pressure", "mmHg", 90, 0.6, 0.25, 50, 160, "high"], ["Oxygen delivery", "%", 88, 0.25, 0.25, 40, 100, "low"], ["Vessel stress", "%", 42, 0.5, 0.2, 0, 100, "high"]],["Low flow", "Stable circulation", "High flow"],["დაბალი ნაკადი", "სტაბილური მიმოქცევა", "მაღალი ნაკადი"],"high"),
+  G("veins","Veins","💙","Circulatory system","ვენები","სისხლძარღვთა სისტემა","Veins return oxygen-poor blood to the heart using valves and muscle pumps.","Venous return depends on skeletal muscle contraction, breathing, and one-way valves.",["movement", "supply"],[["Venous return", "%", 66, 0.55, 0.25, 0, 100, "low"], ["Valve efficiency", "%", 82, 0.15, 0.3, 0, 100, "low"], ["Blood pooling", "%", 30, -0.45, 0.2, 0, 100, "high"], ["Venous pressure", "mmHg", 12, 0.35, 0.2, 2, 30, "high"]],["Slow return", "Steady return", "Fast return"],["ნელი დაბრუნება", "მუდმივი დაბრუნება", "სწრაფი დაბრუნება"],"high"),
+  G("capillaries","Capillaries","🕸️","Circulatory system","კაპილარები","სისხლძარღვთა სისტემა","Capillaries are thin exchange vessels where oxygen, nutrients, and wastes move between blood and tissues.","Tiny diffusion distance means exchange is driven by concentration gradients and blood flow.",["oxygen", "nutrient"],[["Exchange rate", "%", 72, 0.3, 0.3, 0, 100, "low"], ["Oxygen transfer", "%", 80, 0.45, 0.1, 0, 100, "low"], ["Nutrient transfer", "%", 70, 0.1, 0.45, 0, 100, "low"], ["Waste clearance", "%", 65, 0.25, 0.25, 0, 100, "low"]],["Limited exchange", "Effective exchange", "Maximal exchange"],["შეზღუდული გაცვლა", "ეფექტური გაცვლა", "მაქსიმალური გაცვლა"],"high"),
+  G("spleen","Spleen","🫀","Circulatory & Lymphatic","ელენთა","სისხლძარღვთა და ლიმფური სისტემა","The spleen filters old red blood cells and helps mount immune responses.","Macrophages remove damaged cells while lymphocytes detect antigens in splenic tissue.",["demand", "supply"],[["Filtration", "%", 70, 0.35, 0.3, 0, 100, "low"], ["Immune response", "%", 58, 0.55, 0.2, 0, 100, "high"], ["Red-cell recycling", "%", 64, 0.3, 0.25, 0, 100, "low"], ["Workload", "%", 45, 0.5, 0.15, 0, 100, "high"]],["Low activity", "Normal filtering", "High activity"],["დაბალი აქტივობა", "ნორმალური ფილტრაცია", "მაღალი აქტივობა"],"high"),
+  G("thymus","Thymus","🛡️","Circulatory & Lymphatic","თიმუსი","სისხლძარღვთა და ლიმფური სისტემა","The thymus trains T-lymphocytes to recognize pathogens without attacking body tissues.","Developing T cells are selected in the thymus; successful cells leave to patrol the body.",["stimulus", "hormone"],[["T-cell training", "%", 66, 0.35, 0.35, 0, 100, "low"], ["Selection rate", "%", 72, 0.3, 0.25, 0, 100, "low"], ["Mature T-cells", "%", 60, 0.4, 0.3, 0, 100, "low"], ["Maturation load", "%", 44, 0.45, 0.2, 0, 100, "high"]],["Low training", "Balanced training", "High training"],["დაბალი მომზადება", "დაბალანსებული მომზადება", "მაღალი მომზადება"],"high"),
+  G("lymph-nodes","Lymph Nodes","🟢","Circulatory & Lymphatic","ლიმფური კვანძები","ლიმფური სისტემა","Lymph nodes filter lymph and activate immune cells when infection is detected.","Antigens are trapped in the node, where B and T lymphocytes respond.",["stimulus", "fluid"],[["Lymph filtering", "%", 68, 0.25, 0.35, 0, 100, "low"], ["Immune activation", "%", 55, 0.65, 0.15, 0, 100, "high"], ["Lymph flow", "%", 64, 0.15, 0.45, 0, 100, "low"], ["Reactive swelling", "%", 25, 0.45, 0.2, 0, 100, "high"]],["Resting node", "Active surveillance", "Strong response"],["მოსვენებული კვანძი", "აქტიური მეთვალყურეობა", "ძლიერი პასუხი"],"high"),
+  G("lymphatic-vessels","Lymphatic Vessels","🛤️","Circulatory & Lymphatic","ლიმფური ჭურჭლები","ლიმფური სისტემა","Lymphatic vessels drain excess tissue fluid and return it to the bloodstream.","One-way valves and muscle movement push lymph forward through the vessels.",["movement", "fluid"],[["Drainage", "%", 65, 0.45, 0.35, 0, 100, "low"], ["Lymph flow", "%", 62, 0.4, 0.3, 0, 100, "low"], ["Valve efficiency", "%", 80, 0.15, 0.25, 0, 100, "low"], ["Congestion", "%", 28, -0.4, 0.25, 0, 100, "high"]],["Slow drainage", "Steady drainage", "High drainage"],["ნელი დრენაჟი", "მუდმივი დრენაჟი", "მაღალი დრენაჟი"],"high"),
+  G("bone-marrow","Bone Marrow","🦴","Circulatory & Lymphatic","ძვლის ტვინი","სისხლძარღვთა სისტემა","Bone marrow produces red cells, white cells, and platelets.","Hematopoietic stem cells divide and mature into blood cells according to body demand.",["stimulus", "nutrient"],[["Blood-cell output", "%", 62, 0.55, 0.3, 0, 100, "high"], ["Red-cell line", "%", 66, 0.45, 0.25, 0, 100, "low"], ["White-cell line", "%", 55, 0.6, 0.2, 0, 100, "high"], ["Marrow load", "%", 42, 0.5, 0.15, 0, 100, "high"]],["Low production", "Balanced output", "High production"],["დაბალი წარმოება", "დაბალანსებული გამოყოფა", "მაღალი წარმოება"],"high"),
+  G("nasal-cavity","Nasal Cavity","👃","Respiratory system","ცხვირის ღრუ","სასუნთქი სისტემა","The nasal cavity warms, humidifies, and filters air before it reaches the lungs.","Mucus and cilia trap particles while a rich blood supply warms incoming air.",["airway", "temp"],[["Nasal airflow", "%", 70, 0.55, -0.1, 0, 100, "low"], ["Air warming", "%", 68, 0.2, 0.45, 0, 100, "low"], ["Particle filtering", "%", 74, 0.25, 0.2, 0, 100, "low"], ["Airway resistance", "%", 30, -0.5, 0.2, 0, 100, "high"]],["Restricted airflow", "Comfortable breathing", "High airflow"],["შეზღუდული ნაკადი", "კომფორტული სუნთქვა", "მაღალი ნაკადი"],"high"),
+  G("pharynx","Pharynx","🫁","Respiratory & Digestive","ხახა","სასუნთქი და საჭმლის მომნელებელი სისტემა","The pharynx is a shared passage for air and food, directing each to the correct tube.","Swallowing coordinates with breathing so food enters the esophagus, not the airway.",["airway", "load"],[["Airway patency", "%", 78, 0.45, 0.2, 0, 100, "low"], ["Swallow coordination", "%", 72, 0.2, 0.45, 0, 100, "low"], ["Air/food flow", "%", 66, 0.35, 0.35, 0, 100, "high"], ["Aspiration risk", "%", 18, 0.25, 0.35, 0, 100, "high"]],["Compromised passage", "Coordinated passage", "Busy passage"],["დარღვეული გასასვლელი", "კოორდინირებული გასასვლელი", "დატვირთული გასასვლელი"],"high"),
+  G("larynx","Larynx","🎙️","Respiratory system","ხორხი","სასუნთქი სისტემა","The larynx protects the airway and produces sound as air passes through the vocal cords.","Vocal folds vibrate when air pressure and muscle tension are balanced.",["airway", "stimulus"],[["Airflow", "%", 72, 0.5, 0.15, 0, 100, "low"], ["Airway protection", "%", 80, 0.2, 0.3, 0, 100, "low"], ["Voice production", "%", 58, 0.2, 0.6, 0, 100, "high"], ["Vocal strain", "%", 28, 0.15, 0.55, 0, 100, "high"]],["Quiet airway", "Balanced function", "Active phonation"],["მშვიდი გასასვლელი", "დაბალანსებული ფუნქცია", "აქტიური ხმის წარმოება"],"high"),
+  G("trachea","Trachea","🛃","Respiratory system","ტრაქეა","სასუნთქი სისტემა","The trachea conducts air to the bronchi and traps particles with ciliated mucosa.","Cartilage rings keep the airway open while cilia move mucus upward.",["airway", "stimulus"],[["Air conduction", "%", 76, 0.55, 0.15, 0, 100, "low"], ["Mucus clearance", "%", 68, 0.2, 0.45, 0, 100, "low"], ["Airway patency", "%", 82, 0.45, 0.15, 0, 100, "low"], ["Irritation", "%", 22, 0.2, 0.5, 0, 100, "high"]],["Low airflow", "Clear airway", "High airflow"],["დაბალი ნაკადი", "სუფთა გასასვლელი", "მაღალი ნაკადი"],"high"),
+  G("bronchi","Bronchi","🌿","Respiratory system","ბრონქები","სასუნთქი სისტემა","The bronchi split the trachea into left and right airways leading to each lung.","Smooth muscle adjusts airway diameter, changing resistance and airflow distribution.",["airway", "demand"],[["Bronchial flow", "%", 72, 0.55, 0.25, 0, 100, "low"], ["Airway resistance", "%", 28, -0.5, 0.2, 0, 100, "high"], ["Air distribution", "%", 74, 0.3, 0.3, 0, 100, "low"], ["Breathing work", "%", 40, 0.2, 0.5, 0, 100, "high"]],["Restricted flow", "Balanced airflow", "High flow"],["შეზღუდული ნაკადი", "დაბალანსებული ნაკადი", "მაღალი ნაკადი"],"high"),
+  G("bronchioles","Bronchioles","🌱","Respiratory system","ბრონქიოლები","სასუნთქი სისტემა","Bronchioles are small airways that regulate airflow into the alveoli.","Their smooth muscle can constrict or relax, directing air to areas with the best gas exchange.",["airway", "oxygen"],[["Small-airway flow", "%", 68, 0.55, 0.2, 0, 100, "low"], ["Muscle tone", "%", 50, 0.15, 0.4, 0, 100, "high"], ["Alveolar ventilation", "%", 74, 0.4, 0.3, 0, 100, "low"], ["Resistance", "%", 30, -0.5, 0.15, 0, 100, "high"]],["Constricted", "Balanced tone", "Dilated"],["შევიწროებული", "დაბალანსებული ტონუსი", "გაფართოებული"],"high"),
+  G("diaphragm","Diaphragm & Breathing Muscles","💨","Respiratory system","დიაფრაგმა და სუნთქვის კუნთები","სასუნთქი სისტემა","The diaphragm and intercostal muscles create pressure changes that move air in and out.","Contraction lowers thoracic pressure for inhalation; relaxation allows passive exhalation.",["demand", "load"],[["Contraction strength", "%", 65, 0.55, 0.25, 0, 100, "high"], ["Tidal volume", "mL", 500, 3.5, 1.5, 200, 900, "low"], ["Breathing rate", "/min", 14, 0.15, 0.12, 6, 32, "high"], ["Muscle work", "%", 42, 0.35, 0.5, 0, 100, "high"]],["Shallow breathing", "Normal breathing", "Deep breathing"],["ზედაპირული სუნთქვა", "ნორმალური სუნთქვა", "ღრმა სუნთქვა"],"high"),
+  G("mouth","Mouth","😬","Digestive system","პირი","საჭმლის მომნელებელი სისტემა","The mouth begins digestion by chewing food and mixing it with saliva.","Mechanical breakdown increases surface area for enzymes to act on.",["load", "enzyme"],[["Chewing effort", "%", 60, 0.55, 0.2, 0, 100, "high"], ["Saliva mixing", "%", 70, 0.2, 0.45, 0, 100, "low"], ["Food breakdown", "%", 64, 0.45, 0.35, 0, 100, "low"], ["Oral workload", "%", 42, 0.5, 0.15, 0, 100, "high"]],["Minimal chewing", "Effective chewing", "Heavy chewing"],["მინიმალური ღეჭვა", "ეფექტური ღეჭვა", "ინტენსიური ღეჭვა"],"high"),
+  G("salivary-glands","Salivary Glands","💧","Digestive system","სანერწყვო ჯირკვლები","საჭმლის მომნელებელი სისტემა","Salivary glands produce saliva that lubricates food and begins starch digestion.","Amylase breaks starch into smaller sugars while saliva protects the oral mucosa.",["stimulus", "nutrient"],[["Saliva flow", "%", 65, 0.6, 0.2, 0, 100, "low"], ["Amylase activity", "%", 68, 0.25, 0.45, 0, 100, "low"], ["Lubrication", "%", 74, 0.35, 0.25, 0, 100, "low"], ["Secretory load", "%", 40, 0.5, 0.15, 0, 100, "high"]],["Low secretion", "Balanced secretion", "High secretion"],["დაბალი გამოყოფა", "დაბალანსებული გამოყოფა", "მაღალი გამოყოფა"],"high"),
+  G("esophagus","Esophagus","🥢","Digestive system","საყლაპავი","საჭმლის მომნელებელი სისტემა","The esophagus moves swallowed food to the stomach using coordinated muscular waves.","Peristalsis propels the bolus; the lower sphincter prevents reflux.",["load", "movement"],[["Peristaltic wave", "%", 70, 0.45, 0.4, 0, 100, "low"], ["Transit speed", "%", 66, 0.35, 0.35, 0, 100, "high"], ["Sphincter tone", "%", 78, 0.15, 0.3, 0, 100, "low"], ["Transport load", "%", 40, 0.5, 0.2, 0, 100, "high"]],["Slow transit", "Normal transit", "Fast transit"],["ნელი გადაადგილება", "ნორმალური გადაადგილება", "სწრაფი გადაადგილება"],"high"),
+  G("small-intestine","Small Intestine","🌀","Digestive system","წვრილი ნაწლავი","საჭმლის მომნელებელი სისტემა","The small intestine completes digestion and absorbs most nutrients into the blood.","Villi and microvilli increase surface area for absorption of sugars, amino acids, and fats.",["nutrient", "enzyme"],[["Digestion", "%", 72, 0.3, 0.45, 0, 100, "low"], ["Absorption", "%", 76, 0.45, 0.25, 0, 100, "low"], ["Motility", "%", 64, 0.2, 0.4, 0, 100, "high"], ["Nutrient load", "%", 48, 0.55, 0.1, 0, 100, "high"]],["Low absorption", "Efficient absorption", "Maximal absorption"],["დაბალი ათვისება", "ეფექტური ათვისება", "მაქსიმალური ათვისება"],"high"),
+  G("large-intestine","Large Intestine","🟤","Digestive system","მსხვილი ნაწლავი","საჭმლის მომნელებელი სისტემა","The large intestine reclaims water and electrolytes and forms feces.","Colonic bacteria ferment remaining fiber and produce short-chain fatty acids.",["fluid", "nutrient"],[["Water reabsorption", "%", 74, 0.5, 0.15, 0, 100, "low"], ["Electrolyte balance", "%", 76, 0.4, 0.25, 0, 100, "low"], ["Bacterial fermentation", "%", 58, 0.15, 0.5, 0, 100, "high"], ["Transit time", "h", 28, 0.25, 0.35, 8, 60, "high"]],["Fast transit", "Balanced transit", "Slow transit"],["სწრაფი გადაადგილება", "დაბალანსებული გადაადგილება", "ნელი გადაადგილება"],"high"),
+  G("rectum","Rectum","📦","Digestive system","სწორი ნაწლავი","საჭმლის მომნელებელი სისტემა","The rectum stores feces until elimination and helps sense when defecation is appropriate.","Stretch receptors in the rectal wall signal the need to defecate.",["fluid", "load"],[["Storage capacity", "%", 68, 0.35, 0.35, 0, 100, "low"], ["Sensation", "%", 66, 0.3, 0.4, 0, 100, "low"], ["Sphincter control", "%", 78, 0.2, 0.35, 0, 100, "low"], ["Rectal pressure", "%", 40, 0.4, 0.35, 0, 100, "high"]],["Low urge", "Normal urge", "Strong urge"],["სუსტი სურვილი", "ნორმალური სურვილი", "ძლიერი სურვილი"],"high"),
+  G("anus","Anus","⭕","Digestive system","ანუსი","საჭმლის მომნელებელი სისტემა","The anus controls the final release of feces through internal and external sphincters.","Internal sphincter is involuntary; external sphincter allows voluntary control.",["stimulus", "load"],[["Sphincter tone", "%", 78, 0.2, 0.3, 0, 100, "low"], ["Voluntary control", "%", 72, 0.25, 0.45, 0, 100, "low"], ["Release readiness", "%", 50, 0.55, 0.2, 0, 100, "high"], ["Anal pressure", "%", 42, 0.35, 0.35, 0, 100, "high"]],["Closed", "Controlled", "Ready"],["დახურული", "კონტროლირებული", "მზადაა"],"high"),
+  G("gallbladder","Gallbladder","🫛","Digestive system","ნაღვლის ბუშტი","საჭმლის მომნელებელი სისტემა","The gallbladder stores and concentrates bile made by the liver.","Fat in the duodenum triggers contraction, sending bile into the intestine to emulsify fats.",["nutrient", "hormone"],[["Bile storage", "%", 70, 0.2, 0.35, 0, 100, "low"], ["Bile release", "%", 58, 0.55, 0.3, 0, 100, "high"], ["Bile concentration", "%", 72, 0.15, 0.4, 0, 100, "low"], ["Fat-handling load", "%", 45, 0.55, 0.15, 0, 100, "high"]],["Storing bile", "Releasing bile", "High bile demand"],["ნაღვლის შენახვა", "ნაღვლის გამოყოფა", "ნაღვლის მაღალი მოთხოვნა"],"high"),
+  G("mesentery","Mesentery","🕸️","Digestive system","მეზენტერიუმი","საჭმლის მომნელებელი სისტემა","The mesentery folds of peritoneum support the intestines and carry vessels, nerves, and lymphatics.","It keeps the bowel attached while allowing movement and supplying blood to intestinal tissue.",["supply", "movement"],[["Structural support", "%", 76, 0.2, 0.35, 0, 100, "low"], ["Intestinal blood supply", "%", 72, 0.45, 0.25, 0, 100, "low"], ["Lymph drainage", "%", 66, 0.2, 0.45, 0, 100, "low"], ["Bowel mobility", "%", 60, 0.25, 0.5, 0, 100, "high"]],["Stable support", "Balanced support", "High mobility"],["სტაბილური მხარდაჭერა", "დაბალანსებული მხარდაჭერა", "მაღალი მობილობა"],"high"),
+  G("ureters","Ureters","🚰","Urinary system","შარდსაწვევები","შარდ-სასქესო სისტემა","The ureters carry urine from the kidneys to the bladder using rhythmic peristalsis.","Smooth muscle waves move urine even against gravity; the entry angle helps prevent backflow.",["fluid", "movement"],[["Urine transport", "%", 68, 0.5, 0.3, 0, 100, "low"], ["Peristaltic waves", "%", 70, 0.3, 0.45, 0, 100, "low"], ["Backflow risk", "%", 18, 0.25, 0.35, 0, 100, "high"], ["Transport load", "%", 42, 0.5, 0.15, 0, 100, "high"]],["Slow transport", "Steady transport", "Fast transport"],["ნელი გადაადგილება", "მუდმივი გადაადგილება", "სწრაფი გადაადგილება"],"high"),
+  G("bladder","Urinary Bladder","🎈","Urinary system","შარდის ბუშტი","შარდ-სასქესო სისტემა","The bladder stores urine until a socially appropriate time for release.","Stretch receptors signal fullness; the detrusor muscle contracts during urination.",["fluid", "stimulus"],[["Storage capacity", "%", 72, 0.45, 0.2, 0, 100, "high"], ["Wall stretch", "%", 55, 0.55, 0.2, 0, 100, "high"], ["Urge to void", "%", 48, 0.35, 0.55, 0, 100, "high"], ["Sphincter control", "%", 80, 0.15, 0.35, 0, 100, "low"]],["Empty / low urge", "Comfortable fullness", "Strong urge"],["ცარიელი / სუსტი სურვილი", "კომფორტული სისრულე", "ძლიერი სურვილი"],"high"),
+  G("urethra","Urethra","🚿","Urinary system","შარდსადენი","შარდ-სასქესო სისტემა","The urethra is the final channel through which urine leaves the body.","Sphincter muscles regulate flow; in males the urethra also carries semen.",["fluid", "stimulus"],[["Urine flow", "%", 66, 0.5, 0.3, 0, 100, "high"], ["Sphincter tone", "%", 76, 0.15, 0.35, 0, 100, "low"], ["Channel patency", "%", 82, 0.25, 0.25, 0, 100, "low"], ["Flow control", "%", 74, 0.2, 0.45, 0, 100, "low"]],["Low flow", "Controlled flow", "High flow"],["დაბალი ნაკადი", "კონტროლირებული ნაკადი", "მაღალი ნაკადი"],"high"),
+  G("pituitary","Pituitary Gland","🧠","Endocrine system","ჰიპოფიზი","ენდოკრინული სისტემა","The pituitary gland releases hormones that control growth, metabolism, and other endocrine glands.","Hypothalamic signals regulate the pituitary, which controls thyroid, adrenal, and reproductive axes.",["stimulus", "hormone"],[["Hormone output", "%", 62, 0.55, 0.3, 0, 100, "high"], ["Feedback control", "%", 74, 0.25, 0.35, 0, 100, "low"], ["Target-gland response", "%", 66, 0.3, 0.4, 0, 100, "high"], ["Secretory load", "%", 42, 0.45, 0.2, 0, 100, "high"]],["Low output", "Balanced output", "High output"],["დაბალი გამოყოფა", "დაბალანსებული გამოყოფა", "მაღალი გამოყოფა"],"high"),
+  G("pineal","Pineal Gland","🌙","Endocrine system","პინელური ჯირკვალი","ენდოკრინული სისტემა","The pineal gland produces melatonin, which helps regulate sleep-wake cycles.","Darkness stimulates melatonin release; light suppresses it through retinal signals.",["light", "hormone"],[["Melatonin", "%", 70, -0.55, 0.2, 0, 100, "low"], ["Sleep readiness", "%", 66, -0.45, 0.25, 0, 100, "low"], ["Circadian alignment", "%", 72, -0.4, 0.25, 0, 100, "low"], ["Light suppression", "%", 28, 0.55, 0.1, 0, 100, "high"]],["Low melatonin", "Balanced rhythm", "High melatonin"],["დაბალი მელატონინი", "დაბალანსებული რიტმი", "მაღალი მელატონინი"],"high"),
+  G("parathyroid","Parathyroid Glands","🦴","Endocrine system","პარაფარისებრი ჯირკვლები","ენდოკრინული სისტემა","The parathyroid glands regulate blood calcium and phosphate levels.","Low blood calcium triggers parathyroid hormone, which raises calcium via bone, kidney, and vitamin D.",["nutrient", "hormone"],[["Blood calcium", "mg/dL", 9.4, 0.35, 0.25, 7, 12, "high"], ["PTH release", "%", 55, 0.55, 0.3, 0, 100, "high"], ["Bone resorption", "%", 42, 0.35, 0.4, 0, 100, "high"], ["Mineral balance", "%", 76, 0.3, 0.25, 0, 100, "low"]],["Low calcium", "Balanced calcium", "High calcium"],["დაბალი კალციუმი", "დაბალანსებული კალციუმი", "მაღალი კალციუმი"],"high"),
+  G("adrenal","Adrenal Glands","⚡","Endocrine system","თირკმელზედა ჯირკვლები","ენდოკრინული სისტემა","The adrenal glands release stress hormones and hormones that regulate salt and metabolism.","The medulla releases adrenaline; the cortex releases cortisol and aldosterone.",["stimulus", "hormone"],[["Stress response", "%", 55, 0.6, 0.25, 0, 100, "high"], ["Cortisol", "%", 52, 0.45, 0.35, 0, 100, "high"], ["Aldosterone", "%", 48, 0.2, 0.5, 0, 100, "high"], ["Adrenal load", "%", 44, 0.5, 0.25, 0, 100, "high"]],["Resting", "Moderate response", "High stress response"],["მოსვენება", "საშუალო პასუხი", "მაღალი სტრეს პასუხი"],"high"),
+  G("ovaries","Ovaries","🥚","Reproductive system · Female","საკვერცხეები","რეპროდუქციული სისტემა · ქალი","The ovaries produce eggs and the hormones estrogen and progesterone.","Follicles mature under hormonal control and release an egg during ovulation.",["stimulus", "hormone"],[["Follicle development", "%", 58, 0.45, 0.4, 0, 100, "high"], ["Estrogen", "%", 60, 0.3, 0.5, 0, 100, "high"], ["Ovulation readiness", "%", 52, 0.4, 0.45, 0, 100, "high"], ["Cycle progression", "%", 62, 0.35, 0.35, 0, 100, "high"]],["Early cycle", "Mid-cycle", "Late / high output"],["ადრეული ციკლი", "ციკლის შუა ფაზა", "გვიანი / მაღალი გამოყოფა"],"high"),
+  G("fallopian-tubes","Fallopian Tubes","🧫","Reproductive system · Female","ფალოპის მილები","რეპროდუქციული სისტემა · ქალი","The fallopian tubes transport the egg toward the uterus and are the usual site of fertilization.","Cilia and muscular waves move the egg while sperm travel upward.",["movement", "hormone"],[["Egg transport", "%", 66, 0.45, 0.3, 0, 100, "low"], ["Ciliary action", "%", 72, 0.35, 0.3, 0, 100, "low"], ["Fertilization chance", "%", 54, 0.35, 0.45, 0, 100, "high"], ["Transport load", "%", 42, 0.45, 0.2, 0, 100, "high"]],["Slow transport", "Balanced transport", "High transport"],["ნელი გადაადგილება", "დაბალანსებული გადაადგილება", "მაღალი გადაადგილება"],"high"),
+  G("uterus","Uterus","🤰","Reproductive system · Female","საშვილოსნო","რეპროდუქციული სისტემა · ქალი","The uterus supports a developing fetus and contracts during childbirth.","The endometrium thickens each cycle under estrogen and progesterone.",["hormone", "stimulus"],[["Endometrial thickness", "%", 58, 0.35, 0.45, 0, 100, "high"], ["Uterine blood flow", "%", 68, 0.3, 0.4, 0, 100, "low"], ["Contractility", "%", 44, 0.25, 0.55, 0, 100, "high"], ["Implantation readiness", "%", 56, 0.35, 0.45, 0, 100, "high"]],["Thin lining", "Balanced lining", "Thick lining"],["თხელი საფარი", "დაბალანსებული საფარი", "სქელი საფარი"],"high"),
+  G("vagina","Vagina","🌸","Reproductive system · Female","საშო","რეპროდუქციული სისტემა · ქალი","The vagina is the muscular canal connecting the uterus to the outside of the body.","Its lining changes with hormones and provides lubrication and protection.",["stimulus", "hormone"],[["Lubrication", "%", 62, 0.55, 0.3, 0, 100, "low"], ["Muscle tone", "%", 72, 0.2, 0.3, 0, 100, "low"], ["Protective barrier", "%", 76, 0.15, 0.35, 0, 100, "low"], ["Readiness", "%", 58, 0.45, 0.35, 0, 100, "high"]],["Low readiness", "Balanced state", "High readiness"],["დაბალი მზადყოფნა", "დაბალანსებული მდგომარეობა", "მაღალი მზადყოფნა"],"high"),
+  G("mammary-glands","Mammary Glands","🍼","Reproductive system · Female","სარძევე ჯირკვლები","რეპროდუქციული სისტემა · ქალი","Mammary glands produce milk to nourish a newborn.","Prolactin stimulates milk production; oxytocin triggers milk ejection.",["hormone", "stimulus"],[["Milk production", "%", 58, 0.45, 0.45, 0, 100, "high"], ["Milk ejection", "%", 54, 0.25, 0.6, 0, 100, "high"], ["Glandular blood flow", "%", 70, 0.3, 0.3, 0, 100, "low"], ["Secretory load", "%", 44, 0.5, 0.25, 0, 100, "high"]],["Resting", "Active secretion", "High output"],["მოსვენება", "აქტიური გამოყოფა", "მაღალი გამოყოფა"],"high"),
+  G("testicles","Testicles","🧬","Reproductive system · Male","სათესლე ჯირკვლები","რეპროდუქციული სისტემა · ვაჟი","The testicles produce sperm and the hormone testosterone.","Spermatogenesis depends on temperature, hormones, and supportive cells.",["hormone", "temp"],[["Sperm production", "%", 64, 0.45, 0.3, 0, 100, "low"], ["Testosterone", "%", 66, 0.55, 0.2, 0, 100, "high"], ["Sperm quality", "%", 68, 0.25, 0.45, 0, 100, "low"], ["Gonadal load", "%", 42, 0.45, 0.25, 0, 100, "high"]],["Low output", "Balanced output", "High output"],["დაბალი გამოყოფა", "დაბალანსებული გამოყოფა", "მაღალი გამოყოფა"],"high"),
+  G("prostate","Prostate","🫘","Reproductive system · Male","პროსტატა","რეპროდუქციული სისტემა · ვაჟი","The prostate gland produces fluid that nourishes and transports sperm.","Prostatic secretion contributes to semen and is influenced by androgens.",["stimulus", "hormone"],[["Prostatic secretion", "%", 62, 0.5, 0.35, 0, 100, "high"], ["Semen contribution", "%", 66, 0.35, 0.4, 0, 100, "low"], ["Duct flow", "%", 64, 0.4, 0.3, 0, 100, "low"], ["Secretory load", "%", 40, 0.5, 0.2, 0, 100, "high"]],["Low secretion", "Balanced secretion", "High secretion"],["დაბალი გამოყოფა", "დაბალანსებული გამოყოფა", "მაღალი გამოყოფა"],"high"),
+  G("penis","Penis","🚹","Reproductive system · Male","პენისი","რეპროდუქციული სისტემა · ვაჟი","The penis delivers sperm and is also part of the urinary outlet.","Erection results from increased blood flow and trapped blood in erectile tissue.",["stimulus", "supply"],[["Blood filling", "%", 60, 0.55, 0.35, 0, 100, "low"], ["Erectile response", "%", 58, 0.6, 0.3, 0, 100, "low"], ["Arterial flow", "%", 68, 0.4, 0.4, 0, 100, "low"], ["Vascular load", "%", 42, 0.45, 0.25, 0, 100, "high"]],["Low response", "Moderate response", "Strong response"],["დაბალი პასუხი", "საშუალო პასუხი", "ძლიერი პასუხი"],"high"),
+  G("scrotum","Scrotum","🌡️","Reproductive system · Male","სათესლე ჩანთა","რეპროდუქციული სისტემა · ვაჟი","The scrotum holds the testicles outside the body to keep sperm production cool.","Muscles adjust testicular position in response to temperature.",["temp", "stimulus"],[["Cooling efficiency", "%", 72, 0.45, -0.35, 0, 100, "low"], ["Testicular position", "%", 64, 0.3, 0.4, 0, 100, "high"], ["Protection", "%", 78, 0.15, 0.25, 0, 100, "low"], ["Heat stress", "%", 24, 0.2, 0.5, 0, 100, "high"]],["Cool & relaxed", "Balanced", "Warm & contracted"],["გრილი და მოდუნებული", "დაბალანსებული", "თბილი და შეკუმშული"],"high"),
+  G("bones","Bones","🦴","Musculoskeletal system","ძვლები","ჩონჩხ-კუნთოვანი სისტემა","Bones provide support, protect organs, store minerals, and produce blood cells.","Bone remodeling balances formation by osteoblasts and resorption by osteoclasts.",["load", "nutrient"],[["Bone strength", "%", 76, 0.25, 0.35, 0, 100, "low"], ["Remodeling", "%", 58, 0.45, 0.35, 0, 100, "high"], ["Mineral storage", "%", 72, 0.2, 0.4, 0, 100, "low"], ["Mechanical stress", "%", 44, 0.55, 0.15, 0, 100, "high"]],["Low remodeling", "Balanced remodeling", "High remodeling"],["დაბალი განახლება", "დაბალანსებული განახლება", "მაღალი განახლება"],"high"),
+  G("skeletal-muscles","Skeletal Muscles","💪","Musculoskeletal system","ჩონჩხის კუნთები","ჩონჩხ-კუნთოვანი სისტემა","Skeletal muscles move the body, stabilize joints, and generate heat.","Motor units recruit muscle fibers; more recruitment produces greater force.",["load", "oxygen"],[["Muscle force", "%", 62, 0.6, 0.25, 0, 100, "high"], ["Fiber recruitment", "%", 58, 0.65, 0.15, 0, 100, "high"], ["Endurance", "%", 70, 0.2, 0.45, 0, 100, "low"], ["Fatigue", "%", 30, 0.55, 0.3, 0, 100, "high"]],["Low contraction", "Moderate contraction", "Strong contraction"],["დაბალი შეკუმშვა", "საშუალო შეკუმშვა", "ძლიერი შეკუმშვა"],"high"),
+  G("joints","Joints","🔗","Musculoskeletal system","სახსრები","ჩონჩხ-კუნთოვანი სისტემა","Joints connect bones and allow movement while providing stability.","Ligaments, cartilage, and synovial fluid reduce friction and absorb shock.",["movement", "load"],[["Joint mobility", "%", 68, 0.55, 0.2, 0, 100, "low"], ["Stability", "%", 76, 0.2, 0.35, 0, 100, "low"], ["Synovial lubrication", "%", 72, 0.2, 0.4, 0, 100, "low"], ["Joint stress", "%", 34, 0.5, 0.35, 0, 100, "high"]],["Stiff joint", "Balanced joint", "Highly mobile joint"],["შეზღუდული სახსარი", "დაბალანსებული სახსარი", "მოძრავი სახსარი"],"high"),
+];
+
+function makeGeneratedOrganSim(def) {
+  const controls = def.c.map(key => { const x = GEN_CONTROLS[key]; return { id:x[0], label:x[1], min:x[2], max:x[3], value:x[4], step:1, unit:x[5], left:x[6], right:x[7], hint:x[8] }; });
+  const defaults = Object.fromEntries(controls.map(c => [c.id, c.value]));
+  const c1 = controls[0], c2 = controls[1];
+  const metrics = def.r.map((x, i) => ({ key:"m"+i, label:x[0], unit:x[1], base:x[2], d1:x[3], d2:x[4], lo:x[5], hi:x[6], warn:x[7] }));
+  function stateFor(r, labels) {
+    const m = metrics[0], val = r[m.key], span = m.hi - m.lo;
+    if (m.warn === 'low' && val < m.lo + span*0.33) return { label:labels[0], tone:'rose' };
+    if (val > m.lo + span*0.72) return { label:labels[2], tone:'amber' };
+    if (val < m.lo + span*0.28) return { label:labels[0], tone:'amber' };
+    return { label:labels[1], tone:'teal' };
+  }
+  const sim = {
+    id:def.id, name:def.n, icon:def.i, system:def.s, description:def.f, controls,
+    concepts:[def.n, def.s, 'Homeostasis', 'Feedback'],
+    compute(values) { const out={}; metrics.forEach(m => { const raw = m.base + (values[c1.id]-defaults[c1.id])*m.d1 + (values[c2.id]-defaults[c2.id])*m.d2; out[m.key] = Math.round(genClamp(raw, m.lo, m.hi)); }); return out; },
+    readouts(values, r) { return metrics.map(m => { const span = Math.max(1, m.hi-m.lo); const bar = m.unit === "%" ? r[m.key] : genClamp(((r[m.key]-m.lo)/span)*100, 0, 100); const tone = (m.warn === "high" && r[m.key] > m.lo+span*0.78) ? "amber" : (m.warn === "low" && r[m.key] < m.lo+span*0.22) ? "rose" : "teal"; return { label:m.label, value:r[m.key], unit:m.unit, note:`${m.label} changes with the current settings.`, bar, tone }; }); },
+    state(values, r) { return stateFor(r, def.st); },
+    explain(values, r) {
+      const settings = `${c1.label} is <strong>${values[c1.id]}${c1.unit}</strong> and ${c2.label} is <strong>${values[c2.id]}${c2.unit}</strong>.`;
+      const results = metrics.slice(0,3).map(m => `${m.label} is <strong>${r[m.key]}${m.unit}</strong>`).join(", ");
+      return `<p>${def.f}</p><p>${settings} ${results}.</p><p>${def.m}</p>`;
+    }
+  };
+  SIM_TEXT.ka[def.id] = {
+    name:def.ka, system:def.kas, description:`${def.ka} — ${def.kas}. შეცვალე პარამეტრები და ნახე ფუნქციის ცვლილება.`,
+    controls:def.c.map(key => { const x=GEN_CONTROLS[key]; return { label:x[9], left:x[10], right:x[11], hint:x[12] }; }),
+    concepts:[def.ka, def.kas, 'ჰომეოსტაზი', 'უკუკავშირი'],
+    readoutLabels:(KA_METRIC_LABELS[def.id] || metrics.map(m => m.label)), readoutUnits:metrics.map(m => m.unit),
+    notesList:metrics.map((m, i) => `${(KA_METRIC_LABELS[def.id] || [])[i] || m.label}: მიმდინარე პარამეტრების მიხედვით.`),
+    stateFor:(values, r) => stateFor(r, def.kast),
+    explain:(values, r) => {
+      const kaLabels = KA_METRIC_LABELS[def.id] || metrics.map(m => m.label);
+      const settings = `${GEN_CONTROLS[def.c[0]][9]} — <strong>${values[c1.id]}${c1.unit}</strong>, ${GEN_CONTROLS[def.c[1]][9]} — <strong>${values[c2.id]}${c2.unit}</strong>.`;
+      const results = metrics.slice(0,3).map((m, i) => `${kaLabels[i] || m.label} — <strong>${r[m.key]}${m.unit}</strong>`).join(", ");
+      return `<p><strong>${def.ka}</strong> — ${def.kas}.</p><p>${settings} ${results}.</p>`;
+    }
+  };
+  return sim;
+}
+const KA_METRIC_LABELS = {
+  "brain": ["ნერვული გამოყოფა", "გატარების სიჩქარე", "დამუშავების ფოკუსი", "მეტაბოლური დატვირთვა"],
+  "spinal-cord": ["რეფლექსის ძალა", "სიგნალის გადაცემა", "გრძნობითი შეყვანა", "მოძრავი გამოყოფა"],
+  "nerves": ["გატარების სიხშირე", "გატარების სიჩქარე", "სიგნალის მიღწევა", "ნერვული დატვირთვა"],
+  "smell": ["სუნის აღმოჩენა", "რეცეპტორების აქტივაცია", "ცხვირის ნაკადი", "ადაპტაცია"],
+  "taste": ["გემოს ინტენსივობა", "გემოს კვირტების აქტივაცია", "ნერწყვის შერევა", "ადაპტაცია"],
+  "arteries": ["არტერიული ნაკადი", "კედლის წნევა", "ჟანგბადის მიწოდება", "ჭურჭლის სტრესი"],
+  "veins": ["ვენური დაბრუნება", "სარქვლის ეფექტურობა", "სისხლის შეგროვება", "ვენური წნევა"],
+  "capillaries": ["გაცვლის სიჩქარე", "ჟანგბადის გადაცემა", "საკვები ნივთიერებების გადაცემა", "ნარჩენების გატანა"],
+  "spleen": ["ფილტრაცია", "იმუნური პასუხი", "სისხლის წითელი უჯრედების გადამუშავება", "დატვირთვა"],
+  "thymus": ["T-უჯრედების მომზადება", "შერჩევის სიჩქარე", "მომწიფებული T-უჯრედები", "მომწიფების დატვირთვა"],
+  "lymph-nodes": ["ლიმფის ფილტრაცია", "იმუნური აქტივაცია", "ლიმფის ნაკადი", "რეაქტიული შეშუპება"],
+  "lymphatic-vessels": ["დრენაჟი", "ლიმფის ნაკადი", "სარქვლის ეფექტურობა", "შეგუბება"],
+  "bone-marrow": ["სისხლის უჯრედების გამოყოფა", "წითელი უჯრედების ხაზი", "თეთრი უჯრედების ხაზი", "ტვინის დატვირთვა"],
+  "nasal-cavity": ["ცხვირის ნაკადი", "ჰაერის გათბობა", "ნაწილაკების ფილტრაცია", "სასუნთქი გზების წინაღობა"],
+  "pharynx": ["სასუნთქი გზების გამართულობა", "ყლაპვის კოორდინაცია", "ჰაერის/საკვების ნაკადი", "ასპირაციის რისკი"],
+  "larynx": ["ჰაერის ნაკადი", "სასუნთქი გზების დაცვა", "ხმის წარმოება", "ხმის დატვირთვა"],
+  "trachea": ["ჰაერის გატარება", "ლორწოს გატანა", "სასუნთქი გზების გამართულობა", "გაღიზიანება"],
+  "bronchi": ["ბრონქიული ნაკადი", "სასუნთქი გზების წინაღობა", "ჰაერის განაწილება", "სუნთქვის მუშაობა"],
+  "bronchioles": ["მცირე გზების ნაკადი", "კუნთის ტონუსი", "ალვეოლური ვენტილაცია", "წინაღობა"],
+  "diaphragm": ["შეკუმშვის ძალა", "სუნთქვის მოცულობა", "სუნთქვის სიხშირე", "კუნთის მუშაობა"],
+  "mouth": ["ღეჭვის ძალისხმევა", "ნერწყვის შერევა", "საკვების დაშლა", "პირის დატვირთვა"],
+  "salivary-glands": ["ნერწყვის ნაკადი", "ამილაზის აქტივობა", "შეზეთვა", "გამოყოფის დატვირთვა"],
+  "esophagus": ["პერისტალტური ტალღა", "გადაადგილების სიჩქარე", "სფინქტერის ტონუსი", "ტრანსპორტის დატვირთვა"],
+  "small-intestine": ["მონელება", "ათვისება", "მოძრაობა", "საკვები დატვირთვა"],
+  "large-intestine": ["წყლის უკუთვისება", "ელექტროლიტების ბალანსი", "ბაქტერიული ფერმენტაცია", "გადაადგილების დრო"],
+  "rectum": ["შენახვის ტევადობა", "შეგრძნება", "სფინქტერის კონტროლი", "სწორი ნაწლავის წნევა"],
+  "anus": ["სფინქტერის ტონუსი", "ნებაყოფლობითი კონტროლი", "გამოყოფის მზადყოფნა", "ანუსის წნევა"],
+  "gallbladder": ["ნაღვლის შენახვა", "ნაღვლის გამოყოფა", "ნაღვლის კონცენტრაცია", "ცხიმების დამუშავების დატვირთვა"],
+  "mesentery": ["სტრუქტურული მხარდაჭერა", "ნაწლავების სისხლის მომარაგება", "ლიმფის დრენაჟი", "ნაწლავების მობილობა"],
+  "ureters": ["შარდის ტრანსპორტი", "პერისტალტური ტალღები", "უკუდინების რისკი", "ტრანსპორტის დატვირთვა"],
+  "bladder": ["შენახვის ტევადობა", "კედლის გაჭიმვა", "შარდვის სურვილი", "სფინქტერის კონტროლი"],
+  "urethra": ["შარდის ნაკადი", "სფინქტერის ტონუსი", "არხის გამართულობა", "ნაკადის კონტროლი"],
+  "pituitary": ["ჰორმონების გამოყოფა", "უკუკავშირის კონტროლი", "სამიზნე ჯირკვლის პასუხი", "გამოყოფის დატვირთვა"],
+  "pineal": ["მელატონინი", "ძილის მზადყოფნა", "ცირკადული რიტმი", "სინათლის ჩახშობა"],
+  "parathyroid": ["სისხლის კალციუმი", "PTH გამოყოფა", "ძვლის რეზორბცია", "მინერალური ბალანსი"],
+  "adrenal": ["სტრესული პასუხი", "კორტიზოლი", "ალდოსტერონი", "თირკმელზედა ჯირკვლის დატვირთვა"],
+  "ovaries": ["ფოლიკულების განვითარება", "ესტროგენი", "ოვულაციის მზადყოფნა", "ციკლის პროგრესი"],
+  "fallopian-tubes": ["კვერცხის ტრანსპორტი", "წამწამების მოქმედება", "განაყოფიერების ალბათობა", "ტრანსპორტის დატვირთვა"],
+  "uterus": ["ენდომეტრიუმის სისქე", "საშვილოსნოს სისხლის ნაკადი", "შეკუმშვადობა", "იმპლანტაციის მზადყოფნა"],
+  "vagina": ["შეზეთვა", "კუნთის ტონუსი", "დამცავი ბარიერი", "მზადყოფნა"],
+  "mammary-glands": ["რძის წარმოება", "რძის გამოყოფა", "ჯირკვლის სისხლის ნაკადი", "გამოყოფის დატვირთვა"],
+  "testicles": ["სპერმის წარმოება", "ტესტოსტერონი", "სპერმის ხარისხი", "ჯირკვლის დატვირთვა"],
+  "prostate": ["პროსტატის სეკრეცია", "სპერმის შემადგენელი", "სადინრის ნაკადი", "გამოყოფის დატვირთვა"],
+  "penis": ["სისხლით ავსება", "ერექციული პასუხი", "არტერიული ნაკადი", "სისხლძარღვთა დატვირთვა"],
+  "scrotum": ["გაგრილების ეფექტურობა", "სათესლე ჯირკვლის პოზიცია", "დაცვა", "სითბური სტრესი"],
+  "bones": ["ძვლის სიმტკიცე", "განახლება", "მინერალების შენახვა", "მექანიკური სტრესი"],
+  "skeletal-muscles": ["კუნთის ძალა", "ბოჭკოების მოზიდვა", "გამძლეობა", "დაღლილობა"],
+  "joints": ["სახსრის მობილობა", "სტაბილურობა", "სინოვიალური შეზეთვა", "სახსრის სტრესი"],
+};
+
+ORGAN_SIM_LIBRARY.forEach(def => { SIMULATIONS[def.id] = makeGeneratedOrganSim(def); });
+const GENERATED_SIM_BY_ID = Object.fromEntries(ORGAN_SIM_LIBRARY.map(d => [d.id, d]));
+
+
 
 /* ============================================
    STATE
@@ -876,6 +1441,27 @@ const SIMULATIONS = {
 const STORAGE_KEY = 'chembio-lab-v1';
 const USERS_KEY = 'chembio-lab-users-v1';
 const SESSION_KEY = 'chembio-lab-session-v1';
+const EXPLORED_ORGANS_KEY = 'chembio-lab-explored-organs-v1';
+function recordExploredOrgan(info){
+  try {
+    const raw = localStorage.getItem(EXPLORED_ORGANS_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    const list = Array.isArray(arr) ? arr : [];
+    const id = info && info.id;
+    if (!id) return;
+    const existing = list.filter(x=>x && x.id !== id);
+    existing.unshift({ id, name: info.name||id, system: info.system||'', at: Date.now() });
+    localStorage.setItem(EXPLORED_ORGANS_KEY, JSON.stringify(existing.slice(0,20)));
+    if (typeof window.renderCoach === 'function') { /* no-op; coach renders on page */ }
+  } catch(e) {}
+}
+function getExploredOrgans(){
+  try { const arr = JSON.parse(localStorage.getItem(EXPLORED_ORGANS_KEY) || '[]'); return Array.isArray(arr)?arr:[]; } catch(e){ return []; }
+}
+window.ChemBioLab = window.ChemBioLab || {};
+window.ChemBioLab.recordExploredOrgan = recordExploredOrgan;
+window.ChemBioLab.getExploredOrgans = getExploredOrgans;
+window.addEventListener('anatomy:select', (e)=>{ if (e && e.detail) recordExploredOrgan(e.detail); });
 
 const DEFAULT_STATE = {
   role: null, // 'student' | 'applicant' | 'teacher'
@@ -887,7 +1473,8 @@ const DEFAULT_STATE = {
     Chemistry: { correct: 0, total: 0 }
   },
   history: [], // { date, score, total, percent, subject, difficulty, breakdown }
-  lastPlan: null
+  lastPlan: null,
+  plan: 'free' // 'free' | 'pro' | 'ultra' (1-month subscription, demo)
 };
 
 function uid() { return 'u_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); }
@@ -1068,7 +1655,7 @@ function initTheme() {
 /* ============================================
    NAVIGATION
    ============================================ */
-const PAGES = ['dashboard', 'simulations', 'tests', 'formulas', 'coach', 'admin'];
+const PAGES = ['dashboard', 'simulations', 'tests', 'formulas', 'coach', 'pricing', 'admin', 'anatomy3d'];
 
 function navigateTo(page) {
   if (!PAGES.includes(page)) page = 'dashboard';
@@ -1093,7 +1680,9 @@ function navigateTo(page) {
   if (page === 'tests') renderQuestionBankPreview();
   if (page === 'formulas') renderFormulas();
   if (page === 'coach') renderCoach();
+  if (page === 'pricing') renderPricing();
   if (page === 'admin') renderAdmin();
+  if (page === 'anatomy3d' && window.Anatomy3D) window.Anatomy3D.onShow();
 
   // remember
   state.lastPage = page;
@@ -1691,6 +2280,11 @@ function updateSimulationOutputs() {
       const label = ka.readoutLabels[i] || item.label;
       const unit = (ka.readoutUnits && ka.readoutUnits[i]) || item.unit;
       let note = item.note;
+      if (ka.notesList) {
+        const nf = ka.notesList[i];
+        if (typeof nf === 'function') note = nf(values, r);
+        else if (typeof nf === 'string') note = nf;
+      }
       // map known notes
       if (sim.id === 'heart' && ka.notes) {
         if (i===0) note = ka.notes.hr(r);
@@ -1737,6 +2331,7 @@ function updateSimulationOutputs() {
 
   // State
   let st = sim.state(values, r);
+  if (ka && typeof ka.stateFor === 'function') st = ka.stateFor(values, r);
   if (ka && ka.states) {
     // map by tone+original logic heuristically
     if (sim.id==='heart') {
@@ -1790,6 +2385,14 @@ function getSimSVG(simId, values, r) {
   if (simId === 'digestion') return digestionSVG(values, r);
   if (simId === 'enzyme') return enzymeSVG(values, r);
   if (simId === 'neuron') return neuronSVG(values, r);
+  if (simId === 'liver') return liverSVG(values, r);
+  if (simId === 'pancreas') return pancreasSVG(values, r);
+  if (simId === 'thyroid') return thyroidSVG(values, r);
+  if (simId === 'vision') return visionSVG(values, r);
+  if (simId === 'hearing') return hearingSVG(values, r);
+  if (simId === 'skin') return skinSVG(values, r);
+  const generated = GENERATED_SIM_BY_ID[simId];
+  if (generated) return generatedOrganSVG(generated, values, r);
   return '';
 }
 
@@ -2286,6 +2889,391 @@ function neuronSVG(values, r) {
     <text x="12" y="40" font-family="DM Sans, sans-serif" font-size="14" font-weight="700" fill="${firing ? '#1F8A72' : '#A06A1C'}">${firing ? 'FIRING' : 'NO FIRE'}</text>
     <text x="12" y="56" font-family="DM Sans, sans-serif" font-size="9" fill="#7C8A9A">${firing ? speed + ' m/s' : `need ${r.threshold}%`}</text>
   </g>
+</svg>`;
+}
+
+function liverSVG(values, r) {
+  const flowDur = Math.max(0.7, 2.4 - r.urea / 60);
+  const bileW = 2 + r.bile / 22;
+  const glycogenCount = Math.round(r.glycogen / 12);
+  return `
+<svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Liver metabolism simulation">
+  <defs>
+    <style>
+      .urea-flow { stroke-dasharray: 7 9; animation: ureaMove ${flowDur.toFixed(2)}s linear infinite; }
+      @keyframes ureaMove { to { stroke-dashoffset: -64; } }
+      .detox-spark { animation: spark 1.6s ease-in-out infinite; }
+      @keyframes spark { 0%,100%{ opacity:0.25; } 50%{ opacity:1; } }
+    </style>
+    <linearGradient id="liverGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#B9725F"/><stop offset="100%" stop-color="#8E4E42"/>
+    </linearGradient>
+  </defs>
+  <text x="210" y="26" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#304050">Liver metabolism hub</text>
+  <text x="210" y="44" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">Protein ${values.protein}% · Fat ${values.fat}%</text>
+
+  <!-- Portal blood in -->
+  <text x="52" y="118" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">Portal blood (nutrients)</text>
+  <path d="M70 130 C110 132 130 150 158 160" fill="none" stroke="#D89B5A" stroke-width="9" opacity="0.25" stroke-linecap="round"/>
+  <path d="M70 130 C110 132 130 150 158 160" fill="none" stroke="#D89B5A" stroke-width="2.5" class="urea-flow"/>
+
+  <!-- Liver -->
+  <path d="M150 148 C175 120 255 112 315 128 C342 136 348 170 330 200 C310 232 245 246 190 232 C155 224 138 176 150 148 Z"
+    fill="url(#liverGrad)" stroke="#7B4037" stroke-width="2.5"/>
+  <path d="M232 130 C236 160 232 202 218 236" fill="none" stroke="#D99A8B" stroke-width="2" opacity="0.6"/>
+  <text x="240" y="186" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="15" font-weight="700" fill="#FBE4DC">LIVER</text>
+  <text x="240" y="204" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#F2C9BE">hepatocytes</text>
+
+  <!-- Glycogen granules -->
+  ${Array.from({length: glycogenCount}).map((_,i)=>{
+    const x = 175 + (i % 6) * 22, y = 214 + Math.floor(i / 6) * 12;
+    return `<circle cx="${x}" cy="${y}" r="4" fill="#F0C36B" opacity="0.9"/>`;
+  }).join('')}
+  <text x="240" y="258" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#A5792E">Glycogen stores: ${r.glycogen}%</text>
+
+  <!-- Urea out to kidney -->
+  <text x="360" y="120" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">Urea → blood</text>
+  <path d="M320 150 C350 140 372 130 392 118" fill="none" stroke="#7BC7A6" stroke-width="8" opacity="0.25" stroke-linecap="round"/>
+  <path d="M320 150 C350 140 372 130 392 118" fill="none" stroke="#2E9E7B" stroke-width="2.5" class="urea-flow"/>
+  <text x="392" y="106" text-anchor="end" font-family="DM Sans, sans-serif" font-size="9" fill="#2E9E7B">${r.urea}%</text>
+
+  <!-- Bile to gallbladder -->
+  <text x="120" y="278" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">Bile → gallbladder</text>
+  <path d="M190 224 C168 246 140 258 118 270" fill="none" stroke="#D8A93B" stroke-width="${bileW.toFixed(1)}" opacity="0.35" stroke-linecap="round"/>
+  <path d="M190 224 C168 246 140 258 118 270" fill="none" stroke="#C49225" stroke-width="2" class="urea-flow"/>
+  <ellipse cx="106" cy="278" rx="18" ry="12" fill="#8DBF7A" stroke="#5F9452" stroke-width="2"/>
+  <text x="106" y="282" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8" fill="#315B2A">bile</text>
+
+  <!-- Detox sparks -->
+  <g class="detox-spark" fill="#8E7CC3">
+    <circle cx="285" cy="150" r="4"/><circle cx="300" cy="162" r="3"/><circle cx="272" cy="166" r="3"/>
+  </g>
+  <text x="292" y="140" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#6A5A9B">Detox ${r.detox}%</text>
+</svg>`;
+}
+
+function pancreasSVG(values, r) {
+  const insulinW = 2 + r.insulin / 22;
+  const glucagonW = 2 + r.glucagon / 30;
+  const glucoseDots = Math.max(3, Math.round(values.glucose / 26));
+  return `
+<svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pancreas glucose control simulation">
+  <defs>
+    <style>
+      .g-moving { animation: gMove 2.2s linear infinite; }
+      @keyframes gMove { 0%{ transform:translateX(0); opacity:0; } 20%{opacity:1;} 100%{ transform:translateX(70px); opacity:0; } }
+    </style>
+  </defs>
+  <text x="210" y="26" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#304050">Pancreas: glucose control</text>
+  <text x="210" y="44" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">Glucose ${values.glucose} mg/dL · Carbs ${values.carb}%</text>
+
+  <!-- Glucose stream -->
+  <g transform="translate(34, 96)">
+    <rect x="0" y="0" width="120" height="46" rx="12" fill="#FDF3E2" stroke="#E7C98F"/>
+    <text x="60" y="18" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#A5792E">Blood glucose</text>
+    <text x="60" y="37" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="14" font-weight="700" fill="#8A5B18">${values.glucose}</text>
+  </g>
+  ${Array.from({length: glucoseDots}).map((_,i)=>`<circle cx="${40 + i*12}" cy="${158 + (i%3)*10}" r="3.5" fill="#E0A93C" class="g-moving" style="animation-delay:${(i*0.12).toFixed(2)}s"/>`).join('')}
+
+  <!-- Pancreas -->
+  <path d="M132 170 C170 142 252 142 300 166 C316 174 316 190 296 200 C250 218 170 216 134 196 C122 189 122 178 132 170 Z"
+    fill="#E5B77E" stroke="#C49257" stroke-width="2.5"/>
+  <path d="M160 178 C190 168 240 168 278 180" fill="none" stroke="#D19B5E" stroke-width="2" opacity="0.7"/>
+  <text x="216" y="194" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="14" font-weight="700" fill="#7A4D16">PANCREAS</text>
+  <text x="216" y="210" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#936A31">Islets of Langerhans</text>
+
+  <!-- Beta cells insulin -->
+  <g transform="translate(216, 150)">
+    <circle cx="0" cy="0" r="10" fill="#6FB7D6" stroke="#3D8FB3"/>
+    <text x="0" y="4" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" font-weight="700" fill="#fff">β</text>
+  </g>
+  <!-- Alpha cells glucagon -->
+  <g transform="translate(258, 156)">
+    <circle cx="0" cy="0" r="9" fill="#E3A45C" stroke="#BF7B31"/>
+    <text x="0" y="4" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" font-weight="700" fill="#fff">α</text>
+  </g>
+
+  <!-- Hormone arrows -->
+  <path d="M216 140 C216 110 250 96 288 96" fill="none" stroke="#3D8FB3" stroke-width="${insulinW.toFixed(1)}" opacity="0.35" stroke-linecap="round"/>
+  <text x="290" y="88" text-anchor="end" font-family="DM Sans, sans-serif" font-size="10" fill="#2B7CA0">Insulin ${r.insulin}%</text>
+  <path d="M258 146 C270 124 300 118 330 124" fill="none" stroke="#D08A33" stroke-width="${glucagonW.toFixed(1)}" opacity="0.35" stroke-linecap="round"/>
+  <text x="332" y="116" text-anchor="end" font-family="DM Sans, sans-serif" font-size="10" fill="#A86A1C">Glucagon ${r.glucagon}%</text>
+
+  <!-- Enzyme duct -->
+  <path d="M216 214 C216 246 246 262 286 268" fill="none" stroke="#B98252" stroke-width="3" opacity="0.4"/>
+  <text x="288" y="272" text-anchor="end" font-family="DM Sans, sans-serif" font-size="10" fill="#8A5B31">Enzymes ${r.enzymes}% → duodenum</text>
+
+  <!-- Projected glucose gauge -->
+  <g transform="translate(38, 250)">
+    <rect x="0" y="0" width="180" height="64" rx="12" fill="rgba(255,255,255,0.85)" stroke="#E3E9EF"/>
+    <text x="12" y="18" font-family="DM Sans, sans-serif" font-size="9" fill="#7C8A9A">Projected glucose after response</text>
+    <rect x="12" y="28" width="156" height="10" rx="5" fill="#EDE3D2"/>
+    <rect x="12" y="28" width="${Math.min(156, (r.after/240)*156).toFixed(1)}" height="10" rx="5" fill="${r.after>180?'#D96C7A':r.after>140?'#D89B2B':'#45C6A4'}"/>
+    <text x="90" y="56" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#304050">${r.after} mg/dL</text>
+  </g>
+</svg>`;
+}
+
+function thyroidSVG(values, r) {
+  const particleCount = Math.max(2, Math.round(r.hormone / 16));
+  return `
+<svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Thyroid hormone feedback simulation">
+  <defs>
+    <style>
+      .t4 { animation: t4Float 2.4s ease-in-out infinite; }
+      @keyframes t4Float { 0%,100%{ transform: translateY(0); opacity:0.6; } 50%{ transform: translateY(-10px); opacity:1; } }
+      .tsH { stroke-dasharray: 6 7; animation: tshMove 1.8s linear infinite; }
+      @keyframes tshMove { to { stroke-dashoffset: -52; } }
+    </style>
+  </defs>
+  <text x="210" y="26" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#304050">Thyroid feedback loop</text>
+  <text x="210" y="44" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">Iodine ${values.iodine}% · TSH ${values.tsh}%</text>
+
+  <!-- Pituitary -->
+  <g transform="translate(70, 110)">
+    <circle cx="0" cy="0" r="24" fill="#DCD3EA" stroke="#A794C6" stroke-width="2"/>
+    <text x="0" y="4" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" font-weight="700" fill="#5F5087">Pituitary</text>
+  </g>
+  <text x="70" y="150" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#7C8A9A">TSH ${values.tsh}%</text>
+  <path d="M96 116 C140 116 166 138 186 156" fill="none" stroke="#8E7CC3" stroke-width="3" class="tsH"/>
+
+  <!-- Thyroid butterfly -->
+  <g transform="translate(210, 180)">
+    <path d="M-8 -6 C-30 -34 -76 -30 -78 0 C-80 30 -46 50 -20 34 C-12 28 -8 14 -8 -6 Z" fill="#D9A4B6" stroke="#B47488" stroke-width="2"/>
+    <path d="M8 -6 C30 -34 76 -30 78 0 C80 30 46 50 20 34 C12 28 8 14 8 -6 Z" fill="#D9A4B6" stroke="#B47488" stroke-width="2"/>
+    <rect x="-8" y="-14" width="16" height="44" rx="8" fill="#C68BA0" stroke="#A96479" stroke-width="2"/>
+    <text x="0" y="60" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#7B4457">THYROID</text>
+  </g>
+
+  <!-- T3/T4 particles -->
+  ${Array.from({length: particleCount}).map((_,i)=>`<g class="t4" style="animation-delay:${(i*0.2).toFixed(2)}s"><circle cx="${288 + i*14}" cy="${164 + (i%2)*18}" r="7" fill="#E3B35C" stroke="#B98A32"/><text x="${288 + i*14}" y="${168 + (i%2)*18}" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="7" font-weight="700" fill="#fff">T4</text></g>`).join('')}
+  <text x="330" y="140" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#A5792E">T3/T4 ${r.hormone}%</text>
+
+  <!-- Negative feedback loop -->
+  <path d="M330 118 C360 90 300 70 100 82" fill="none" stroke="#8E7CC3" stroke-width="2" stroke-dasharray="4 5" opacity="0.7"/>
+  <text x="220" y="74" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#7C6AA8">negative feedback</text>
+
+  <!-- metabolic outputs -->
+  <g transform="translate(40, 250)">
+    <rect x="0" y="0" width="340" height="66" rx="12" fill="rgba(255,255,255,0.85)" stroke="#E3E9EF"/>
+    <text x="14" y="20" font-family="DM Sans, sans-serif" font-size="9" fill="#7C8A9A">Metabolic effects</text>
+    <text x="14" y="45" font-family="DM Sans, sans-serif" font-size="12" fill="#8A5B18">BMR ${r.bmr}%</text>
+    <text x="120" y="45" font-family="DM Sans, sans-serif" font-size="12" fill="#B45662">HR ${r.hr} bpm</text>
+    <text x="228" y="45" font-family="DM Sans, sans-serif" font-size="12" fill="#4E8FA8">Temp ${r.temp.toFixed(1)}°C</text>
+  </g>
+</svg>`;
+}
+
+function visionSVG(values, r) {
+  const pupil = Math.max(6, r.pupil * 0.32);
+  const lensRx = 6 + r.accommodation * 0.09;
+  const lensRy = 34 - r.accommodation * 0.12;
+  const rayOpacity = Math.min(1, 0.25 + r.retinal / 110);
+  return `
+<svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eye accommodation and pupil reflex simulation">
+  <defs>
+    <clipPath id="eyeClip"><ellipse cx="210" cy="170" rx="150" ry="92"/></clipPath>
+  </defs>
+  <text x="210" y="26" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#304050">Eye: pupil &amp; accommodation</text>
+  <text x="210" y="44" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">Light ${values.light}% · Focus demand ${values.focus}%</text>
+
+  <!-- incoming rays -->
+  <g opacity="${rayOpacity.toFixed(2)}" stroke="#E0B84C" stroke-width="2">
+    <line x1="20" y1="110" x2="150" y2="150"/><line x1="20" y1="170" x2="150" y2="170"/><line x1="20" y1="230" x2="150" y2="190"/>
+  </g>
+  <text x="28" y="98" font-family="DM Sans, sans-serif" font-size="9" fill="#A5792E">light rays</text>
+
+  <!-- eyeball -->
+  <ellipse cx="210" cy="170" rx="150" ry="92" fill="#F4F7FA" stroke="#B9C9D6" stroke-width="3"/>
+  <g clip-path="url(#eyeClip)">
+    <!-- sclera/choroid -->
+    <ellipse cx="210" cy="170" rx="142" ry="84" fill="#F7FAFC"/>
+    <path d="M70 170 A140 84 0 0 0 350 170" fill="none" stroke="#C98E8E" stroke-width="8" opacity="0.55"/>
+    <!-- cornea -->
+    <path d="M72 118 C48 140 48 200 72 222" fill="none" stroke="#8FC6DA" stroke-width="10" opacity="0.65"/>
+    <!-- iris -->
+    <ellipse cx="104" cy="170" rx="14" ry="52" fill="#7FA9BE" stroke="#4F7E96" stroke-width="2"/>
+    <!-- pupil -->
+    <ellipse cx="104" cy="170" rx="7" ry="${pupil.toFixed(1)}" fill="#1E2A33"/>
+    <!-- lens -->
+    <ellipse cx="152" cy="170" rx="${lensRx.toFixed(1)}" ry="${lensRy.toFixed(1)}" fill="#DCEBF2" stroke="#7FA9BE" stroke-width="2" opacity="0.95"/>
+    <!-- vitreous -->
+    <ellipse cx="250" cy="170" rx="70" ry="66" fill="#EAF3F7" opacity="0.6"/>
+    <!-- retina/fovea -->
+    <path d="M342 128 C356 150 356 190 342 212" fill="none" stroke="#9B7BB8" stroke-width="8"/>
+    <circle cx="344" cy="170" r="7" fill="#E3B35C"/>
+    <!-- focused rays -->
+    <g opacity="${rayOpacity.toFixed(2)}" stroke="#E0B84C" stroke-width="1.5">
+      <line x1="${104}" y1="150" x2="344" y2="170"/><line x1="${152}" y1="140" x2="344" y2="170"/><line x1="${152}" y1="200" x2="344" y2="170"/>
+    </g>
+  </g>
+  <text x="344" y="238" text-anchor="end" font-family="DM Sans, sans-serif" font-size="9" fill="#7C6AA8">Retina / fovea</text>
+  <text x="152" y="270" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#4F7E96">Lens ${r.accommodation}%</text>
+
+  <!-- readouts -->
+  <g transform="translate(24, 282)">
+    <rect x="0" y="0" width="372" height="46" rx="10" fill="rgba(255,255,255,0.85)" stroke="#E3E9EF"/>
+    <text x="14" y="18" font-family="DM Sans, sans-serif" font-size="9" fill="#7C8A9A">Pupil ${r.pupil}% · Retinal stimulus ${r.retinal}%</text>
+    <text x="14" y="36" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="${r.acuity<60?'#A86A1C':'#2B8A73'}">Acuity ${r.acuity}%</text>
+    <text x="300" y="34" font-family="DM Sans, sans-serif" font-size="9" fill="#7C8A9A">${r.acuity<60?'focus strained':'clear focus'}</text>
+  </g>
+</svg>`;
+}
+
+function hearingSVG(values, r) {
+  const posX = 220 + r.place * 1.2;
+  const waveCount = Math.max(2, Math.round(values.intensity / 20));
+  return `
+<svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cochlear tonotopy and hair cell simulation">
+  <defs>
+    <style>
+      .soundwave { animation: wavePulse 1.4s ease-in-out infinite; }
+      @keyframes wavePulse { 0%,100%{ opacity:0.3; } 50%{ opacity:1; } }
+      .hairbend { transform-origin: 300px 196px; animation: bend 1.1s ease-in-out infinite; }
+      @keyframes bend { 0%,100%{ transform: rotate(-6deg); } 50%{ transform: rotate(6deg); } }
+    </style>
+  </defs>
+  <text x="210" y="26" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#304050">Cochlea: tonotopy &amp; hair cells</text>
+  <text x="210" y="44" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">${values.freq} Hz · Intensity ${values.intensity}%</text>
+
+  <!-- Sound waves -->
+  ${Array.from({length: waveCount}).map((_,i)=>`<path d="M${30-i*12} 120 Q${48-i*12} 170 ${30-i*12} 220" fill="none" stroke="#7FA9BE" stroke-width="2.5" class="soundwave" style="animation-delay:${(i*0.15).toFixed(2)}s"/>`).join('')}
+  <text x="26" y="112" font-family="DM Sans, sans-serif" font-size="9" fill="#5F8497">sound</text>
+
+  <!-- Outer/middle ear -->
+  <path d="M96 120 C72 132 72 208 96 220" fill="none" stroke="#D8A98E" stroke-width="8" stroke-linecap="round"/>
+  <path d="M104 140 C124 150 128 190 104 200" fill="none" stroke="#C98E6E" stroke-width="5"/>
+  <circle cx="118" cy="170" r="12" fill="#E8C4A8" stroke="#B9825E" stroke-width="2"/>
+  <text x="96" y="244" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#8A5B31">tympanic membrane</text>
+
+  <!-- Cochlea spiral -->
+  <g transform="translate(230, 170)">
+    <path d="M0 -10 C20 -40 70 -34 76 0 C82 34 42 58 12 40 C-10 26 -4 0 18 -2 C34 -4 38 14 26 20"
+      fill="none" stroke="#CDB8D8" stroke-width="22" stroke-linecap="round"/>
+    <path d="M0 -10 C20 -40 70 -34 76 0 C82 34 42 58 12 40 C-10 26 -4 0 18 -2 C34 -4 38 14 26 20"
+      fill="none" stroke="#8E7CC3" stroke-width="2"/>
+    <text x="36" y="72" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="700" fill="#6A5A9B">COCHLEA</text>
+  </g>
+
+  <!-- Basilar membrane marker -->
+  <line x1="222" y1="126" x2="368" y2="206" stroke="#B9C9D6" stroke-width="2" stroke-dasharray="4 4"/>
+  <circle cx="${posX.toFixed(1)}" cy="${(126 + (posX-222)*(80/146)).toFixed(1)}" r="8" fill="#E3B35C" stroke="#B98A32" stroke-width="2"/>
+  <text x="${posX.toFixed(1)}" y="${(112 + (posX-222)*(80/146)).toFixed(1)}" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#A5792E">peak</text>
+  <text x="222" y="118" font-family="DM Sans, sans-serif" font-size="8" fill="#7C8A9A">base (high f)</text>
+  <text x="360" y="222" text-anchor="end" font-family="DM Sans, sans-serif" font-size="8" fill="#7C8A9A">apex (low f)</text>
+
+  <!-- Hair cells -->
+  <g class="hairbend" stroke="#8E7CC3" stroke-width="2" stroke-linecap="round">
+    <line x1="300" y1="200" x2="298" y2="186"/><line x1="306" y1="202" x2="308" y2="188"/><line x1="312" y1="204" x2="312" y2="190"/>
+  </g>
+  <text x="306" y="234" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#6A5A9B">hair cells ${r.hair}%</text>
+
+  <!-- Status -->
+  <g transform="translate(24, 266)">
+    <rect x="0" y="0" width="372" height="58" rx="10" fill="rgba(255,255,255,0.85)" stroke="#E3E9EF"/>
+    <text x="14" y="20" font-family="DM Sans, sans-serif" font-size="9" fill="#7C8A9A">Loudness ${r.loudness}% · Peak location ${r.place}%</text>
+    <text x="14" y="42" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="${r.risk>25?'#C45665':'#2B8A73'}">${r.risk>25?'Noise-risk exposure':'Audible signal'}</text>
+  </g>
+</svg>`;
+}
+
+function skinSVG(values, r) {
+  const vesselW = 3 + r.vaso / 16;
+  const dropletCount = Math.max(0, Math.round(r.evap / 20));
+  return `
+<svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Skin thermoregulation simulation">
+  <defs>
+    <style>
+      .sweat-drop { animation: drop 1.8s ease-in-out infinite; }
+      @keyframes drop { 0%{ transform: translateY(0); opacity:0; } 30%{opacity:1;} 100%{ transform: translateY(30px); opacity:0; } }
+      .blood-flow { stroke-dasharray: 8 8; animation: bloodMove ${Math.max(0.8, 2.4-r.vaso/50).toFixed(2)}s linear infinite; }
+      @keyframes bloodMove { to { stroke-dashoffset: -64; } }
+    </style>
+  </defs>
+  <text x="210" y="26" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#304050">Skin: thermoregulation</text>
+  <text x="210" y="44" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">Ambient ${values.ambient}°C · Sweating ${values.sweat}%</text>
+
+  <!-- environment -->
+  <rect x="0" y="58" width="420" height="52" fill="${values.ambient>28?'#FBE3D8':'#E7F1F7'}" opacity="0.7"/>
+  <text x="20" y="82" font-family="DM Sans, sans-serif" font-size="10" fill="#8A6B5B">Environment ${values.ambient}°C</text>
+
+  <!-- epidermis / dermis / hypodermis -->
+  <rect x="24" y="110" width="372" height="42" rx="6" fill="#F0D6C4" stroke="#D9B49B"/>
+  <rect x="24" y="152" width="372" height="86" fill="#E8BFAE" stroke="#D9A38E"/>
+  <rect x="24" y="238" width="372" height="54" rx="6" fill="#F3DEB8" stroke="#E0C58C"/>
+  <text x="36" y="136" font-family="DM Sans, sans-serif" font-size="10" font-weight="700" fill="#9B6A51">EPIDERMIS</text>
+  <text x="36" y="176" font-family="DM Sans, sans-serif" font-size="10" font-weight="700" fill="#9B6A51">DERMIS</text>
+  <text x="36" y="266" font-family="DM Sans, sans-serif" font-size="10" font-weight="700" fill="#9B7A42">HYPODERMIS (fat)</text>
+
+  <!-- blood vessels -->
+  <path d="M40 214 C110 190 160 236 220 208 C280 180 330 228 384 200" fill="none" stroke="#D97A7A" stroke-width="${vesselW.toFixed(1)}" opacity="0.35"/>
+  <path d="M40 214 C110 190 160 236 220 208 C280 180 330 228 384 200" fill="none" stroke="#C45665" stroke-width="2" class="blood-flow"/>
+  <text x="220" y="244" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#A84B58">Cutaneous blood flow ${r.vaso}%</text>
+
+  <!-- sweat gland coil -->
+  <path d="M300 250 C300 234 288 232 288 216 C288 200 306 198 306 184" fill="none" stroke="#7FA9BE" stroke-width="3"/>
+  <path d="M306 184 C306 170 318 166 318 150" fill="none" stroke="#7FA9BE" stroke-width="3"/>
+  <path d="M304 150 C314 144 326 148 328 140" fill="none" stroke="#9FC6D8" stroke-width="4" stroke-linecap="round"/>
+  <text x="316" y="272" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#4F7E96">Sweat gland</text>
+  ${Array.from({length: dropletCount}).map((_,i)=>`<g class="sweat-drop" style="animation-delay:${(i*0.25).toFixed(2)}s"><circle cx="${304+i*10}" cy="${108}" r="4" fill="#7FC7E8" opacity="0.85"/></g>`).join('')}
+
+  <!-- EN/KA-neutral evaporation label; localized text is rendered in the readouts. -->
+  <text x="352" y="94" text-anchor="end" font-family="DM Sans, sans-serif" font-size="9" fill="#3E8FB5">Evaporation ${r.evap}%</text>
+
+  <!-- status -->
+  <g transform="translate(24, 306)">
+    <rect x="0" y="0" width="372" height="30" rx="8" fill="rgba(255,255,255,0.85)" stroke="#E3E9EF"/>
+    <text x="12" y="20" font-family="DM Sans, sans-serif" font-size="10" fill="#304050">Heat loss ${r.heatLoss}% · Skin temp ${r.skinTemp.toFixed(1)}°C</text>
+  </g>
+</svg>`;
+}
+
+function generatedOrganSVG(def, values, r) {
+  const primary = def.r[0], secondary = def.r[1];
+  const pulse = Math.max(0.7, 2.4 - (r.m0 / 70));
+  const bars = def.r.map((x, i) => {
+    const label = x[0], unit = x[1], lo = x[5], hi = x[6], val = r['m'+i];
+    const w = Math.round(genClamp(unit === '%' ? val : ((val-lo)/(hi-lo))*100, 4, 100));
+    const y = 230 + i * 26;
+    const color = i===0 ? '#45C6A4' : i===1 ? '#7FA9BE' : i===2 ? '#D8A93B' : '#A98BC6';
+    return `<text x="24" y="${y+8}" font-family="DM Sans, sans-serif" font-size="9" fill="#7C8A9A">${escapeHTML(label)}</text>
+      <rect x="136" y="${y}" width="232" height="12" rx="6" fill="#E9EEF3"/>
+      <rect x="136" y="${y}" width="${w*2.32}" height="12" rx="6" fill="${color}"/>
+      <text x="392" y="${y+9}" text-anchor="end" font-family="DM Sans, sans-serif" font-size="9" font-weight="700" fill="#304050">${val}${escapeHTML(unit)}</text>`;
+  }).join('');
+  return `
+<svg viewBox="0 0 420 356" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHTML(def.n)} simulation">
+  <defs>
+    <style>
+      .organPulse { animation: organPulse ${pulse.toFixed(2)}s ease-in-out infinite; transform-origin: 210px 132px; }
+      @keyframes organPulse { 0%,100%{ transform:scale(1); opacity:0.93; } 50%{ transform:scale(1.045); opacity:1; } }
+      .flowDot { animation: flowDot 2.2s linear infinite; }
+      @keyframes flowDot { 0%{ transform:translateX(0); opacity:0; } 20%{opacity:1;} 100%{ transform:translateX(118px); opacity:0; } }
+    </style>
+    <linearGradient id="organGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8FD3C0"/><stop offset="100%" stop-color="#4E9E8B"/>
+    </linearGradient>
+  </defs>
+  <text x="210" y="26" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#304050">${escapeHTML(def.n)}</text>
+  <text x="210" y="44" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#7C8A9A">${escapeHTML(def.s)}</text>
+
+  <g class="organPulse">
+    <ellipse cx="210" cy="132" rx="86" ry="62" fill="url(#organGrad)" stroke="#3C7F70" stroke-width="2.5"/>
+    <path d="M166 104 C190 122 230 122 254 104" fill="none" stroke="#D8F2EB" stroke-width="3" opacity="0.65"/>
+    <path d="M168 160 C192 144 228 144 252 160" fill="none" stroke="#2F7264" stroke-width="3" opacity="0.45"/>
+    <text x="210" y="128" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">${escapeHTML(def.n.split(' ')[0])}</text>
+    <text x="210" y="148" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#D8F2EB">live model</text>
+  </g>
+
+  <g opacity="0.9">
+    <path d="M60 132 C90 132 105 132 124 132" fill="none" stroke="#7FA9BE" stroke-width="6" opacity="0.28" stroke-linecap="round"/>
+    <circle cx="66" cy="132" r="4" fill="#7FA9BE" class="flowDot"/>
+    <path d="M296 132 C315 132 330 132 360 132" fill="none" stroke="#D8A93B" stroke-width="6" opacity="0.28" stroke-linecap="round"/>
+    <circle cx="302" cy="132" r="4" fill="#D8A93B" class="flowDot" style="animation-delay:0.7s"/>
+  </g>
+
+  <text x="24" y="205" font-family="DM Sans, sans-serif" font-size="9" fill="#7C8A9A">${escapeHTML(primary[0])}: ${r.m0}${escapeHTML(primary[1])} · ${escapeHTML(secondary[0])}: ${r.m1}${escapeHTML(secondary[1])}</text>
+  ${bars}
 </svg>`;
 }
 
@@ -2823,6 +3811,7 @@ function getLevelInfo() {
   return { label: 'Advanced', cls: 'advanced', desc: 'Strong performance. Refine speed, accuracy, and harder exam questions.' };
 }
 
+
 function renderCoach() {
   renderAssessment();
   buildAndRenderPlan(false);
@@ -3160,21 +4149,17 @@ function initChat() {
   renderSuggestions();
 }
 
-function buildWelcomeMessage() {
-  const cfg = getRoleConfig();
-  const overall = overallMastery();
-  const { weakest } = getStrongestWeakest();
-  const name = cfg.label;
 
-  let msg = `<p><span class="chat-label">Your coach</span></p>`;
-  msg += `<p>Hi! I'm your ChemBio Lab coach, tuned for a <strong>${escapeHTML(name.toLowerCase())}</strong>.</p>`;
-  if (overall.total === 0) {
-    msg += `<p>I don't have test results yet, so I'll start with the basics. Ask me about a formula, an organ simulation, or take a quick test and I'll help you understand what to improve.</p>`;
-  } else {
-    msg += `<p>You've answered <strong>${overall.total}</strong> question${overall.total === 1 ? '' : 's'} so far with <strong>${overall.percent}%</strong> overall accuracy.`;
-    if (weakest) msg += ` Your biggest growth area right now is <strong>${escapeHTML(weakest.name)}</strong> (${weakest.percent}%).`;
-    msg += `</p><p>Ask me anything — for example, why an answer was wrong, how a formula works, or what's happening in a simulation.</p>`;
-  }
+
+function buildWelcomeMessage() {
+  const ka = getLang() === 'ka';
+  let msg = `<p><span class="chat-label">${ka ? 'ვებ-ძიების მწვრთნელი' : 'Web search coach'}</span></p>`;
+  msg += `<p>${ka
+    ? 'გამარჯობა! მე ვარ შენი ChemBio Lab მწვრთნელი. ყოველ შეტყობინებაზე <strong>ვებში ვეძებ</strong> და გიჩვენებ ნამდვილ, წყაროიან შედეგებს.'
+    : "Hi! I'm your ChemBio Lab coach. For <strong>every message</strong>, I <strong>search the web</strong> and show you real, sourced results."}</p>`;
+  msg += `<p style="color:var(--ink-muted);font-size:13px;">${ka
+    ? 'იკითხე ნებისმიერი რამ — მაგ.: „როგორ მუშაობს ნეფრონი?“ ან „რა არის ჰარდი-ვაინბერგის კანონი?“.'
+    : 'Ask me anything — e.g. “How does the nephron work?” or “What is the Hardy–Weinberg principle?”.'}</p>`;
   return msg;
 }
 
@@ -3196,15 +4181,12 @@ function renderSuggestions() {
   const container = $('chatSuggestions');
   const { weakest } = getStrongestWeakest();
   const suggestions = [];
+  const ka = getLang() === 'ka';
 
-  if (weakest) {
-    suggestions.push(`How can I improve in ${weakest.name}?`);
-  } else {
-    suggestions.push('How should I start studying?');
-  }
-  suggestions.push('Explain the cardiac output formula');
-  suggestions.push('Why is the pulmonary vein oxygenated?');
-  suggestions.push('How do I use the Hardy-Weinberg equation?');
+  suggestions.push(ka ? 'როგორ მუშაობს ნეფრონი?' : 'How does the nephron work?');
+  suggestions.push(ka ? 'რა არის ჰარდი-ვაინბერგის კანონი?' : 'What is the Hardy–Weinberg principle?');
+  suggestions.push(ka ? 'რა არის pH და როგორ გამოითვლება?' : 'What is pH and how is it calculated?');
+  suggestions.push(ka ? 'რა არის ავოგადროს რიცხვი?' : 'What is Avogadro’s number?');
 
   // keep it to 4
   const picks = suggestions.slice(0, 4);
@@ -3218,61 +4200,178 @@ function renderSuggestions() {
   });
 }
 
+function getLang() { return (state && state.lang) || 'en'; }
+
+// JSONP helper (DuckDuckGo Instant Answer API supports JSONP, not plain CORS)
+function jsonp(url, timeoutMs = 8000) {
+  return new Promise((resolve) => {
+    const cb = 'cblab_' + Math.random().toString(36).slice(2);
+    const s = document.createElement('script');
+    const sep = url.indexOf('?') >= 0 ? '&' : '?';
+    let done = false;
+    const finish = (data) => {
+      if (done) return;
+      done = true;
+      try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+      if (s.parentNode) s.parentNode.removeChild(s);
+      resolve(data);
+    };
+    window[cb] = finish;
+    s.src = url + sep + 'callback=' + cb;
+    s.onerror = () => finish(null);
+    document.head.appendChild(s);
+    setTimeout(() => finish(null), timeoutMs);
+  });
+}
+
+// Fetch real web results from CORS/JSONP-friendly sources
+async function performWebSearch(query) {
+  const q = (query || '').trim();
+  const results = [];
+  if (!q) return results;
+
+  // 1) DuckDuckGo Instant Answer API (JSONP)
+  try {
+    const url = 'https://api.duckduckgo.com/?q=' + encodeURIComponent(q) + '&format=json&no_html=1&skip_disambig=1';
+    const d = await jsonp(url);
+    if (d) {
+      if (d.AbstractText) results.push({
+        title: d.AbstractTopic || d.Heading || q,
+        excerpt: d.AbstractText,
+        url: d.AbstractURL || '',
+        source: d.AbstractSource || 'DuckDuckGo'
+      });
+      const addTopic = (t) => {
+        if (t && t.FirstURL && t.Text) results.push({
+          title: (String(t.Text).split(' - ')[0] || t.Text).slice(0, 140),
+          excerpt: t.Text,
+          url: t.FirstURL,
+          source: 'DuckDuckGo'
+        });
+      };
+      (d.RelatedTopics || []).forEach(t => {
+        if (t.Topics && t.Topics.length) t.Topics.forEach(addTopic);
+        else addTopic(t);
+      });
+    }
+  } catch (e) {}
+
+  // 2) Wikipedia search API (CORS via origin=*)
+  try {
+    const url = 'https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=' +
+      encodeURIComponent(q) + '&gsrlimit=5&prop=extracts&exintro=1&explaintext=1&format=json&origin=*';
+    const res = await fetch(url, { headers: { 'accept': 'application/json' } });
+    if (res.ok) {
+      const d = await res.json();
+      const pages = (d && d.query && d.query.pages) ? Object.values(d.query.pages) : [];
+      pages.sort((a, b) => (a.index || 0) - (b.index || 0));
+      pages.forEach(p => {
+        if (p.title && p.extract) results.push({
+          title: p.title,
+          excerpt: p.extract,
+          url: 'https://en.wikipedia.org/wiki/' + encodeURIComponent(String(p.title).replace(/ /g, '_')),
+          source: 'Wikipedia'
+        });
+      });
+    }
+  } catch (e) {}
+
+  return results;
+}
+
+function webResultsHtml(query, results) {
+  const ka = getLang() === 'ka';
+  const enc = encodeURIComponent((query || '').trim());
+  const google = 'https://www.google.com/search?q=' + enc;
+  const ddg = 'https://duckduckgo.com/?q=' + enc;
+  let h = `<p><span class="chat-label">${ka ? 'ვებ ძიება' : 'Web search'}</span></p>`;
+  h += `<p>${ka ? 'ვებში მოძებნა:' : 'Searched the web for:'} <strong>${escapeHTML((query || '').trim())}</strong></p>`;
+  if (results && results.length) {
+    h += '<div class="web-results">';
+    results.slice(0, 6).forEach(r => {
+      const u = (r.url && /^https?:\/\//i.test(r.url)) ? r.url : google;
+      h += `<div class="web-result-item">
+        <div class="web-result-src">${escapeHTML(r.source || 'Web')}</div>
+        <a href="${u}" target="_blank" rel="noopener" class="web-result-title">${escapeHTML(r.title || '')}</a>
+        <div class="web-result-excerpt">${escapeHTML(String(r.excerpt || '').slice(0, 340))}</div>
+      </div>`;
+    });
+    h += '</div>';
+  } else {
+    h += `<p style="color:var(--ink-muted);font-size:13px;">${ka ? 'პირდაპირი შედეგები მიუწვდომელია — გამოიყენე ქვემოთ მოცემული ბმულები.' : 'Direct results are unavailable right now — use the links below.'}</p>`;
+  }
+  h += `<p style="margin-top:8px;"><a href="${google}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">${ka ? 'Google-ზე ძიება' : 'Search Google'}</a> <a href="${ddg}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="margin-left:8px;">DuckDuckGo</a></p>`;
+  return h;
+}
+
 function handleChatSend() {
   const input = $('chatInput');
   const text = input.value.trim();
   if (!text) return;
-
-  // add user message
   chatHistory.push({ from: 'user', text: `<p>${escapeHTML(text)}</p>` });
   input.value = '';
+
+  const ka = getLang() === 'ka';
+  const resultIndex = chatHistory.length;
+  chatHistory.push({
+    from: 'coach',
+    text: `<p><span class="chat-label">${ka ? 'ვებ ძიება' : 'Web search'}</span></p><p class="chat-searching">${ka ? 'ვებში ვეძებთ…' : 'Searching the web…'}</p>`
+  });
   renderChat();
 
-  // generate reply
-  const reply = generateCoachReply(text);
-  // small natural delay
-  setTimeout(() => {
-    chatHistory.push({ from: 'coach', text: reply });
-    renderChat();
-  }, 250);
+  performWebSearch(text).then(results => {
+    if (chatHistory[resultIndex]) {
+      chatHistory[resultIndex] = { from: 'coach', text: webResultsHtml(text, results) };
+      renderChat();
+    }
+  });
 }
 
 function generateCoachReply(userText) {
-  const q = userText.toLowerCase();
+  const q = (userText || '').toLowerCase();
   const role = getRole();
   const overall = overallMastery();
   const { weakest, strongest } = getStrongestWeakest();
+  const explored = (typeof getExploredOrgans === 'function' ? getExploredOrgans() : []).slice(0,5);
+  const exploredHtml = explored.length ? `<div style="margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg-soft,#f7faf9);"><div style="font-weight:700;margin-bottom:6px;">${getLang()==='ka' ? 'თქვენი 3D ანატომიის კვლევის მიხედვით' : 'Based on your 3D anatomy exploration'}</div><div style="color:var(--ink-muted);font-size:13px;">${getLang()==='ka' ? 'ბოლოს ნახული: ' : 'Recently explored: '}${explored.map(x=>escapeHTML(x.name)).join(', ')}.</div></div>` : '';
+  const _withNotes = (html) => html + ((q.includes('plan')||q.includes('what should i study')||q.includes('next')||q.includes('anatomy')||q.includes('organ')||q.includes('3d')) ? exploredHtml : '');
+
+  // Explicit web search request
+  if (q.startsWith('search ') || q.startsWith('google ') || q.startsWith('web ') || q.includes('search in browser') || q.includes('search the web') || q.includes('look it up') || q.includes('მოძებნე') || q.includes('ინტერნეტში') || q.includes('გუგლი')) {
+    const raw = (userText || '').replace(/^(search|google|web)\s*[:\-]?\s*/i,'').trim() || (userText || '').trim();
+    return fallbackAnswer(raw);
+  }
 
   // 1) Check for question/explanation lookup (user references "question 1", "missed question", or pastes question text)
   const qMatch = findMentionedQuestion(q);
   if (qMatch) {
-    return answerAboutQuestion(qMatch, q);
+    return _withNotes(answerAboutQuestion(qMatch, q));
   }
 
   // 2) Topic improvement / weak spots
   if (q.includes('improve') || q.includes('weak') || q.includes('focus') || q.includes('what should i study') || q.includes('where to start') || q.includes('how should i start')) {
-    return answerStudyAdvice(q);
+    return _withNotes(answerStudyAdvice(q));
   }
 
   // 3) Cardiac output / heart
   if (q.includes('cardiac output') || (q.includes('heart rate') && q.includes('formula')) || (q.includes('stroke volume') && q.includes('formula'))) {
-    return `
+    return _withNotes(`
       <p><span class="chat-label">Formula</span></p>
       <p><strong>Cardiac Output (CO) = Heart Rate (HR) × Stroke Volume (SV)</strong></p>
       <p>It tells you how much blood the heart pumps per minute. For example, HR = 75 bpm and SV = 70 mL/beat gives CO = 5250 mL/min = <strong>5.25 L/min</strong>.</p>
       <p><strong>When to use it:</strong> when you need to understand how the heart responds to exercise, dehydration, or illness. If HR rises but SV falls (e.g., low blood volume), CO may not increase as much as expected.</p>
       <p>Try this in the <strong>Heart Simulation</strong>: raise activity and lower hydration to see the trade-off.</p>
-    `;
+    `);
   }
 
   // 4) Pulmonary vein question
   if (q.includes('pulmonary vein') && (q.includes('oxygen') || q.includes('why'))) {
-    return `
+    return _withNotes(`
       <p><span class="chat-label">Anatomy</span></p>
       <p>The <strong>pulmonary veins</strong> are oxygenated because they carry blood <em>from the lungs back to the left atrium of the heart</em>.</p>
       <p>Most veins carry deoxygenated blood, but the pulmonary veins are the exception: the blood has just passed through the lung capillaries where it picked up oxygen and released CO₂.</p>
       <p><strong>Quick memory tip:</strong> arteries carry blood <em>away</em> from the heart, veins carry blood <em>toward</em> the heart. The oxygenation depends on whether the blood is coming from the lungs or going to the body.</p>
-    `;
+    `);
   }
 
   // 5) Hardy-Weinberg
@@ -3299,23 +4398,23 @@ function generateCoachReply(userText) {
 
   // 7) Simulation questions
   if (q.includes('simulation') || q.includes('heart') || q.includes('lung') || q.includes('kidney') || q.includes('digestion') || q.includes('stomach') || q.includes('alveoli') || q.includes('nephron')) {
-    return answerSimulationQuestion(q);
+    return _withNotes(answerSimulationQuestion(q));
   }
 
   // 8) Formula lookup
   const formulaMatch = findFormulaMatch(q);
   if (formulaMatch) {
-    return answerAboutFormula(formulaMatch);
+    return _withNotes(answerAboutFormula(formulaMatch));
   }
 
   // 9) Test / score
   if (q.includes('score') || q.includes('result') || q.includes('test') || q.includes('how did i do')) {
-    return answerScoreQuestion();
+    return _withNotes(answerScoreQuestion());
   }
 
   // 10) DNA / RNA / transcription / translation
   if (q.includes('dna') || q.includes('rna') || q.includes('transcription') || q.includes('translation') || q.includes('codon') || q.includes('mrna')) {
-    return `
+    return _withNotes(`
       <p><span class="chat-label">Molecular Biology</span></p>
       <p><strong>DNA → RNA → Protein</strong> is the central flow of genetic information.</p>
       <ul>
@@ -3324,21 +4423,21 @@ function generateCoachReply(userText) {
       </ul>
       <p>Example: DNA template 3'-TAC GGA TCA-5' becomes mRNA 5'-AUG CCU AGU-3'.</p>
       <p>If you want, ask me about a specific DNA sequence and I'll walk you through the mRNA result.</p>
-    `;
+    `);
   }
 
   // 11) Enzyme
   if (q.includes('enzyme') || q.includes('denature') || q.includes('active site')) {
-    return `
+    return _withNotes(`
       <p><span class="chat-label">Biology</span></p>
       <p>Enzymes are biological catalysts. Their <strong>active site</strong> shape determines which substrate they can bind (like a specific fit).</p>
       <p><strong>Temperature and pH</strong> affect enzyme activity. Too hot or the wrong pH can <strong>denature</strong> the enzyme (change its shape), so the substrate no longer fits well and the reaction slows down.</p>
       <p>See this in action in the <strong>Digestion simulation</strong> by changing stomach pH — pepsin works best around pH 1.5–2.5.</p>
-    `;
+    `);
   }
 
   // Fallback
-  return fallbackAnswer(q);
+  return _withNotes(fallbackAnswer(q));
 }
 
 function findMentionedQuestion(q) {
@@ -3501,20 +4600,64 @@ function answerScoreQuestion() {
 }
 
 function fallbackAnswer(q) {
-  const { weakest } = getStrongestWeakest();
-  const overall = overallMastery();
-  const focusHint = weakest ? `Right now your best next focus is <strong>${escapeHTML(weakest.name)}</strong>.` : `Start with a mixed diagnostic test so I can assess your level.`;
+  const query = encodeURIComponent((q || '').trim());
+  const google = `https://www.google.com/search?q=${query}`;
+  const ddg = `https://duckduckgo.com/?q=${query}`;
+  try { window.open(google, '_blank', 'noopener'); } catch (e) {}
+  const ka = getLang() === 'ka';
+  const label = ka ? 'ვებ ძიება' : 'Web search';
+  const msg = ka
+    ? `ლოკალური პასუხი ვერ მოიძებნა. ბრაუზერში გავხსენი ძიება: <strong>${escapeHTML((q||'').trim())}</strong>.`
+    : `I couldn't find a local answer, so I opened a browser search for: <strong>${escapeHTML((q||'').trim())}</strong>.`;
+  const hint = ka
+    ? 'შეგიძლია ასევე მკითხო აპის სიმულაციებზე, ფორმულებზე, ტესტებზე ან ანატომიაზე.'
+    : 'You can also ask about app simulations, formulas, tests, or anatomy.';
   return `
-    <p><span class="chat-label">Coach</span></p>
-    <p>Good question. I can help with:</p>
-    <ul>
-      <li><strong>Missed test questions</strong> (ask "explain question 2" or paste the question)</li>
-      <li><strong>Formulas</strong> (pH, molarity, cardiac output, Hardy–Weinberg, etc.)</li>
-      <li><strong>Simulations</strong> (heart, lungs, kidney, digestion)</li>
-      <li><strong>Study planning</strong> (what to focus on next)</li>
-    </ul>
-    <p>${focusHint}</p>
+    <p><span class="chat-label">${label}</span></p>
+    <p>${msg}</p>
+    <p><a href="${google}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">${ka ? 'Google შედეგები' : 'Open Google results'}</a> <a href="${ddg}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="margin-left:8px;">DuckDuckGo</a></p>
+    <p style="margin-top:8px;color:var(--ink-muted);font-size:13px;">${hint}</p>
   `;
+}
+
+/* ============================================
+   PRICING / PLANS (demo, 1-month subscriptions)
+   ============================================ */
+const PLAN_PRICES = { free: 0, pro: 5, ultra: 10 };
+
+function renderPricing() {
+  const current = state.plan || 'free';
+  $all('.pricing-card[data-plan]').forEach(card => {
+    const isCurrent = card.dataset.plan === current;
+    card.classList.toggle('is-current', isCurrent);
+    const cur = card.querySelector('.pricing-current');
+    if (cur) cur.style.display = isCurrent ? '' : 'none';
+    const btn = card.querySelector('[data-select-plan]');
+    if (btn) {
+      btn.textContent = t(isCurrent ? 'pricing.selected' : 'pricing.choose');
+      btn.classList.toggle('active', isCurrent);
+    }
+  });
+}
+
+function initPricing() {
+  $all('[data-select-plan]').forEach(btn => {
+    if (btn.dataset.bound) return;
+    btn.dataset.bound = '1';
+    btn.addEventListener('click', () => {
+      const plan = btn.getAttribute('data-select-plan');
+      if (!Object.prototype.hasOwnProperty.call(PLAN_PRICES, plan)) return;
+      state.plan = plan;
+      saveState();
+      renderPricing();
+      const name = t('pricing.' + plan + '.name');
+      const price = PLAN_PRICES[plan];
+      showToast(state.lang === 'ka'
+        ? `არჩეული გეგმა: ${name} · ${price} ლარი/თვე (დემო)`
+        : `Plan selected: ${name} · ${price} GEL/month (demo)`);
+    });
+  });
+  renderPricing();
 }
 
 /* ============================================
@@ -3583,6 +4726,7 @@ function init() {
   initTests();
   initFormulas();
   initCoach();
+  initPricing();
   initKeyboard();
 
   // If no role, set default focus banner
@@ -3590,6 +4734,9 @@ function init() {
     applyDefaultFocusBanner();
     $('planRoleTag').textContent = state.lang==='ka' ? 'პერსონალური გეგმა' : 'Personalized plan';
   }
+
+  // 3D anatomy (module initializes itself; keep hook safe)
+  if (window.Anatomy3D && typeof window.Anatomy3D.init === 'function') window.Anatomy3D.init();
 
   // Default landing
   renderDashboard();
@@ -3666,9 +4813,9 @@ const I18N = {
     'coach.lead': 'See your current level, understand your weak spots, and follow a study plan built around your goals. Ask follow-up questions anytime.',
     'coach.refresh': 'Refresh plan', 'coach.assessTitle': 'Your level assessment', 'coach.assessSub': 'Based on your test performance across all topics.',
     'coach.overallAccuracy': 'Overall accuracy', 'coach.planTitle': 'Your personalized study plan', 'coach.planSub': 'A structured roadmap tailored to your role and weak areas.',
-    'coach.chatTitle': 'Ask the Coach', 'coach.chatSub': 'Ask about a missed question, a formula, or an organ simulation.', 'coach.ready': 'Ready',
-    'coach.chatPlaceholder': "Ask a question... (e.g., 'Why is the pulmonary vein oxygenated?')",
-    'coach.disclaimer': "The coach uses your test results and built-in subject knowledge to give guidance. For medical or clinical questions, consult a qualified professional.",
+    'coach.chatTitle': 'Web Search Coach', 'coach.chatSub': 'Ask anything — the coach searches the web and shows real results.', 'coach.ready': 'Online',
+    'coach.chatPlaceholder': "Ask anything... (e.g., 'Why is the pulmonary vein oxygenated?')",
+    'coach.disclaimer': "The coach searches the web for every message and shows sourced results. Verify important information, and for medical questions consult a qualified professional.",
     'role.eyebrow': 'Personalize your experience', 'role.title': 'Who is learning today?',
     'role.sub': 'Choose your profile. The platform will adapt its tone, recommendations, and question difficulty for you. You can switch anytime.',
     'role.student': 'Student', 'role.studentDesc': 'Visual, intuitive explanations and guided practice to build strong foundations.',
@@ -3688,6 +4835,33 @@ const I18N = {
     'auth.haveAccount': 'Already have an account? Sign in', 'auth.needAccount': 'Need an account? Sign up',
     'auth.signedInAs': 'Signed in as', 'auth.guestUser': 'Guest',
     'nav.admin': 'Admin',
+    'nav.anatomy3d': '3D Anatomy',
+    'nav.pricing': 'Plans',
+    'pricing.eyebrow': 'Simple, transparent pricing',
+    'pricing.title1': 'Choose your', 'pricing.title2': 'plan',
+    'pricing.lead': 'Start for free and upgrade anytime. Every plan is a 1-month subscription — cancel whenever you like.',
+    'pricing.currency': 'GEL', 'pricing.period': 'per month · 1-month subscription',
+    'pricing.popular': 'Most popular', 'pricing.current': 'Current plan',
+    'pricing.choose': 'Choose plan', 'pricing.selected': 'Current plan',
+    'pricing.free.name': 'Free', 'pricing.pro.name': 'Pro', 'pricing.ultra.name': 'Ultra',
+    'pricing.free.desc': 'Everything you need to explore and start learning.',
+    'pricing.pro.desc': 'More tools, deeper practice, and web-powered answers.',
+    'pricing.ultra.desc': 'The complete experience with every module unlocked.',
+    'pricing.feat.sim': 'All organ simulations', 'pricing.feat.anatomy': '3D anatomy viewer',
+    'pricing.feat.tests': 'Practice tests & formulas', 'pricing.feat.progress': 'Local progress tracking',
+    'pricing.feat.allfree': 'Everything in Free', 'pricing.feat.webcoach': 'Web-search AI coach',
+    'pricing.feat.timed': 'Unlimited timed tests', 'pricing.feat.plans': 'Detailed study plans',
+    'pricing.feat.full3d': 'Full 3D anatomy library', 'pricing.feat.allpro': 'Everything in Pro',
+    'pricing.feat.priority': 'Priority web search & deeper explanations',
+    'pricing.feat.allsims': 'All 60+ organ simulations unlocked',
+    'pricing.feat.export': 'Export progress reports', 'pricing.feat.early': 'Early access to new modules',
+    'pricing.note': 'Demo plans: selecting a plan saves it locally in this browser. No payment is collected.',
+    'a3d.eyebrow': 'Human anatomy in 3D',
+    'a3d.title1': '3D Human Anatomy &',
+    'a3d.title2': 'Organ Simulation',
+    'a3d.lead': 'Explore male and female anatomy in an interactive 3D model. Click any structure or search to inspect it and run a physiology simulation with real-time readouts.',
+    'a3d.browserTitle': 'Structures & systems',
+    'a3d.browserSub': 'Search or filter, then click to focus and simulate.',
     'admin.eyebrow': 'Management', 'admin.title1': 'Admin', 'admin.title2': 'Panel',
     'admin.lead': 'Manage local user accounts, view learning progress, and maintain the demo platform. This data is stored locally in this browser.',
     'admin.usersTitle': 'Users', 'admin.usersSub': 'Registered accounts on this device.',
@@ -3695,6 +4869,37 @@ const I18N = {
     'admin.thName': 'Name', 'admin.thEmail': 'Email', 'admin.thRole': 'Role', 'admin.thTests': 'Tests', 'admin.thMastery': 'Mastery', 'admin.thActions': 'Actions',
     'admin.noUsers': 'No users found.', 'admin.delete': 'Delete', 'admin.reset': 'Reset progress', 'admin.you': 'You', 'admin.admin': 'Admin',
     'admin.confirmDelete': 'Delete this user account? This cannot be undone.', 'admin.confirmReset': 'Reset this user\'s progress?',
+    'a3d.viewerTitle':'Interactive 3D Model','a3d.viewerSub':'Rotate, zoom, pan. Click a structure to inspect it.',
+    'a3d.jumpPlaceholder':'Jump to a structure…',
+    'a3d.prev':'Previous structure','a3d.next':'Next structure',
+    'a3d.selectStructure':'Select a structure','a3d.selectStructureSub':'Click any structure in the 3D model or use the search above to inspect it and run a physiology simulation.',
+    'a3d.controlsPlaceholder':'Select a structure to see its simulation controls.','a3d.noStructure':'No structure selected.',
+    'a3d.explainPlaceholder':'Select a structure to see the explanation.','a3d.hoverPlaceholder':'Hover over a structure…',
+    'a3d.tip':'Tip: click a structure to select it. Use mouse wheel / pinch to zoom, drag to rotate. Use ','a3d.tip2':' to focus on the selected system.',
+    'a3d.sexMale':'Male','a3d.sexFemale':'Female',
+    'a3d.photo':'Photo','a3d.photoOn':'Photo on','a3d.photoOff':'Photo off','a3d.photoUnavailable':'Photo unavailable',
+    'a3d.resetView':'Reset view','a3d.isolate':'Isolate','a3d.showAll':'Show all',
+    'a3d.opacity':'X-ray / opacity','a3d.explode':'Explode layers','a3d.autoRotate':'Auto-rotate',
+    'a3d.layers':'Layers:','a3d.layerSkin':'Skin','a3d.layerBones':'Skeleton','a3d.layerOrgans':'Organs','a3d.layerVessels':'Vessels/Nerves','a3d.layerNote':'Toggle anatomical layers',
+    'a3d.maleModel':'Male model','a3d.femaleModel':'Female model',
+    'a3d.canvasHint':'Drag to rotate · Scroll to zoom · Right-drag to pan · Click to select',
+    'a3d.selectedLabel':'Selected:','a3d.none':'None',
+    'a3d.browserSub':'Search or filter, then click to focus and simulate.',
+    'a3d.searchPlaceholder':'Search organ or structure (e.g. heart, alveoli, femur)...',
+    'a3d.allSystems':'All systems',
+    'a3d.sys.nervous':'Nervous & Sense Organs','a3d.sys.digestive':'Digestive','a3d.sys.respiratory':'Respiratory','a3d.sys.cardiovascular':'Cardiovascular','a3d.sys.immune':'Immune & Lymphatic','a3d.sys.endocrine':'Endocrine','a3d.sys.urinary':'Urinary / Excretory','a3d.sys.reproductive':'Reproductive','a3d.sys.integumentary':'Integumentary & Musculoskeletal','a3d.sys.skeletal':'Skeletal','a3d.sys.muscular':'Muscular','a3d.sys.circulatory':'Circulatory & Lymphatic','a3d.sys.lymphatic':'Lymphatic','a3d.sys.sensory':'Sensory','a3d.sys.musculoskeletal':'Musculoskeletal',
+    'a3d.detailSystem':'System','a3d.detailSelect':'Select a structure',
+    'a3d.detailDesc':'Click a structure in the 3D model or the list to see its anatomy, function, and a live physiological simulation.',
+    'a3d.ready':'Ready','a3d.location':'Location','a3d.keyFunction':'Key function','a3d.clinicalNote':'Clinical/learning note',
+    'a3d.controlsTitle':'Physiological controls','a3d.readoutsTitle':'Real-time readouts','a3d.readoutsSub':'Values update as you change physiological parameters.',
+    'a3d.explainEmpty':'Select a structure to see a step-by-step physiological explanation.',
+    'a3d.loading':'Loading 3D anatomy…','a3d.loadingHint':'Place real .glb models in ./models/ (see models/README.txt).',
+    'a3d.tipLabel':'Tip:','a3d.tip':'Click any organ or bone to focus the camera, see its function, and run its physiology simulation. Use Explode layers to separate systems, or Isolate to study one structure.',
+    'a3d.notFoundTitle':'Real 3D model not found — showing 3D human reference anatomy',
+    'a3d.notFoundBody':'To display a scan-level human body, place a model file at','a3d.notFoundBody2':'or',
+    'a3d.notFoundBody3':'Drop files in ./models/ (see models/README.txt). Optional organ models: ./models/organs/<structure-id>.glb.',
+    'a3d.notFoundFooter':'A smooth, human-proportioned 3D reference body with anatomically placed organs is shown. Search, hover/click selection, layers, X-ray, explode, isolate, and physiology simulations remain fully interactive.',
+    'a3d.structures':'structures','a3d.structure':'structure','a3d.hoverHint':'Hover a structure','a3d.selected':'Selected'
   },
   ka: {
     'nav.dashboard': 'მთავარი', 'nav.simulations': 'სიმულაციები', 'nav.tests': 'ტესტები', 'nav.formulas': 'ფორმულები', 'nav.coach': 'AI მწვრთნელი', 'nav.switchProfile': 'პროფილის შეცვლა',
@@ -3742,9 +4947,9 @@ const I18N = {
     'coach.lead': 'ნახე შენი დონე, გაიგე სუსტი მხარეები და მიჰყევი შენზე მორგებულ სასწავლო გეგმას. დასვი დამატებითი კითხვებიც.',
     'coach.refresh': 'გეგმის განახლება', 'coach.assessTitle': 'შენი დონის შეფასება', 'coach.assessSub': 'შენი ტესტების შედეგებზე დაყრდნობით ყველა თემაში.',
     'coach.overallAccuracy': 'საერთო სიზუსტე', 'coach.planTitle': 'შენი პერსონალური სასწავლო გეგმა', 'coach.planSub': 'სტრუქტურირებული გეგმა შენი როლისა და სუსტი თემების მიხედვით.',
-    'coach.chatTitle': 'ჰკითხე მწვრთნელს', 'coach.chatSub': 'იკითხე შეცდომით პასუხზე, ფორმულაზე ან ორგანოს სიმულაციაზე.', 'coach.ready': 'მზადაა',
-    'coach.chatPlaceholder': "დასვი კითხვა... (მაგ.: 'რატომ არის ფილტვის ვენა ჟანგბადით მდიდარი?')",
-    'coach.disclaimer': "მწვრთნელი იყენებს შენს ტესტის შედეგებსა და ჩაშენებულ ცოდნას. სამედიცინო საკითხებზე მიმართე სპეციალისტს.",
+    'coach.chatTitle': 'ვებ-ძიების მწვრთნელი', 'coach.chatSub': 'იკითხე რამე — მწვრთნელი ეძებს ვებში და აჩვენებს ნამდვილ შედეგებს.', 'coach.ready': 'ონლაინ',
+    'coach.chatPlaceholder': "იკითხე რამე... (მაგ.: 'რატომ არის ფილტვის ვენა ჟანგბადით მდიდარი?')",
+    'coach.disclaimer': "მწვრთნელი ყოველ შეტყობინებაზე ეძებს ვებში და აჩვენებს წყაროიან შედეგებს. მნიშვნელოვანი ინფორმაცია გადაამოწმე; სამედიცინო საკითხებზე მიმართე სპეციალისტს.",
     'role.eyebrow': 'მოირგე გამოცდილება', 'role.title': 'ვინ სწავლობს დღეს?',
     'role.sub': 'აირჩიე პროფილი. პლატფორმა მოირგება შენს ტონს, რეკომენდაციებსა და კითხვების სირთულეს. შეცვლა jederzeit შეგიძლია.',
     'role.student': 'მოსწავლე', 'role.studentDesc': 'ვიზუალური, მარტივი ახსნა და ნაბიჯ-ნაბიჯ პრაქტიკა მყარი საფუძვლისთვის.',
@@ -3763,13 +4968,72 @@ const I18N = {
     'auth.note': 'დემო ავტორიზაცია: ანგარიშები ინახება ლოკალურად ამ ბრაუზერში (სერვერის გარეშე). ადმინი: admin@chembio.local / admin123',
     'auth.signedInAs': 'შესულია როგორც', 'auth.guestUser': 'სტუმარი',
     'nav.admin': 'ადმინი',
+    'nav.anatomy3d': '3D ანატომია',
+    'nav.pricing': 'გეგმები',
+    'pricing.eyebrow': 'მარტივი და გამჭვირვალე ფასები',
+    'pricing.title1': 'აირჩიე შენი', 'pricing.title2': 'გეგმა',
+    'pricing.lead': 'დაიწყე უფასოდ და განაახლე ნებისმიერ დროს. ყოველი გეგმა 1-თვიანი გამოწერაა — გააუქმე როცა გინდა.',
+    'pricing.currency': 'ლარი', 'pricing.period': 'თვეში · 1-თვიანი გამოწერა',
+    'pricing.popular': 'ყველაზე პოპულარული', 'pricing.current': 'მიმდინარე გეგმა',
+    'pricing.choose': 'გეგმის არჩევა', 'pricing.selected': 'მიმდინარე გეგმა',
+    'pricing.free.name': 'უფასო', 'pricing.pro.name': 'პრო', 'pricing.ultra.name': 'ულტრა',
+    'pricing.free.desc': 'ყველაფერი, რაც გჭირდება დასაწყებად და სასწავლად.',
+    'pricing.pro.desc': 'მეტი ხელსაწყო, ღრმა პრაქტიკა და ვებ-ძიებაზე დაფუძნებული პასუხები.',
+    'pricing.ultra.desc': 'სრული გამოცდილება ყველა მოდულის განბლოკვით.',
+    'pricing.feat.sim': 'ყველა ორგანოს სიმულაცია', 'pricing.feat.anatomy': '3D ანატომიის ვიუერი',
+    'pricing.feat.tests': 'სავარჯიშო ტესტები და ფორმულები', 'pricing.feat.progress': 'ლოკალური პროგრესის თვალყურება',
+    'pricing.feat.allfree': 'ყველაფერი უფასო გეგმიდან', 'pricing.feat.webcoach': 'ვებ-ძიების AI მწვრთნელი',
+    'pricing.feat.timed': 'შეუზღუდავი დროიანი ტესტები', 'pricing.feat.plans': 'დეტალური სასწავლო გეგმები',
+    'pricing.feat.full3d': 'სრული 3D ანატომიის ბიბლიოთეკა', 'pricing.feat.allpro': 'ყველაფერი პრო გეგმიდან',
+    'pricing.feat.priority': 'პრიორიტეტული ვებ-ძიება და ღრმა ახსნები',
+    'pricing.feat.allsims': '60+ ორგანოს სიმულაციის განბლოკვა',
+    'pricing.feat.export': 'პროგრესის ანგარიშების ექსპორტი', 'pricing.feat.early': 'ახალ მოდულებზე ადრეული წვდომა',
+    'pricing.note': 'დემო გეგმები: არჩევა ინახება ამ ბრაუზერში. გადახდა არ ხდება.',
+    'a3d.eyebrow': 'ადამიანის ანატომია 3D-ში',
+    'a3d.title1': '3D ადამიანის ანატომია და',
+    'a3d.title2': 'ორგანოს სიმულაცია',
+    'a3d.lead': 'გამოიკვლიე მამაკაცის და ქალის ანატომია ინტერაქტიულ 3D მოდელში. დააჭირე სტრუქტურას ან მოძებნე, რომ ნახო დეტალები და გაუშვა ფიზიოლოგიური სიმულაცია.',
+    'a3d.browserTitle': 'სტრუქტურები და სისტემები',
+    'a3d.browserSub': 'მოძებნე ან გაფილტრე, შემდეგ დააჭირე ფოკუსირებისა და სიმულაციისთვის.',
     'admin.eyebrow': 'მართვა', 'admin.title1': 'ადმინის', 'admin.title2': 'პანელი',
     'admin.lead': 'მართე მომხმარებლები, ნახე პროგრესი და ადმინისტრირე დემო პლატფორმა. მონაცემები ინახება ამ ბრაუზერში ლოკალურად.',
     'admin.usersTitle': 'მომხმარებლები', 'admin.usersSub': 'ამ მოწყობილობაზე რეგისტრირებული ანგარიშები.',
     'admin.accountTitle': 'მიმდინარე ანგარიში', 'admin.accountSub': 'შენი ანგარიშის დეტალები.',
     'admin.thName': 'სახელი', 'admin.thEmail': 'ელ. ფოსტა', 'admin.thRole': 'როლი', 'admin.thTests': 'ტესტები', 'admin.thMastery': 'ოსტატობა', 'admin.thActions': 'მოქმედებები',
     'admin.noUsers': 'მომხმარებლები არ არის.', 'admin.delete': 'წაშლა', 'admin.reset': 'პროგრესის განულება', 'admin.you': 'შენ', 'admin.admin': 'ადმინი',
-    'admin.confirmDelete': 'წავშალო ეს ანგარიში? ამის გაუქმება შეუძლებელია.', 'admin.confirmReset': 'განვულო ამ მომხმარებლის პროგრესი?'
+    'admin.confirmDelete': 'წავშალო ეს ანგარიში? ამის გაუქმება შეუძლებელია.', 'admin.confirmReset': 'განვულო ამ მომხმარებლის პროგრესი?',
+    'a3d.viewerTitle':'ინტერაქტიული 3D მოდელი','a3d.viewerSub':'დაატრიალე, დააზუმე, გადაიტანე. სტრუქტურის დასანახად დააჭირე.',
+    'a3d.jumpPlaceholder':'გადადით სტრუქტურაზე…',
+    'a3d.prev':'წინა სტრუქტურა','a3d.next':'შემდეგი სტრუქტურა',
+    'a3d.selectStructure':'აირჩიეთ სტრუქტურა','a3d.selectStructureSub':'დააჭირე ნებისმიერ სტრუქტურას 3D მოდელზე ან გამოიყენე ძიება, რათა ნახო ინფორმაცია და გაუშვა ფიზიოლოგიური სიმულაცია.',
+    'a3d.controlsPlaceholder':'აირჩიეთ სტრუქტურა სიმულაციის სამართავების სანახავად.','a3d.noStructure':'სტრუქტურა არჩეული არ არის.',
+    'a3d.explainPlaceholder':'აირჩიეთ სტრუქტურა ახსნის სანახავად.','a3d.hoverPlaceholder':'მიუახლოვდი კურსორი სტრუქტურას…',
+    'a3d.tip':'რჩევა: დააჭირე სტრუქტურას ასარჩევად. ზუმისთვის გამოიყენე ბორბალი/პინჩი, ბრუნვისთვის — გადათრევა. გამოიყენე ','a3d.tip2':' არჩეული სისტემის გამოსაყოფად.',
+    'a3d.sexMale':'მამრობითი','a3d.sexFemale':'მდედრობითი',
+    'a3d.photo':'ფოტო','a3d.photoOn':'ფოტო ჩართულია','a3d.photoOff':'ფოტო გამორთულია','a3d.photoUnavailable':'ფოტო მიუწვდომელია',
+    'a3d.resetView':'ხედის გადატვირთვა','a3d.isolate':'იზოლირება','a3d.showAll':'ყველას ჩვენება',
+    'a3d.opacity':'რენტგენი / გამჭვირვალობა','a3d.explode':'ფენების დაშლა','a3d.autoRotate':'ავტო-ბრუნვა',
+    'a3d.layers':'ფენები:','a3d.layerSkin':'კანი','a3d.layerBones':'ჩონჩხი','a3d.layerOrgans':'ორგანოები','a3d.layerVessels':'სისხლძარღვები/ნერვები','a3d.layerNote':'ანატომიური ფენების ჩართვა/გამორთვა',
+    'a3d.maleModel':'მამაკაცის მოდელი','a3d.femaleModel':'ქალის მოდელი',
+    'a3d.canvasHint':'გადაათრიე დასატრიალებლად · დაასკროლე დასაზუმებლად · მარჯვენა ღილაკით გადაიტანე · დააჭირე ასარჩევად',
+    'a3d.selectedLabel':'არჩეული:','a3d.none':'არცერთი',
+    'a3d.browserSub':'მოძებნე ან გაფილტრე, შემდეგ დააჭირე ფოკუსირებისა და სიმულაციისთვის.',
+    'a3d.searchPlaceholder':'მოძებნე ორგანო ან სტრუქტურა (მაგ. გული, ალვეოლები, ბარძაყის ძვალი)...',
+    'a3d.allSystems':'ყველა სისტემა',
+    'a3d.sys.nervous':'ნერვული სისტემა და გრძნობის ორგანოები','a3d.sys.digestive':'საჭმლის მომნელებელი','a3d.sys.respiratory':'სასუნთქი','a3d.sys.cardiovascular':'გულ-სისხლძარღვთა','a3d.sys.immune':'იმუნური და ლიმფური','a3d.sys.endocrine':'ენდოკრინული','a3d.sys.urinary':'შარდ-სასქესო / გამომყოფი','a3d.sys.reproductive':'რეპროდუქციული','a3d.sys.integumentary':'კანი და ჩონჩხ-კუნთოვანი','a3d.sys.skeletal':'ჩონჩხი','a3d.sys.muscular':'კუნთოვანი','a3d.sys.circulatory':'სისხლძარღვთა და ლიმფური','a3d.sys.lymphatic':'ლიმფური','a3d.sys.sensory':'გრძნობის ორგანოები','a3d.sys.musculoskeletal':'ჩონჩხ-კუნთოვანი',
+    'a3d.detailSystem':'სისტემა','a3d.detailSelect':'აირჩიე სტრუქტურა',
+    'a3d.detailDesc':'დააჭირე სტრუქტურას 3D მოდელზე ან სიაში, რომ ნახო ანატომია, ფუნქცია და ცოცხალი ფიზიოლოგიური სიმულაცია.',
+    'a3d.ready':'მზადაა','a3d.location':'მდებარეობა','a3d.keyFunction':'ძირითადი ფუნქცია','a3d.clinicalNote':'კლინიკური/სასწავლო შენიშვნა',
+    'a3d.controlsTitle':'ფიზიოლოგიური კონტროლები','a3d.readoutsTitle':'რეალურ დროში მაჩვენებლები','a3d.readoutsSub':'მაჩვენებლები იცვლება პარამეტრების შეცვლისას.',
+    'a3d.explainEmpty':'აირჩიე სტრუქტურა, რომ ნახო ეტაპობრივი ფიზიოლოგიური ახსნა.',
+    'a3d.loading':'3D ანატომია იტვირთება…','a3d.loadingHint':'განათავსე რეალური .glb მოდელები ./models/ საქაღალდეში (ნახე models/README.txt).',
+    'a3d.tipLabel':'რჩევა:','a3d.tip':'დააჭირე ორგანოს ან ძვალს კამერის ფოკუსირებისთვის, ფუნქციის სანახავად და ფიზიოლოგიური სიმულაციისთვის. გამოიყენე ფენების დაშლა ან იზოლირება.',
+    'a3d.notFoundTitle':'რეალური 3D მოდელი ვერ მოიძებნა — ნაჩვენებია 3D ადამიანის საცნობარო მოდელი',
+    'a3d.notFoundBody':'სკანირების დონის რეალური სხეულისთვის განათავსე ფაილი',
+    'a3d.notFoundBody2':'ან',
+    'a3d.notFoundBody3':'ფაილები ჩააგდე ./models/-ში (ნახე models/README.txt). სურვილისამებრ ორგანოს მოდელები: ./models/organs/<structure-id>.glb.',
+    'a3d.notFoundFooter':'ნაჩვენებია გლუვი 3D საცნობარო სხეული შერჩეული ორგანოებით. ძებნა, მონიშვნა, ფენები, რენტგენი, დაშლა, იზოლირება და ფიზიოლოგიური სიმულაციები მუშაობს.',
+    'a3d.structures':'სტრუქტურა','a3d.structure':'სტრუქტურა','a3d.hoverHint':'მიუახლოვე სტრუქტურას','a3d.selected':'არჩეულია'
   }
 };
 
@@ -3791,11 +5055,22 @@ function applyI18n() {
     const val = t(key);
     if (val) el.setAttribute('placeholder', val);
   });
+  $all('[data-i18n-aria]').forEach(el => {
+    const key = el.getAttribute('data-i18n-aria');
+    const val = t(key);
+    if (val) el.setAttribute('aria-label', val);
+  });
+  window.ChemBioLabI18n = { t, lang: () => (state.lang || 'en') };
+  window.dispatchEvent(new CustomEvent('chembio:langchange', { detail: { lang } }));
+  if (typeof renderPricing === 'function') renderPricing();
   // update lang toggle active state
   $all('.lang-opt[data-lang]').forEach(el => {
     el.classList.toggle('active', el.dataset.lang === lang);
   });
-  // Update html lang-specific font hint (Georgian looks fine with DM Sans fallback stack, but keep)
+  // refresh coach suggestions for language
+  if (typeof renderSuggestions === 'function' && $('chatSuggestions')) {
+    try { renderSuggestions(); } catch(e) {}
+  }
 }
 
 function setLang(lang) {
