@@ -92,35 +92,44 @@ const QUESTION_BANK = [
   {
     id: 'm1',
     subject: 'molecular',
-    subjectLabel: 'Biology: Molecular Biology',
+    subjectLabel: 'Biology: Molecular Biology', subjectLabel_ka: 'ბიოლოგია: მოლეკულური ბიოლოგია',
     topic: 'Molecular Biology',
     difficulty: 'easy',
     question: 'Which base pairs with adenine (A) in DNA?',
+    question_ka: 'დნმ-ში ადენინი (A) რომელ ფუძეს უკავშირდება?',
     options: ['Cytosine (C)', 'Guanine (G)', 'Thymine (T)', 'Uracil (U)'],
+    options_ka: ['ციტოზინი (C)', 'გუანინი (G)', 'თიმინი (T)', 'ურაცილი (U)'],
     correctIndex: 2,
-    explanation: 'In DNA, adenine (A) pairs with thymine (T) via two hydrogen bonds, and cytosine (C) pairs with guanine (G) via three hydrogen bonds. In RNA, uracil (U) replaces thymine.'
+    explanation: 'In DNA, adenine (A) pairs with thymine (T) via two hydrogen bonds, and cytosine (C) pairs with guanine (G) via three hydrogen bonds. In RNA, uracil (U) replaces thymine.',
+    explanation_ka: 'დნმ-ში ადენინი (A) თიმინს (T) ორი წყალბადური ბმით უკავშირდება, ციტოზინი (C) კი გუანინს (G) — სამით. რნმ-ში თიმინის ნაცვლად ურაცილი (U) გვხვდება.'
   },
   {
     id: 'm2',
     subject: 'molecular',
-    subjectLabel: 'Biology: Molecular Biology',
+    subjectLabel: 'Biology: Molecular Biology', subjectLabel_ka: 'ბიოლოგია: მოლეკულური ბიოლოგია',
     topic: 'Molecular Biology',
     difficulty: 'easy',
     question: 'What is the main role of ribosomes in a cell?',
+    question_ka: 'რა არის რიბოსომების მთავარი როლი უჯრედში?',
     options: ['Store genetic information', 'Produce ATP through respiration', 'Synthesize proteins by translating mRNA', 'Break down toxins in the liver'],
+    options_ka: ['გენეტიკური ინფორმაციის შენახვა', 'რესპირაციით ATP-ის წარმოება', 'რნმ-ის თარგმნით ცილების სინთეზი', 'ღვიძლში ტოქსინების დაშლა'],
     correctIndex: 2,
-    explanation: 'Ribosomes read the codon sequence on mRNA and assemble amino acids into a polypeptide chain (translation). They can be free in the cytoplasm or attached to the rough endoplasmic reticulum.'
+    explanation: 'Ribosomes read the codon sequence on mRNA and assemble amino acids into a polypeptide chain (translation). They can be free in the cytoplasm or attached to the rough endoplasmic reticulum.',
+    explanation_ka: 'რიბოსომები კითხულობენ რნმ-ის კოდონებს და ამინომჟავებს პოლიპეპტიდურ ჯაჭვად აწყობენ (თარგმანი). ისინი შეიძლება თავისუფლად იყვნენ ციტოპლაზმაში ან მიმაგრებული იყვნენ მძიმე ენდოპლაზმურ ბადეზე.'
   },
   {
     id: 'm3',
     subject: 'molecular',
-    subjectLabel: 'Biology: Molecular Biology',
+    subjectLabel: 'Biology: Molecular Biology', subjectLabel_ka: 'ბიოლოგია: მოლეკულური ბიოლოგია',
     topic: 'Molecular Biology',
     difficulty: 'medium',
     question: 'During transcription, which molecule is produced from a DNA template?',
+    question_ka: 'ტრანსკრიფციისას დნმ-ის შაბლონიდან რომელი მოლეკულა წარმოიქმნება?',
     options: ['A complementary DNA strand', 'Messenger RNA (mRNA)', 'A polypeptide chain', 'A lipid membrane'],
+    options_ka: ['კომპლემენტური დნმ-ის ჯაჭვი', 'ინფორმაციული რნმი (mRNA)', 'პოლიპეპტიდური ჯაჭვი', 'ლიპიდური მემბრანა'],
     correctIndex: 1,
-    explanation: 'Transcription occurs in the nucleus (in eukaryotes). RNA polymerase reads the DNA template strand and builds a complementary mRNA strand. The mRNA then travels to a ribosome for translation into protein.'
+    explanation: 'Transcription occurs in the nucleus (in eukaryotes). RNA polymerase reads the DNA template strand and builds a complementary mRNA strand. The mRNA then travels to a ribosome for translation into protein.',
+    explanation_ka: 'ეუკარიოტებში ტრანსკრიფცია ბირთვში ხდება. რნმ-პოლიმერაზა კითხულობს დნმ-ის შაბლონს და მის კომპლემენტურ mRNA-ს აშენებს. შემდეგ mRNA რიბოსომაში გადადის და ცილად თარგმნება.'
   },
   {
     id: 'm4', subject: 'molecular', subjectLabel: 'Biology: Molecular Biology', subjectLabel_ka:'ბიოლოგია: მოლეკულური ბიოლოგია', topic: 'Molecular Biology', difficulty: 'medium',
@@ -135,24 +144,30 @@ const QUESTION_BANK = [
   {
     id: 'm5',
     subject: 'molecular',
-    subjectLabel: 'Biology: Molecular Biology',
+    subjectLabel: 'Biology: Molecular Biology', subjectLabel_ka: 'ბიოლოგია: მოლეკულური ბიოლოგია',
     topic: 'Molecular Biology',
     difficulty: 'hard',
     question: 'A DNA template strand reads 3\'-TAC GGA TCA-5\'. What is the mRNA sequence produced during transcription?',
+    question_ka: 'დნმ-ის შაბლონური ჯაჭვი გლობს 3\'-TAC GGA TCA-5\'. რომელი mRNA-თანმიმდევრობა წარმოიქმნება ტრანსკრიფციისას?',
     options: ["5'-AUG CCU AGU-3'", "5'-ATG CCT AGT-3'", "5'-UAC GGA UCA-3'", "5'-TAC GGA TCA-3'"],
+    options_ka: ["5'-AUG CCU AGU-3'", "5'-ATG CCT AGT-3'", "5'-UAC GGA UCA-3'", "5'-TAC GGA TCA-3'"],
     correctIndex: 0,
-    explanation: "RNA polymerase builds mRNA in the 5' to 3' direction, complementary to the DNA template. A pairs with U (in RNA), T with A, C with G, and G with C. So 3'-TAC GGA TCA-5' becomes 5'-AUG CCU AGU-3'. AUG is also the start codon (methionine)."
+    explanation: "RNA polymerase builds mRNA in the 5' to 3' direction, complementary to the DNA template. A pairs with U (in RNA), T with A, C with G, and G with C. So 3'-TAC GGA TCA-5' becomes 5'-AUG CCU AGU-3'. AUG is also the start codon (methionine).",
+    explanation_ka: "რნმ-პოლიმერაზა mRNA-ს 5'-დან 3'-მდე მიმართულებით აშენებს, დნმ-ის შაბლონის კომპლემენტურად. A რნმ-ში U-ს უკავშირდება, T — A-ს, C — G-ს, G — C-ს. ამიტომ 3'-TAC GGA TCA-5' გადაიქცევა 5'-AUG CCU AGU-3'-ად. AUG ასევე სტარტ-კოდონია (მეთიონინი)."
   },
   {
     id: 'm6',
     subject: 'molecular',
-    subjectLabel: 'Biology: Molecular Biology',
+    subjectLabel: 'Biology: Molecular Biology', subjectLabel_ka: 'ბიოლოგია: მოლეკულური ბიოლოგია',
     topic: 'Molecular Biology',
     difficulty: 'hard',
     question: 'In a population in Hardy–Weinberg equilibrium, the frequency of a recessive allele (q) is 0.2. What is the expected frequency of heterozygous carriers?',
+    question_ka: 'ჰარდი-ვაინბერგის წონასწორობაში მყოფ პოპულაციაში რეცესიული ალელის (q) სიხშირე 0.2-ია. რომელია ჰეტეროზიგოტური მატარებლების მოსალოდნელი სიხშირე?',
     options: ['0.04', '0.16', '0.32', '0.64'],
+    options_ka: ['0.04', '0.16', '0.32', '0.64'],
     correctIndex: 2,
-    explanation: 'Hardy–Weinberg: p + q = 1 and p² + 2pq + q² = 1. If q = 0.2, then p = 0.8. Heterozygous carriers = 2pq = 2 × 0.8 × 0.2 = 0.32 (32%).'
+    explanation: 'Hardy–Weinberg: p + q = 1 and p² + 2pq + q² = 1. If q = 0.2, then p = 0.8. Heterozygous carriers = 2pq = 2 × 0.8 × 0.2 = 0.32 (32%).',
+    explanation_ka: 'ჰარდი-ვაინბერგი: p + q = 1 და p² + 2pq + q² = 1. თუ q = 0.2, მაშინ p = 0.8. ჰეტეროზიგოტური მატარებლები = 2pq = 2 × 0.8 × 0.2 = 0.32 (32%).'
   },
 
   // --- Chemistry ---
@@ -247,6 +262,207 @@ const QUESTION_BANK = [
     explanation_ka: 'მოლები = M × V = 2.0 მოლ/ლ × 0.50 ლ = 1.0 მოლი. მასა = მოლი × მოლური მასა = 1.0 × 58.44 = 58.44 გ. ეს ტიპური სტექიომეტრიის/მოლარობის გაანგარიშებაა.'
   }
 ];
+
+/* ============================================
+   ADVANCED QUESTION BANK
+   Compact knowledge maps produce three distinct exam-style questions
+   per fact (identify, recall, discriminate) in EN and KA. Every
+   subject/difficulty filter now has 40+ questions available.
+   ============================================ */
+function buildAdvancedQuestions() {
+  const META = {
+    anatomy: { en:'Biology: Anatomy', ka:'ბიოლოგია: ანატომია', topic:'Anatomy' },
+    molecular: { en:'Biology: Molecular Biology', ka:'ბიოლოგია: მოლეკულური ბიოლოგია', topic:'Molecular Biology' },
+    chemistry: { en:'Chemistry', ka:'ქიმია', topic:'Chemistry' }
+  };
+  const SETS = {
+    anatomy: {
+      easy: [
+        ['Heart','გული','A four-chambered muscular pump that moves blood through pulmonary and systemic circuits.','ოთხკამერიანი კუნთოვანი ტუმბო, რომელიც სისხლს ფილტვებისა და სხეულის წრეებში ამოძრავებს.'],
+        ['Lungs','ფილტვები','Paired organs that exchange oxygen and carbon dioxide between air and blood.','წყვილი ორგანო, რომელიც ჟანგბადსა და ნახშირორჟანგს ჰაერსა და სისხლს შორის ცვლის.'],
+        ['Brain','ტვინი','The control center in the skull for thought, sensation, movement, and autonomic regulation.','თავის ქალაში მდებარე მართვის ცენტრი: აზრი, შეგრძნება, მოძრაობა და ავტონომიური რეგულაცია.'],
+        ['Liver','ღვიძლი','Large right-upper-abdominal organ that makes bile, stores glycogen, and detoxifies blood.','მარჯვენა ზედა მუცელში მდებარე დიდი ორგანო: ქმნის ნაღველს, ინახავს გლიკოგენს და ანეიტრალებს სისხლს.'],
+        ['Kidneys','თირკმელები','Retroperitoneal paired organs that filter blood and regulate water and electrolytes.','უკანა მუცლის კედელთან მდებარე წყვილი ორგანო: ფილტრავს სისხლს და არეგულირებს წყალსა და ელექტროლიტებს.'],
+        ['Stomach','კუჭი','J-shaped upper abdominal organ that mixes food with acid and pepsin.','ზედა მუცელში J-სებრი ორგანო, რომელიც საკვებს მჟავასთან და პეპსინთან ურევს.'],
+        ['Small intestine','წვრილი ნაწლავი','Long coiled tube where most nutrient absorption occurs.','გრძელი დახვეული მილაკი, სადაც საკვები ნივთიერებების უმეტესი ნაწილი შეიწოვება.'],
+        ['Skin','კანი','The external barrier that protects the body and helps regulate temperature.','გარე ბარიერი, რომელიც სხეულს იცავს და ტემპერატურას არეგულირებს.'],
+        ['Pancreas','პანკრეასი','Gland behind the stomach that releases digestive enzymes, insulin, and glucagon.','კუჭის უკან მდებარე ჯირკვალი: გამოყოფს საჭმლის ფერმენტებს, ინსულინს და გლუკაგონს.'],
+        ['Thyroid gland','ფარისებრი ჯირკვალი','Butterfly-shaped neck gland that uses iodine to make T3 and T4.','კისერზე პეპელასებრი ჯირკვალი, რომელიც იოდს T3 და T4-ისთვის იყენებს.'],
+        ['Urinary bladder','შარდის ბუშტი','Elastic pelvic sac that stores urine before elimination.','ელასტიური მენჯის პარკი, რომელიც შარდს გამოყოფამდე ინახავს.'],
+        ['Spleen','ელენთა','Left upper abdominal organ that filters blood and recycles old red cells.','მარცხენა ზედა მუცელში ორგანო: ფილტრავს სისხლს და ძველ სისხლის წითელ უჯრედებს ამუშავებს.'],
+        ['Spinal cord','ზურგის ტვინი','Cord in the vertebral canal that conducts nerve signals and mediates reflexes.','ხერხემლის არხში მდებარე ტვინი, რომელიც ნერვულ სიგნალებს ატარებს და რეფლექსებს ახორციელებს.'],
+        ['Arteries','არტერიები','Elastic vessels that carry blood away from the heart under high pressure.','ელასტიური ჭურჭლები, რომლებიც სისხლს გულიდან მაღალი წნევით გადააქვთ.']
+      ],
+      medium: [
+        ['Glomerulus','გლომერული',"Capillary tuft in Bowman's capsule that filters plasma into the nephron.",'ბოუმენის კაფსულაში კაპილარული კვანძი, რომელიც პლაზმას ნეფრონში ფილტრავს.'],
+        ['Bile salts','ნაღვლის მარილები','Detergent-like molecules that emulsify dietary fats for lipase action.','საპნისმაგვარი მოლეკულები, რომლებიც ცხიმს ემულგირებს ლიპაზის მუშაობისთვის.'],
+        ['Pulmonary surfactant','ფილტვის სურფაქტანტი','Phospholipid mixture that lowers alveolar surface tension and prevents collapse.','ფოსფოლიპიდური ნარევი, რომელიც ალვეოლების ზედაპირულ დაჭიმულობას ამცირებს და კოლაფსს უშლის.'],
+        ['Parietal cells','პარიეტალური უჯრედები','Stomach cells that secrete HCl and intrinsic factor.','კუჭის უჯრედები, რომლებიც HCl-ს და შინაგან ფაქტორს გამოყოფენ.'],
+        ['Enterocytes','ენტეროციტები','Intestinal lining cells with microvilli that absorb nutrients.','ნაწლავის ლორწოვანის უჯრედები მიკროვილუსებით, რომლებიც საკვებს იწოვენ.'],
+        ['Hepatic portal vein','ღვიძლის პორტალური ვენი','Vein carrying nutrient-rich blood from the gut to the liver.','ვენი, რომელიც ნაწლავიდან საკვებით მდიდარ სისხლს ღვიძლში ატარებს.'],
+        ['ADH','ADH (ანტიდიურეზული ჰორმონი)','Hormone that makes collecting ducts reabsorb more water.','ჰორმონი, რომელიც შემგროვებელ მილაკებს მეტ წყალს უკან ათვისებს.'],
+        ['Aldosterone','ალდოსტერონი','Adrenal steroid that increases sodium reabsorption and potassium secretion.','თირკმელზედა სტეროიდი, რომელიც ნატრიუმის უკუშეწოვას და კალიუმის გამოყოფას ზრდის.'],
+        ['Synovial fluid','სინოვიალური სითხე','Lubricating liquid inside joint capsules that reduces friction.','სახსრის კაფსულაში არსებული საპოხი სითხე, რომელიც ხახუნს ამცირებს.'],
+        ['Neuromuscular junction','ნერვ-კუნთოვანი შეერთება','Synapse where a motor neuron activates a muscle fiber with acetylcholine.','სინაფსი, სადაც მოტორული ნერვი აცეტილქოლინით კუნთის ბოჭკოს ააქტიურებს.'],
+        ['Coronary arteries','გვირგვინი არტერიები','Vessels that supply oxygenated blood to the heart muscle itself.','ჭურჭლები, რომლებიც ჟანგბადით მდიდარ სისხლს გულის კუნთს აწვდიან.'],
+        ['Cerebrospinal fluid','თავ-ზურგის სითხე','Fluid surrounding brain and spinal cord that cushions and nourishes them.','ტვინისა და ზურგის ტვინის გარშემო სითხე, რომელიც მათ იცავს და კვებავს.'],
+        ['Type II pneumocytes','II ტიპის პნევმოციტები','Alveolar cells that produce surfactant.','ალვეოლების უჯრედები, რომლებიც სურფაქტანტს გამოიმუშავებენ.'],
+        ['Hepatic lobule','ღვიძლის ლობული','Hexagonal liver unit with a central vein and portal triads at corners.','ექვსკუთხა ღვიძლის ერთეული ცენტრალური ვენით და კუთხეებში პორტალური ტრიადებით.']
+      ],
+      hard: [
+        ['Baroreceptor reflex','ბარორეცეპტორული რეფლექსი','Carotid and aortic stretch receptors adjust heart rate and vessel tone to stabilize blood pressure.','საძილე და აორტის გაჭიმვის რეცეპტორები არეგულირებენ პულსს და ჭურჭლის ტონუსს წნევის სტაბილიზაციისთვის.'],
+        ['Starling forces','სტარლინგის ძალები','Hydrostatic and oncotic pressures determine fluid movement across capillaries.','ჰიდროსტატიკური და ონკოტური წნევები განსაზღვრავენ სითხის მოძრაობას კაპილარებში.'],
+        ['V/Q mismatch','ვენტილაცია/პერფუზიის დისბალანსი','Uneven airflow-to-blood-flow ratio causes hypoxemia even when total ventilation is normal.','ჰაერისა და სისხლის ნაკადის არათანაბარი ფარდობა ჰიპოქსემიას იწვევს, მიუხედავად ნორმალური ვენტილაციისა.'],
+        ['Tubuloglomerular feedback','მილაკ-გლომერულური უკუკავშირი','Macula densa senses distal NaCl and adjusts afferent arteriole resistance and GFR.','მაკულა დენსა აღიქვამს დისტალურ NaCl-ს და არეგულირებს შემყვანი არტერიოლის წინაღობასა და GFR-ს.'],
+        ['Proton pump','პროტონური ტუმბო','H+/K+ ATPase in parietal cells is the final step of gastric acid secretion.','პარიეტალურ უჯრედებში H+/K+ ATPაზა კუჭის მჟავის გამოყოფის ბოლო საფეხურია.'],
+        ['Cardiac plateau phase','გულის პლატო ფაზა','L-type calcium current balances potassium efflux to prolong ventricular depolarization.','L-ტიპის კალციუმის დენი აბალანსებს კალიუმის გასვლას და ახანგრძლივებს პარკუჭის დეპოლარიზაციას.'],
+        ['Blood-brain barrier','სისხლ-ტვინის ბარიერი','Endothelial tight junctions and astrocyte endfeet strictly restrict solute entry into the CNS.','ენდოთელიუმის მჭიდრო შეერთებები და ასტროციტების ფეხები მკაცრად ზღუდავენ ნივთიერებების შეღწევას ცნს-ში.'],
+        ['Portal hypertension','პორტალური ჰიპერტენზია','Raised portal venous pressure can open portosystemic collaterals such as esophageal varices.','პორტალური ვენის მაღალი წნევა ხსნის პორტო-სისტემურ კოლატერალებს, მაგალითად საყლაპავის ვარიქსებს.'],
+        ['Cortisol negative feedback','კორტიზოლის უარყოფითი უკუკავშირი','Elevated cortisol suppresses hypothalamic CRH and pituitary ACTH.','მაღალი კორტიზოლი თრგუნავს ჰიპოთალამუსის CRH-ს და ჰიპოფიზის ACTH-ს.'],
+        ['Zone 3 hepatocytes','III ზონის ჰეპატოციტები','Pericentral liver cells are most vulnerable to hypoxia and acetaminophen toxicity.','ცენტრალური ვენის გარშემო ჰეპატოციტები ყველაზე მგრძნობიარეა ჰიპოქსიისა და აცეტამინოფენის მიმართ.'],
+        ['Rigor mortis','სიკვდილის გაშეშება','ATP depletion prevents myosin detachment, locking muscles after death.','ATP-ის ამოწურვა მიოზინს აღარ აძლევს გათავისუფლების საშუალებას და კუნთები სიკვდილის შემდეგ გაშეშებული რჩება.'],
+        ['Hering-Breuer reflex','ჰერინგ-ბრიუერის რეფლექსი','Lung stretch receptors limit inspiration and promote expiration to prevent overinflation.','ფილტვის გაჭიმვის რეცეპტორები ზღუდავენ ჩასუნთქვას და ხელს უწყობენ ამოსუნთქვას გადაჭარბებული გაბერვის თავიდან ასაცილებლად.'],
+        ['T-tubule','T-მილაკი','Invagination of sarcolemma that carries the action potential deep into the muscle fiber.','სარკოლემის ჩაღრმავება, რომელიც აქციის პოტენციალს კუნთის ბოჭკოს სიღრმეში ატარებს.'],
+        ['Cerebral autoregulation','თავის ტვინის ავტორეგულაცია','Cerebral arterioles keep blood flow nearly constant across a range of mean arterial pressures.','თავის ტვინის არტერიოლები სისხლის ნაკადს თითქმის მუდმივს ინარჩუნებენ საშუალო არტერიული წნევის დიაპაზონში.']
+      ]
+    },
+    molecular: {
+      easy: [
+        ['DNA','დნმ','Double-helix molecule that stores genetic instructions in encoded bases.','ორმაგი სპირალი მოლეკულა, რომელიც გენეტიკურ ინფორმაციას კოდირებულ ფუძეებში ინახავს.'],
+        ['Adenine-thymine pair','ადენინ-თიმინის წყვილი','A-T base pair held by two hydrogen bonds in DNA.','A-T ფუძეთა წყვილი, რომელიც დნმ-ში ორი წყალბადური ბმით არის დაკავშირებული.'],
+        ['Messenger RNA','ინფორმაციული რნმ','Single-stranded transcript that carries a protein-coding message to ribosomes.','ერთჯაჭვიანი ტრანსკრიპტი, რომელიც ცილის კოდს რიბოსომებს ატარებს.'],
+        ['Ribosome','რიბოსომა','Molecular machine that translates mRNA codons into a polypeptide chain.','მოლეკულური მანქანა, რომელიც რნმ-ის კოდონებს პოლიპეპტიდად თარგმნის.'],
+        ['Mitochondrion','მიტოქონდრია','Organelle that uses oxidative phosphorylation to produce most cellular ATP.','ორგანელა, რომელიც ჟანგვითი ფოსფორილირებით უჯრედის ATP-ის უმეტეს ნაწილს წარმოქმნის.'],
+        ['Codon','კოდონი','Three-nucleotide mRNA unit that specifies an amino acid or stop signal.','რნმ-ის სამ-ნუკლეოტიდიანი ერთეული, რომელიც ამინომჟავას ან სტოპ-სიგნალს განსაზღვრავს.'],
+        ['Anticodon','ანტიკოდონი','Three-base tRNA sequence that pairs with an mRNA codon.','ტრნმ-ის სამფუძეანი თანმიმდევრობა, რომელიც რნმ-ის კოდონს უპირისპირდება.'],
+        ['Gene','გენი','DNA segment that encodes a functional RNA or polypeptide product.','დნმ-ის უბანი, რომელიც ფუნქციურ რნმ-ს ან პოლიპეპტიდს შეიცავს.'],
+        ['Chromosome','ქრომოსომი','Packaged DNA molecule with genes, found in the nucleus of eukaryotes.','შეფუთული დნმ-ის მოლეკულა გენებით, რომელიც ეუკარიოტების ბირთვში მდებარეობს.'],
+        ['Phospholipid bilayer','ფოსფოლიპიდური ორშრე','Cell membrane framework with hydrophilic heads outward and hydrophobic tails inward.','უჯრედის მემბრანის ჩარჩო: ჰიდროფილური თავები გარეთ, ჰიდროფობური კუდები შიგნით.'],
+        ['Enzyme','ფერმენტი','Biological catalyst that lowers activation energy without being consumed.','ბიოლოგიური კატალიზატორი, რომელიც აქტივაციის ენერგიას ამცირებს და თავად არ იხარჯება.'],
+        ['ATP','ATP','Nucleotide that stores and transfers chemical energy in cells.','ნუკლეოტიდი, რომელიც უჯრედებში ქიმიურ ენერგიას ინახავს და გადასცემს.'],
+        ['Osmosis','ოსმოზი','Water movement across a selectively permeable membrane toward higher solute concentration.','წყლის მოძრაობა შერჩევით გამტარ მემბრანაზე უფრო მაღალი ნივთიერების კონცენტრაციისკენ.'],
+        ['Mutation','მუტაცია','Permanent change in a DNA sequence that may alter gene function.','დნმ-ის თანმიმდევრობის მუდმივი ცვლილება, რომელმაც შეიძლება გენის ფუნქცია შეცვალოს.']
+      ],
+      medium: [
+        ['Transcription','ტრანსკრიფცია','RNA synthesis from a DNA template by RNA polymerase.','რნმ-ის სინთეზი დნმ-ის შაბლონიდან რნმ-პოლიმერაზით.'],
+        ['Translation','თარგმანი','Ribosome-mediated synthesis of a polypeptide from an mRNA template.','რიბოსომის მიერ პოლიპეპტიდის სინთეზი ინფორმაციული რნმ-ის შაბლონიდან.'],
+        ['RNA polymerase','რნმ-პოლიმერაზა','Enzyme that builds RNA 5-to-3 while reading the DNA template strand.','ფერმენტი, რომელიც დნმ-ის შაბლონს კითხულობს და რნმ-ს 5-დან 3-მდე მიმართულებით აშენებს.'],
+        ['Intron splicing','ინტრონების სპლაისინგი','Spliceosome removes introns and joins exons in pre-mRNA.','სპლაისოსომა შლის ინტრონებს და აერთებს ექსონებს წინასწარ რნმ-ში.'],
+        ['TATA box','TATA ყუთი','Core promoter element that helps position RNA polymerase for transcription initiation.','პრომოტერის ძირითადი ელემენტი, რომელიც რნმ-პოლიმერაზას ტრანსკრიფციის დაწყებისთვის აყენებს.'],
+        ['Semiconservative replication','ნახევრად კონსერვატიული რეპლიკაცია','Each daughter DNA molecule keeps one parental strand and gains one new strand.','თითოეული ახალი დნმ-ის მოლეკულა ინარჩუნებს ერთ მშობელ ჯაჭვს და იძენს ერთ ახალს.'],
+        ['Okazaki fragments','ოკაძაკის ფრაგმენტები','Short lagging-strand DNA pieces joined later by DNA ligase.','ჩამორჩენილი ჯაჭვის მოკლე დნმ-ის ნაწილები, რომლებსაც მოგვიანებით ლიგაზა აერთებს.'],
+        ['DNA helicase','დნმ-ჰელიკაზა','Enzyme that unwinds the double helix at the replication fork.','ფერმენტი, რომელიც რეპლიკაციის ჩანგალში ორმაგ სპირალს შლის.'],
+        ['DNA ligase','დნმ-ლიგაზა','Enzyme that seals nicks between adjacent DNA fragments.','ფერმენტი, რომელიც მეზობელ დნმ-ის ფრაგმენტებს შორის უფსკრულს ხურავს.'],
+        ['Start codon AUG','სტარტ-კოდონი AUG','mRNA codon that initiates translation and codes for methionine.','რნმ-ის კოდონი, რომელიც თარგმანს იწყებს და მეთიონინს კოდირებს.'],
+        ['Stop codon','სტოპ-კოდონი','UAA, UAG, or UGA terminates translation without coding an amino acid.','UAA, UAG ან UGA ასრულებს თარგმანს ამინომჟავის კოდირების გარეშე.'],
+        ['lac operon','lac ოპერონი','Inducible bacterial gene system activated by lactose and low glucose.','ბაქტერიული გენების ინდუცირებადი სისტემა, რომელიც ლაქტოზამ და დაბალმა გლუკოზამ ააქტიურებს.'],
+        ['DNA methylation','დნმ-ის მეთილირება','Epigenetic addition of methyl groups that usually lowers gene expression.','ეპიგენეტიკური მეთილის ჯგუფების დამატება, რომელიც ჩვეულებრივ ამცირებს გენის გამოხატვას.'],
+        ['Meiosis','მეიოზი','Two-step cell division that produces haploid gametes with crossing over.','ორსაფეხურიანი უჯრედის დაყოფა, რომელიც ჰაპლოიდურ გამეტებს კროსინგოვერით წარმოქმნის.']
+      ],
+      hard: [
+        ['Alternative splicing','ალტერნატიული სპლაისინგი','Different exon combinations let one gene produce multiple proteins.','ექსონების სხვადასხვა კომბინაცია ერთ გენს რამდენიმე ცილის წარმოების საშუალებას აძლევს.'],
+        ['miRNA-RISC','miRNA-RISC','MicroRNA guides RISC to target mRNA for degradation or translational repression.','მიკრორნმი RISC-ს სამიზნე რნმ-ზე მიუთითებს მისი დაშლის ან თარგმანის ჩახშობისთვის.'],
+        ['Telomerase','ტელომერაზა','Reverse transcriptase that extends telomeres using an RNA template.','უკუ ტრანსკრიპტაზა, რომელიც ტელომერებს რნმ-ის შაბლონით აგრძელებს.'],
+        ['Mismatch repair','შეცდომების აღდგენა','Post-replication system that excises mismatched bases using strand discrimination.','რეპლიკაციის შემდგომი სისტემა, რომელიც ჯაჭვების განსხვავების საფუძველზე არასწორ ფუძეებს შლის.'],
+        ['Nonsense-mediated decay','უაზრო-კოდონის მიერ დაშლა','Surveillance pathway destroying mRNAs with premature stop codons.','მეთვალყურეობის გზა, რომელიც ნაადრევი სტოპ-კოდონების მქონე რნმ-ებს ანადგურებს.'],
+        ['CRISPR-Cas9 PAM','CRISPR-Cas9 PAM','Short neighboring DNA motif required for Cas9 to bind and cut the target.','მოკლე მეზობელი დნმ-ის მოტივი, რომელიც Cas9-ს სამიზნეზე მისამაგრებლად და ჭრისთვის სჭირდება.'],
+        ['RNA editing','რნმ-ის რედაქტირება','Post-transcriptional base change such as A-to-I that alters the encoded message.','ტრანსკრიფციის შემდეგი ფუძის ცვლილება, მაგალითად A-დან I-მდე, რომელიც კოდს ცვლის.'],
+        ['Prion','პრიონი','Misfolded protein that templates misfolding of the normal counterpart.','არასწორად დაკეცილი ცილა, რომელიც ნორმალურ ცილას იგივე ფორმის მიღებას აიძულებს.'],
+        ['Chaperone protein','შაპერონული ცილა','Protein that assists folding and prevents aggregation of newly made polypeptides.','ცილა, რომელიც ახლად წარმოებული პოლიპეპტიდების დაკეცვას ეხმარება და აგრეგაციას უშლის.'],
+        ['Ubiquitin-proteasome','უბიკვიტინ-პროტეასომა','Tag-and-destroy pathway for short-lived or damaged proteins.','მონიშვნა-განადგურების გზა მოკლეცხოვრებიანი ან დაზიანებული ცილებისთვის.'],
+        ['CpG island','CpG კუნძული','GC-rich promoter region whose methylation can silence a gene.','GC-ით მდიდარი პრომოტერის უბანი, რომლის მეთილირებამ გენი შეიძლება გამორთოს.'],
+        ['Mitochondrial inheritance','მიტოქონდრიული მემკვიდრეობა','Mitochondrial DNA is passed almost exclusively through the maternal line.','მიტოქონდრიული დნმი თითქმის მხოლოდ დედის ხაზით გადაეცემა.'],
+        ['Riboswitch','რიბოსვიჩი','mRNA aptamer that changes conformation after binding a small metabolite.','რნმ-ის აპტამერი, რომელიც მცირე მეტაბოლიტის შეკავშირებისას კონფორმაციას იცვლის.'],
+        ['Gene knockdown','გენის ჩახშობა','RNA interference reduces mRNA levels without changing the DNA sequence.','რნმ-ის ინტერფერენცია ამცირებს რნმ-ის დონეს დნმ-ის თანმიმდევრობის შეცვლის გარეშე.']
+      ]
+    },
+    chemistry: {
+      easy: [
+        ['pH scale','pH სკალა','Logarithmic measure of hydrogen ion concentration; 7 is neutral at 25 degrees C.','წყალბადის იონების კონცენტრაციის ლოგარითმული საზომი; 25°C-ზე 7 ნეიტრალურია.'],
+        ['Mole','მოლი','Amount unit containing 6.022 times 10 to the 23 elementary entities.','რაოდენობის ერთეული, რომელიც 6.022×10²³ ელემენტარულ ერთეულს შეიცავს.'],
+        ['Covalent bond','კოვალენტური ბმა','Chemical bond formed by sharing electron pairs between atoms.','ქიმიური ბმა, რომელიც ატომებს შორის ელექტრონების წყვილების გაზიარებით წარმოიქმნება.'],
+        ['Ionic bond','იონური ბმა','Electrostatic attraction between oppositely charged ions after electron transfer.','ელექტრონების გადაცემის შემდეგ საპირისპიროდ დამუხტულ იონებს შორის ელექტროსტატიკური მიზიდულობა.'],
+        ['Acid','მჟავე','Proton donor that increases hydrogen ion concentration in water.','პროტონის დონორი, რომელიც წყალში წყალბადის იონების კონცენტრაციას ზრდის.'],
+        ['Base','ტუტე','Proton acceptor that increases hydroxide ion concentration in water.','პროტონის აქცეპტორი, რომელიც წყალში ჰიდროქსიდის იონების კონცენტრაციას ზრდის.'],
+        ['Proton','პროტონი','Positively charged subatomic particle in the atomic nucleus.','დადებითად დამუხტული სუბატომური ნაწილაკი ატომის ბირთვში.'],
+        ['Electron shell','ელექტრონული გარსი','Energy level around the nucleus that holds electrons.','ბირთვის გარშემო ენერგეტიკული დონე, რომელიც ელექტრონებს იკავებს.'],
+        ['Balancing equations','განტოლებების დაბალანსება','Adjusting coefficients so atoms are conserved on both sides.','კოეფიციენტების შეცვლა ისე, რომ ატომები ორივე მხარეს შენარჩუნდეს.'],
+        ['Solute','გახსნილი ნივთიერება','Substance dissolved in a solvent to form a solution.','ნივთიერება, რომელიც გამხსნელში იხსნება და ხსნარს ქმნის.'],
+        ['Exothermic','ეგზოთერმული','Reaction that releases heat to the surroundings.','რეაქცია, რომელიც გარემოს სითბოს აძლევს.'],
+        ['Endothermic','ენდოთერმული','Reaction that absorbs heat from the surroundings.','რეაქცია, რომელიც გარემოდან სითბოს იწოვს.'],
+        ['Oxidation number','დაჟანგვის რიცხვი','Formal charge assigned to track electron transfer in redox reactions.','ფორმალური მუხტი, რომელიც რედოქს-რეაქციებში ელექტრონების გადაცემას აკვირდება.'],
+        ['Ideal gas law','იდეალური აირის კანონი','PV equals nRT relates pressure, volume, moles, and temperature of a gas.','PV = nRT აკავშირებს აირის წნევას, მოცულობას, მოლებს და ტემპერატურას.']
+      ],
+      medium: [
+        ['Buffer','ბუფერი','Weak acid and conjugate base pair that resists pH change on small additions.','სუსტი მჟავისა და მისი წყვილი ტუტის სისტემა, რომელიც მცირე დამატებებისას pH-ის ცვლილებას ეწინააღმდეგება.'],
+        ["Le Chatelier's principle",'ლე შატელიეს პრინციპი','A system at equilibrium shifts to partially oppose an imposed change.','წონასწორობაში მყოფი სისტემა გადაინაცვლებს ისე, რომ ნაწილობრივ აწინააღმდეგობა გაუწიოს ზემოქმედებას.'],
+        ['Equivalence point','ეკვივალენტობის წერტილი','Titration point where stoichiometrically equivalent amounts have reacted.','ტიტრირების წერტილი, სადაც სტექიომეტრიულად ეკვივალენტური რაოდენობები რეაგირებს.'],
+        ['Limiting reagent','შემზღუდველი რეაგენტი','Reactant consumed first, determining the maximum product yield.','რეაგენტი, რომელიც პირველი იხარჯება და პროდუქტის მაქსიმალურ რაოდენობას განსაზღვრავს.'],
+        ['Empirical formula','ემპირიული ფორმულა','Simplest whole-number ratio of atoms in a compound.','ატომების უმარტივესი მთელრიცხვიანი ფარდობა ნაერთში.'],
+        ['Equilibrium constant K','წონასწორობის მუდმივი K','Ratio of product to reactant activities at equilibrium, fixed for a given temperature.','პროდუქტებისა და რეაგენტების აქტივობების ფარდობა წონასწორობაში, მუდმივი მოცემულ ტემპერატურაზე.'],
+        ['Solubility product Ksp','ხსნადობის მუდმივი Ksp','Equilibrium constant for a sparingly soluble salt dissolving in water.','წონასწორობის მუდმივი მცირედ ხსნადი მარილის წყალში გახსნისთვის.'],
+        ['Electronegativity','ელექტრონეგატივობა','Tendency of an atom to attract bonding electrons.','ატომის უნარი, მიიზიდოს ბმის ელექტრონები.'],
+        ['Resonance','რეზონანსი','Delocalized electrons represented by multiple valid Lewis structures.','დელოკალიზებული ელექტრონები, რომლებიც რამდენიმე ვალიდური ლუისის სტრუქტურით გამოისახება.'],
+        ['sp3 hybridization','sp3 ჰიბრიდიზაცია','Mixing one s and three p orbitals gives four tetrahedral sigma bonds.','ერთი s და სამი p ორბიტალის შერევა ოთხ ტეტრაედრულ სიგმა-ბმას იძლევა.'],
+        ['Colligative property','კოლიგატიური თვისება','Depends on solute particle count rather than identity, e.g. boiling point elevation.','დამოკიდებულია გახსნილი ნაწილაკების რაოდენობაზე და არა მათ ტიპზე, მაგ. დუღილის წერტილის ამაღლება.'],
+        ['Redox titration','რედოქს-ტიტრირება','Uses an oxidant or reductant titrant to determine an analyte concentration.','იყენებს დამჟანგველ ან აღმდგენ ტიტრანტს ანალიტის კონცენტრაციის დასადგენად.'],
+        ['Molar mass','მოლური მასა','Mass of one mole of a substance, expressed in grams per mole.','ერთი მოლი ნივთიერების მასა გრამებში მოლზე.'],
+        ['Vapor pressure','ორთქლის წნევა','Pressure exerted by a vapor in equilibrium with its liquid at a given temperature.','ორთქლის წნევა, რომელიც სითხესთან წონასწორობაშია მოცემულ ტემპერატურაზე.']
+      ],
+      hard: [
+        ['Gibbs free energy','გიბსის თავისუფალი ენერგია','Delta G equals delta H minus T delta S and predicts spontaneity at constant temperature and pressure.','ΔG = ΔH − TΔS მუდმივი ტემპერატურისა და წნევისას პროცესის თვითნებურობას ასაზღვრავს.'],
+        ['Henderson-Hasselbalch equation','ჰენდერსონ-ჰასელბალხის განტოლება','pH equals pKa plus log of conjugate base over acid for buffer systems.','pH = pKa + log([A⁻]/[HA]) ბუფერული სისტემებისთვის.'],
+        ['Nernst equation','ნერნსტის განტოლება','Relates cell potential to standard potential, temperature, and reaction quotient.','უჯრედის პოტენციალს აკავშირებს სტანდარტულ პოტენციალთან, ტემპერატურასთან და რეაქციის კვოტიენტთან.'],
+        ['Arrhenius equation','არენიუსის განტოლება','k equals A times e to the minus Ea over RT, linking activation energy and rate constants.','k = A·e^(−Ea/RT) აჩვენებს, როგორ აკონტროლებს აქტივაციის ენერგია სიჩქარის მუდმივს.'],
+        ['Enantiomers','ენანტიომერები','Non-superimposable mirror-image stereoisomers at every chiral center.','არგადაფარებადი სარკისებური სტერეოიზომერები ყველა ქირალურ ცენტრში.'],
+        ['Beer-Lambert law','ბეერ-ლამბერტის კანონი','Absorbance equals epsilon times concentration times path length for a monochromatic beam.','აბსორბანსი ტოლია ε·c·l მონოქრომატული სხივისთვის.'],
+        ["Hess's law",'ჰესის კანონი','Total enthalpy change is path-independent and equals the sum of step enthalpies.','ენტალპიის საერთო ცვლილება არ არის დამოკიდებული გზაზე და ტოლია საფეხურების ჯამის.'],
+        ['Crystal field splitting','კრისტალური ველის გაყოფა','Ligands split d-orbitals into different energy sets in coordination complexes.','ლიგანდები d-ორბიტალებს კომპლექსებში სხვადასხვა ენერგეტიკულ ნაკრებად ყოფენ.'],
+        ['Activity coefficient','აქტივობის კოეფიციენტი','Corrects concentration to effective concentration in non-ideal solutions.','ასწორებს კონცენტრაციას ეფექტურ კონცენტრაციამდე არაიდეალურ ხსნარებში.'],
+        ['Electrophilic aromatic substitution','ელექტროფილური არომატული ჩანაცვლება','An electrophile replaces an aromatic hydrogen while restoring aromaticity.','ელექტროფილი ანაცვლებს არომატულ წყალბადს არომატულობის აღდგენით.'],
+        ['Photoelectric effect','ფოტოელექტრული ეფექტი','Electrons are emitted only if incident light exceeds a threshold frequency.','ელექტრონები გამოიყოფა მხოლოდ მაშინ, როცა დაცემული შუქის სიხშირე ზღურბლს აღემატება.'],
+        ['Polymer dispersity','პოლიმერის დისპერსულობა','Ratio of weight-average to number-average molar mass describes chain-length spread.','წონითი და რაოდენობრივი საშუალო მოლური მასების ფარდობა ჯაჭვის სიგრძეთა გაბნევას აღწერს.'],
+        ['Singlet oxygen','სინგლეტური ჟანგბადი','An excited photosensitizer transfers energy to oxygen forming reactive singlet oxygen.','აგზნებული ფოტოსენსიბილიზატორი ენერგიას ჟანგბადს გადასცემს და რეაქტიულ სინგლეტურ ჟანგბადს ქმნის.'],
+        ['Activity series','აქტივობის რიგი','Ranking of metals by ease of oxidation predicts single-displacement reactions.','ლითონების დაჟანგვის სიადვილის მიხედვით რიგი მარტივი ჩანაცვლების რეაქციებს ასაზღვრავს.']
+      ]
+    }
+  };
+  const clean = (s) => String(s).replace(/\.+$/, '');
+  const out = [];
+
+  Object.keys(META).forEach(subject => {
+    Object.keys(SETS[subject]).forEach(difficulty => {
+      const facts = SETS[subject][difficulty];
+      facts.forEach((f, i) => {
+        const [termEn, termKa, factEn, factKa] = f;
+        const distractors = [1, 2, 3].map(step => facts[(i + step) % facts.length]);
+        const enTerms = [termEn, ...distractors.map(x => x[0])];
+        const kaTerms = [termKa, ...distractors.map(x => x[1])];
+        const enFacts = [factEn, ...distractors.map(x => x[2])];
+        const kaFacts = [factKa, ...distractors.map(x => x[3])];
+        const add = (suffix, qEn, qKa, optionsEn, optionsKa, correctIndex) => out.push({
+          id: `adv-${subject}-${difficulty}-${i}-${suffix}`,
+          subject, subjectLabel: META[subject].en, subjectLabel_ka: META[subject].ka,
+          topic: META[subject].topic, difficulty,
+          question: qEn, question_ka: qKa,
+          options: optionsEn, options_ka: optionsKa, correctIndex,
+          explanation: `${termEn}: ${factEn}`,
+          explanation_ka: `${termKa}: ${factKa}`
+        });
+        add('a', `Which concept matches this description: ${clean(factEn)}?`,
+          `რომელი ცნება შეესაბამება აღწერას: ${clean(factKa)}?`, enTerms, kaTerms, 0);
+        add('b', `${termEn} — which statement is correct?`,
+          `${termKa} — რომელი განცხადებაა სწორი?`, enFacts, kaFacts, 0);
+        add('c', `Which description belongs to ${termEn}?`,
+          `${termKa} — რომელი აღწერაა სწორი?`,
+          [enFacts[1], enFacts[2], enFacts[3], factEn],
+          [kaFacts[1], kaFacts[2], kaFacts[3], factKa], 3);
+      });
+    });
+  });
+  return out;
+}
+QUESTION_BANK.push(...buildAdvancedQuestions());
 
 /* ============================================
    DATA: Formulas Reference
@@ -4887,12 +5103,210 @@ function webResultsHtml(query, results) {
   return h;
 }
 
+function localChatReply(text) {
+  const raw = (text || '').trim();
+  const q = raw.toLowerCase().replace(/[!?.،]+/g, '').replace(/\s+/g, ' ').trim();
+  const ka = getLang() === 'ka';
+  if (!q) return null;
+
+  const thanks = ['thanks','thank you','thx','ty','მადლობა','დიდი მადლობა','გმადლობ'];
+  const how = ['how are you','how r u','hru','how are you doing','როგორ ხარ','როგორა ხარ','რა ხდება','რა ხარ'];
+  const who = ['who are you','what can you do','what do you do','help','ვინ ხარ','რა შეგიძლია','დამეხმარე','რას აკეთებ'];
+  const bye = ['bye','goodbye','see you','cya','ნახვამდის','კარგად'];
+  const confirm = ['ok','okay','kk','k','cool','nice','great','good','sure','yes','no','კარგი','კაი','დიახ','არა','მიდი'];
+  const mood = ['im sad','i am sad','im tired','i am tired','im stressed','i am stressed','დაღლილი ვარ','დაწყენილი ვარ','სტრესში ვარ'];
+
+  const hasStudyQuestion = /\b(what is|how does|why|when|where|which|explain|define|calculate|solve|formula|heart|lung|kidney|brain|cell|dna|rna|ph|blood|anatomy|chemistry|biology|test|mitosis|meiosis|nephron|alveoli|რა არის|როგორ მუშაობს|რატომ|როდის|სად|რომელი|ახსენი|განმარტე|გამოთვალე|ფორმულა|გული|ფილტვი|თირკმელი|ტვინი|უჯრედი|სისხლი|ანატომია|ქიმია|ბიოლოგია)\b/.test(q);
+  const shortSocial = q.length <= 60 && !hasStudyQuestion;
+
+  const greetings = /^(hi+|hello+|hey+|yo+|sup|hola|good morning|good afternoon|good evening|gamarjoba+|გამარჯობა+|სალამი+|მოგესალმები+|ჰაი+|ჰეი+)\b/.test(q);
+  if (greetings && shortSocial) {
+    return ka
+      ? `<p><span class="chat-label">კოუჩი</span></p><p>გამარჯობა 🙂 რაზე გინდა ვისაუბროთ? შეგვიძლია ბიოლოგია/ქიმია ავხსნათ, ან უბრალოდ მომიყევი რა გჭირდება.</p>`
+      : `<p><span class="chat-label">Coach</span></p><p>Hi 🙂 What do you want to talk about? We can go over biology/chemistry, or you can just tell me what you need.</p>`;
+  }
+  if (shortSocial && how.some(t => q === t || q.includes(t))) {
+    return ka
+      ? `<p><span class="chat-label">კოუჩი</span></p><p>კარგად ვარ, მადლობა რომ მკითხე. შენ როგორ ხარ? გინდა რამე ვისწავლოთ ერთად?</p>`
+      : `<p><span class="chat-label">Coach</span></p><p>I'm doing good, thanks for asking. How are you doing? Want to study something together?</p>`;
+  }
+  if (shortSocial && thanks.some(t => q === t || q.includes(t))) {
+    return ka
+      ? `<p><span class="chat-label">კოუჩი</span></p><p>მიხარია 😊 კიდევ რით შემიძლია დაგეხმარო?</p>`
+      : `<p><span class="chat-label">Coach</span></p><p>Anytime 😊 What else can I help you with?</p>`;
+  }
+  if (shortSocial && who.some(t => q.includes(t))) {
+    return ka
+      ? `<p><span class="chat-label">კოუჩი</span></p><p>მე შენი ChemBio Lab კოუჩი ვარ. შეგიძლია ჩემთან უბრალოდ საუბარიც და კითხვების დასმაც — ბიოლოგიაზე, ქიმიაზე, ტესტებზე, ფორმულებზე, ანატომიაზე.</p>`
+      : `<p><span class="chat-label">Coach</span></p><p>I'm your ChemBio Lab coach. You can just chat with me or ask questions — biology, chemistry, tests, formulas, anatomy, whatever you need.</p>`;
+  }
+  if (shortSocial && bye.some(t => q === t || q.includes(t))) {
+    return ka
+      ? `<p><span class="chat-label">კოუჩი</span></p><p>ნახვამდის! როცა გინდა, აქ ვარ.</p>`
+      : `<p><span class="chat-label">Coach</span></p><p>See you! I’ll be here when you need me.</p>`;
+  }
+  if (shortSocial && mood.some(t => q.includes(t))) {
+    return ka
+      ? `<p><span class="chat-label">კოუჩი</span></p><p>მესმის. თუ გინდა, შეგვიძლია ნელა და მარტივად დავიწყოთ — პატარა თემით ან ერთით-ორი კითხვით. რა გაწუხებს ყველაზე მეტად?</p>`
+      : `<p><span class="chat-label">Coach</span></p><p>I get that. If you want, we can take it slow — one small topic or just a couple of questions. What's weighing on you most?</p>`;
+  }
+  if (shortSocial && confirm.some(t => q === t || q.includes(t))) {
+    return ka
+      ? `<p><span class="chat-label">კოუჩი</span></p><p>კარგი 👍 გინდა გავაგრძელოთ სწავლა, თუ უბრალოდ სასაუბროდ ხარ?</p>`
+      : `<p><span class="chat-label">Coach</span></p><p>Alright 👍 Do you want to keep studying, or are you just here to chat?</p>`;
+  }
+
+  // For normal conversational (non-study) messages, reply conversationally.
+  if (!hasStudyQuestion && q.length <= 140) {
+    return ka
+      ? `<p><span class="chat-label">კოუჩი</span></p><p>გასაგებია. მინდა კარგად გავიგო — ცოტა უფრო დაწვრილებით მომიყევი? ${raw ? `შენ თქვი: “${escapeHTML(raw)}”.` : ''}</p>`
+      : `<p><span class="chat-label">Coach</span></p><p>I hear you. Tell me a bit more so I can understand. ${raw ? `You said: “${escapeHTML(raw)}”.` : ''}</p>`;
+  }
+
+  // For longer non-study text, be conversational but helpful.
+  if (!hasStudyQuestion) {
+    return ka
+      ? `<p><span class="chat-label">კოუჩი</span></p><p>მადლობა, რომ გაიზიარე. რას ფიქრობ ამაზე? თუ გინდა, შემიძლია ამაზეც მოგიწყვო აზრი ან დავუკავშიროთ ბიოლოგია/ქიმიის თემას.</p>`
+      : `<p><span class="chat-label">Coach</span></p><p>Thanks for sharing that. What do you think about it? If you want, I can respond to it or connect it to a biology/chemistry topic.</p>`;
+  }
+
+  return null;
+}
+
+function generateCoachReply(userText) {
+  const q = (userText || '').toLowerCase();
+  const role = getRole();
+  const overall = overallMastery();
+  const { weakest, strongest } = getStrongestWeakest();
+  const explored = (typeof getExploredOrgans === 'function' ? getExploredOrgans() : []).slice(0,5);
+  const exploredHtml = explored.length ? `<div style="margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg-soft,#f7faf9);"><div style="font-weight:700;margin-bottom:6px;">${getLang()==='ka' ? 'თქვენი 3D ანატომიის კვლევის მიხედვით' : 'Based on your 3D anatomy exploration'}</div><div style="color:var(--ink-muted);font-size:13px;">${getLang()==='ka' ? 'ბოლოს ნახული: ' : 'Recently explored: '}${explored.map(x=>escapeHTML(x.name)).join(', ')}.</div></div>` : '';
+  const _withNotes = (html) => html + ((q.includes('plan')||q.includes('what should i study')||q.includes('next')||q.includes('anatomy')||q.includes('organ')||q.includes('3d')) ? exploredHtml : '');
+
+  // 1) Check for question/explanation lookup (user references "question 1", "missed question", or pastes question text)
+  const qMatch = findMentionedQuestion(q);
+  if (qMatch) {
+    return _withNotes(answerAboutQuestion(qMatch, q));
+  }
+
+  // 2) Topic improvement / weak spots
+  if (q.includes('improve') || q.includes('weak') || q.includes('focus') || q.includes('what should i study') || q.includes('where to start') || q.includes('how should i start')) {
+    return _withNotes(answerStudyAdvice(q));
+  }
+
+  // 3) Cardiac output / heart
+  if (q.includes('cardiac output') || (q.includes('heart rate') && q.includes('formula')) || (q.includes('stroke volume') && q.includes('formula'))) {
+    return _withNotes(`
+      <p><span class="chat-label">Formula</span></p>
+      <p><strong>Cardiac Output (CO) = Heart Rate (HR) × Stroke Volume (SV)</strong></p>
+      <p>It tells you how much blood the heart pumps per minute. For example, HR = 75 bpm and SV = 70 mL/beat gives CO = 5250 mL/min = <strong>5.25 L/min</strong>.</p>
+      <p><strong>When to use it:</strong> when you need to understand how the heart responds to exercise, dehydration, or illness. If HR rises but SV falls (e.g., low blood volume), CO may not increase as much as expected.</p>
+      <p>Try this in the <strong>Heart Simulation</strong>: raise activity and lower hydration to see the trade-off.</p>
+    `);
+  }
+
+  // 4) Pulmonary vein question
+  if (q.includes('pulmonary vein') && (q.includes('oxygen') || q.includes('why'))) {
+    return _withNotes(`
+      <p><span class="chat-label">Anatomy</span></p>
+      <p>The <strong>pulmonary veins</strong> are oxygenated because they carry blood <em>from the lungs back to the left atrium of the heart</em>.</p>
+      <p>Most veins carry deoxygenated blood, but the pulmonary veins are the exception: the blood has just passed through the lung capillaries where it picked up oxygen and released CO₂.</p>
+      <p><strong>Quick memory tip:</strong> arteries carry blood <em>away</em> from the heart, veins carry blood <em>toward</em> the heart. The oxygenation depends on whether the blood is coming from the lungs or going to the body.</p>
+    `);
+  }
+
+  // 5) Hardy-Weinberg
+  if (q.includes('hardy') || q.includes('weinberg') || (q.includes('allele') && q.includes('frequency'))) {
+    return `
+      <p><span class="chat-label">Molecular Biology</span></p>
+      <p><strong>Hardy–Weinberg equations:</strong> <code>p + q = 1</code> and <code>p² + 2pq + q² = 1</code></p>
+      <p>Where <strong>p</strong> = dominant allele frequency, <strong>q</strong> = recessive allele frequency.</p>
+      <p><strong>Example:</strong> if q = 0.2 (recessive allele), then p = 0.8. The carrier frequency (heterozygous) is <strong>2pq = 2 × 0.8 × 0.2 = 0.32 (32%)</strong>.</p>
+      <p><strong>Use it when:</strong> you need to estimate carrier rates or genotype frequencies in a population that is not evolving (no selection, mutation, migration, drift, or non-random mating).</p>
+    `;
+  }
+
+  // 6) pH
+  if (q.includes('ph') && (q.includes('formula') || q.includes('calculate') || q.includes('what is') || q.includes('explain'))) {
+    return `
+      <p><span class="chat-label">Chemistry</span></p>
+      <p><strong>pH = -log₁₀[H⁺]</strong></p>
+      <p>It converts hydrogen ion concentration into an easy scale. Example: [H⁺] = 1 × 10⁻³ M → pH = 3 (acidic).</p>
+      <p><strong>Remember:</strong> lower pH = more acidic (more H⁺). Higher pH = more basic. A change of 1 pH unit means a 10× change in [H⁺].</p>
+      <p>You can also see pH in action in the <strong>Digestion simulation</strong>, where stomach pH affects pepsin enzyme activity.</p>
+    `;
+  }
+
+  // 7) Simulation questions
+  if (q.includes('simulation') || q.includes('heart') || q.includes('lung') || q.includes('kidney') || q.includes('digestion') || q.includes('stomach') || q.includes('alveoli') || q.includes('nephron')) {
+    return _withNotes(answerSimulationQuestion(q));
+  }
+
+  // 8) Formula lookup
+  const formulaMatch = findFormulaMatch(q);
+  if (formulaMatch) {
+    return _withNotes(answerAboutFormula(formulaMatch));
+  }
+
+  // 9) Test / score
+  if (q.includes('score') || q.includes('result') || q.includes('test') || q.includes('how did i do')) {
+    return _withNotes(answerScoreQuestion());
+  }
+
+  // 10) DNA / RNA / transcription / translation
+  if (q.includes('dna') || q.includes('rna') || q.includes('transcription') || q.includes('translation') || q.includes('codon') || q.includes('mrna')) {
+    return _withNotes(`
+      <p><span class="chat-label">Molecular Biology</span></p>
+      <p><strong>DNA → RNA → Protein</strong> is the central flow of genetic information.</p>
+      <ul>
+        <li><strong>Transcription</strong> (nucleus): DNA template is copied into mRNA. Base pairing: A→U, T→A, C→G, G→C.</li>
+        <li><strong>Translation</strong> (ribosome): mRNA codons (3 bases) are read to assemble amino acids into a protein. AUG is the usual start codon.</li>
+      </ul>
+      <p>Example: DNA template 3'-TAC GGA TCA-5' becomes mRNA 5'-AUG CCU AGU-3'.</p>
+      <p>If you want, ask me about a specific DNA sequence and I'll walk you through the mRNA result.</p>
+    `);
+  }
+
+  // 11) Enzyme
+  if (q.includes('enzyme') || q.includes('denature') || q.includes('active site')) {
+    return _withNotes(`
+      <p><span class="chat-label">Biology</span></p>
+      <p>Enzymes are biological catalysts. Their <strong>active site</strong> shape determines which substrate they can bind (like a specific fit).</p>
+      <p><strong>Temperature and pH</strong> affect enzyme activity. Too hot or the wrong pH can <strong>denature</strong> the enzyme (change its shape), so the substrate no longer fits well and the reaction slows down.</p>
+      <p>See this in action in the <strong>Digestion simulation</strong> by changing stomach pH — pepsin works best around pH 1.5–2.5.</p>
+    `);
+  }
+
+  return null;
+}
+
+function shouldWebSearch(text) {
+  const q = (text || '').toLowerCase().trim();
+  if (!q) return false;
+  if (/^(search|google|web)\b/.test(q)) return true;
+  return /(search|look up|look it up|find online|on the web|internet|latest|news|who is|what happened|current|price|მოძებნე|ინტერნეტში|ვებში|გუგლ)/.test(q);
+}
+
 function handleChatSend() {
   const input = $('chatInput');
   const text = input.value.trim();
   if (!text) return;
   chatHistory.push({ from: 'user', text: `<p>${escapeHTML(text)}</p>` });
   input.value = '';
+
+  const local = localChatReply(text);
+  if (local) {
+    chatHistory.push({ from: 'coach', text: local });
+    renderChat();
+    return;
+  }
+
+  const localAnswer = generateCoachReply(text);
+  const forceWeb = shouldWebSearch(text);
+  if (localAnswer && !forceWeb) {
+    chatHistory.push({ from: 'coach', text: localAnswer });
+    renderChat();
+    return;
+  }
 
   const ka = getLang() === 'ka';
   const resultIndex = chatHistory.length;
@@ -4904,7 +5318,13 @@ function handleChatSend() {
 
   performWebSearch(text).then(results => {
     if (chatHistory[resultIndex]) {
-      chatHistory[resultIndex] = { from: 'coach', text: webResultsHtml(text, results) };
+      if (results && results.length) {
+        chatHistory[resultIndex] = { from: 'coach', text: webResultsHtml(text, results) };
+      } else if (localAnswer) {
+        chatHistory[resultIndex] = { from: 'coach', text: localAnswer };
+      } else {
+        chatHistory[resultIndex] = { from: 'coach', text: fallbackAnswer(text) };
+      }
       renderChat();
     }
   });
@@ -5183,22 +5603,22 @@ function answerScoreQuestion() {
 }
 
 function fallbackAnswer(q) {
-  const query = encodeURIComponent((q || '').trim());
+  const raw = (q || '').trim();
+  const query = encodeURIComponent(raw);
   const google = `https://www.google.com/search?q=${query}`;
   const ddg = `https://duckduckgo.com/?q=${query}`;
-  try { window.open(google, '_blank', 'noopener'); } catch (e) {}
   const ka = getLang() === 'ka';
-  const label = ka ? 'ვებ ძიება' : 'Web search';
+  const label = ka ? 'კოუჩი' : 'Coach';
   const msg = ka
-    ? `ლოკალური პასუხი ვერ მოიძებნა. ბრაუზერში გავხსენი ძიება: <strong>${escapeHTML((q||'').trim())}</strong>.`
-    : `I couldn't find a local answer, so I opened a browser search for: <strong>${escapeHTML((q||'').trim())}</strong>.`;
+    ? `კარგი კითხვაა. ამ თემაზე ზუსტი ლოკალური პასუხი ახლა ჩემს ბაზაში არ მაქვს, მაგრამ შემიძლია ვებში მოვიძებო: <strong>${escapeHTML(raw)}</strong>.`
+    : `Good question. I don't have a detailed local answer for that in my built-in notes, but I can look it up on the web for you: <strong>${escapeHTML(raw)}</strong>.`;
   const hint = ka
-    ? 'შეგიძლია ასევე მკითხო აპის სიმულაციებზე, ფორმულებზე, ტესტებზე ან ანატომიაზე.'
-    : 'You can also ask about app simulations, formulas, tests, or anatomy.';
+    ? 'თუ გინდა, შემიძლია ამავე თემის დაკავშირება ანატომიასთან, ფორმულასთან ან ტესტთანაც.'
+    : 'If you want, I can also connect this to anatomy, formulas, simulations, or a practice test in the app.';
   return `
     <p><span class="chat-label">${label}</span></p>
     <p>${msg}</p>
-    <p><a href="${google}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">${ka ? 'Google შედეგები' : 'Open Google results'}</a> <a href="${ddg}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="margin-left:8px;">DuckDuckGo</a></p>
+    <p><a href="${google}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">${ka ? 'ვებში მოძებნა' : 'Search the web'}</a> <a href="${ddg}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="margin-left:8px;">DuckDuckGo</a></p>
     <p style="margin-top:8px;color:var(--ink-muted);font-size:13px;">${hint}</p>
   `;
 }
@@ -5381,6 +5801,7 @@ const I18N = {
     'tests.subject': 'Subject', 'tests.allSubjects': 'All subjects (mixed)', 'tests.anatomy': 'Biology: Anatomy', 'tests.molecular': 'Biology: Molecular Biology', 'tests.chemistry': 'Chemistry',
     'tests.difficulty': 'Difficulty', 'tests.allLevels': 'All levels', 'tests.easy': 'Easy — Foundations', 'tests.medium': 'Medium — Applied', 'tests.hard': 'Hard — Exam/Advanced',
     'tests.count': 'Number of questions', 'tests.count5': '5 questions (quick)', 'tests.count8': '8 questions', 'tests.count10': '10 questions (full)',
+    'tests.count15': '15 questions', 'tests.count20': '20 questions', 'tests.count30': '30 questions', 'tests.count40': '40 questions (max)',
     'tests.timedMode': 'Timed mode', 'tests.start': 'Start test', 'tests.bankPreview': 'Question bank preview',
     'tests.bankSub': 'A sample of questions matching your filters. Teachers can use this to review coverage.',
     'tests.inProgress': 'Test in progress', 'tests.footerNote': 'Answer all questions, then submit for instant grading.',
@@ -5469,6 +5890,7 @@ const I18N = {
     'a3d.selectedLabel':'Selected:','a3d.none':'None',
     'a3d.browserSub':'Search or filter, then click to focus and simulate.',
     'a3d.searchPlaceholder':'Search organ or structure (e.g. heart, alveoli, femur)...',
+    'a3d.searchHint':'Search an organ, system, or body region — each result shows where it is and focuses the model.',
     'a3d.allSystems':'All systems',
     'a3d.sys.nervous':'Nervous & Sense Organs','a3d.sys.digestive':'Digestive','a3d.sys.respiratory':'Respiratory','a3d.sys.cardiovascular':'Cardiovascular','a3d.sys.immune':'Immune & Lymphatic','a3d.sys.endocrine':'Endocrine','a3d.sys.urinary':'Urinary / Excretory','a3d.sys.reproductive':'Reproductive','a3d.sys.integumentary':'Integumentary & Musculoskeletal','a3d.sys.skeletal':'Skeletal','a3d.sys.muscular':'Muscular','a3d.sys.circulatory':'Circulatory & Lymphatic','a3d.sys.lymphatic':'Lymphatic','a3d.sys.sensory':'Sensory','a3d.sys.musculoskeletal':'Musculoskeletal',
     'a3d.detailSystem':'System','a3d.detailSelect':'Select a structure',
@@ -5515,6 +5937,7 @@ const I18N = {
     'tests.subject': 'საგანი', 'tests.allSubjects': 'ყველა საგანი (შერეული)', 'tests.anatomy': 'ბიოლოგია: ანატომია', 'tests.molecular': 'ბიოლოგია: მოლეკულური ბიოლოგია', 'tests.chemistry': 'ქიმია',
     'tests.difficulty': 'სირთულე', 'tests.allLevels': 'ყველა დონე', 'tests.easy': 'მარტივი — საფუძვლები', 'tests.medium': 'საშუალო — გამოყენებითი', 'tests.hard': 'რთული — საგამოცდო/მოწინავე',
     'tests.count': 'კითხვების რაოდენობა', 'tests.count5': '5 კითხვა (სწრაფი)', 'tests.count8': '8 კითხვა', 'tests.count10': '10 კითხვა (სრული)',
+    'tests.count15': '15 კითხვა', 'tests.count20': '20 კითხვა', 'tests.count30': '30 კითხვა', 'tests.count40': '40 კითხვა (მაქსიმუმი)',
     'tests.timedMode': 'დროიანი რეჟიმი', 'tests.start': 'ტესტის დაწყება', 'tests.bankPreview': 'კითხვების ბანკის გადახედვა',
     'tests.bankSub': 'შერჩეული კითხვების ნიმუში. მასწავლებელს შეუძლია გამოიყენოს მასალის დასაფარად.',
     'tests.inProgress': 'ტესტი მიმდინარეობს', 'tests.footerNote': 'უპასუხე ყველა კითხვას, შემდეგ გაგზავნე მომენტალური შეფასებისთვის.',
@@ -5602,6 +6025,7 @@ const I18N = {
     'a3d.selectedLabel':'არჩეული:','a3d.none':'არცერთი',
     'a3d.browserSub':'მოძებნე ან გაფილტრე, შემდეგ დააჭირე ფოკუსირებისა და სიმულაციისთვის.',
     'a3d.searchPlaceholder':'მოძებნე ორგანო ან სტრუქტურა (მაგ. გული, ალვეოლები, ბარძაყის ძვალი)...',
+    'a3d.searchHint':'მოძებნე ორგანო, სისტემა ან სხეულის არე — ყოველი შედეგი აჩვენებს მდებარეობას და აფოკუსებს მოდელს.',
     'a3d.allSystems':'ყველა სისტემა',
     'a3d.sys.nervous':'ნერვული სისტემა და გრძნობის ორგანოები','a3d.sys.digestive':'საჭმლის მომნელებელი','a3d.sys.respiratory':'სასუნთქი','a3d.sys.cardiovascular':'გულ-სისხლძარღვთა','a3d.sys.immune':'იმუნური და ლიმფური','a3d.sys.endocrine':'ენდოკრინული','a3d.sys.urinary':'შარდ-სასქესო / გამომყოფი','a3d.sys.reproductive':'რეპროდუქციული','a3d.sys.integumentary':'კანი და ჩონჩხ-კუნთოვანი','a3d.sys.skeletal':'ჩონჩხი','a3d.sys.muscular':'კუნთოვანი','a3d.sys.circulatory':'სისხლძარღვთა და ლიმფური','a3d.sys.lymphatic':'ლიმფური','a3d.sys.sensory':'გრძნობის ორგანოები','a3d.sys.musculoskeletal':'ჩონჩხ-კუნთოვანი',
     'a3d.detailSystem':'სისტემა','a3d.detailSelect':'აირჩიე სტრუქტურა',

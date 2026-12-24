@@ -893,6 +893,64 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     };
   }
 
+  // Human-readable body region derived from the model anchor position.
+  // Used in search results, the selected bar, and the on-model "found" label.
+  function bodyRegion(s) {
+    const y = Number(s.pos?.[1] ?? 0.8);
+    const x = Number(s.pos?.[0] ?? 0);
+    let en, ka;
+    if (y >= 1.45) { en = 'head and face'; ka = 'თავი და სახე'; }
+    else if (y >= 1.34) { en = 'neck and throat'; ka = 'კისერი და ხორხი'; }
+    else if (y >= 1.12) { en = 'upper chest (thorax)'; ka = 'ზედა მკერდი (თორაქსი)'; }
+    else if (y >= 0.94) { en = 'chest / upper abdomen'; ka = 'მკერდი / ზედა მუცელი'; }
+    else if (y >= 0.74) { en = 'abdomen'; ka = 'მუცლის ღრუ'; }
+    else if (y >= 0.55) { en = 'pelvis and lower abdomen'; ka = 'მენჯი და ქვედა მუცელი'; }
+    else if (y >= 0.36) { en = 'pelvis / groin'; ka = 'მენჯი / საზარდული'; }
+    else { en = 'lower body / perineum'; ka = 'ქვედა სხეული / პერინეუმი'; }
+    const side = x > 0.06 ? { en:'left', ka:'მარცხენა' } : x < -0.06 ? { en:'right', ka:'მარჯვენა' } : null;
+    return side ? { en: `${side.en} ${en}`, ka: `${side.ka} ${ka}` } : { en, ka };
+  }
+
+  function locationFor(s) {
+    const region = bodyRegion(s);
+    const specific = detailFor(s).location || '';
+    const generic = /3D model|Anatomical region shown/i.test(specific);
+    return {
+      en: generic || !specific ? capFirst(region.en) : `${capFirst(region.en)} — ${specific}`,
+      ka: generic || !specific ? capFirst(region.ka) : `${capFirst(region.ka)} — ${trSystem(s.system)}`
+    };
+  }
+
+  function capFirst(text) {
+    // Uppercase Latin/Cyrillic only; Georgian has no case and Mtavruli looks out of place.
+    return String(text || '').replace(/^[a-zа-я]/i, c => c.toUpperCase());
+  }
+
+  const SEARCH_ALIASES = {
+    heart: 'cardiac coronary myocardium გულის',
+    lungs: 'pulmonary breathing respiration ფილტვები სუნთქვა',
+    brain: 'cerebral cortex cerebellum encephalon ტვინი',
+    liver: 'hepatic ღვიძლი',
+    kidneys: 'renal nephron თირკმელი',
+    stomach: 'gastric კუჭი',
+    skin: 'integument dermis epidermis კანი',
+    pancreas: 'insulin glucagon islets პანკრეასი',
+    thyroid: 'T3 T4 TSH ფარისებრი',
+    spleen: 'lymph spleen ელენთა',
+    eyes: 'vision retina pupil თვალი მხედველობა',
+    ears: 'hearing cochlea ყური სმენა',
+    'spinal-cord': ' CNS medulla ზურგი'
+  };
+  function searchHaystack(s) {
+    const region = bodyRegion(s);
+    const specific = detailFor(s).location || '';
+    return [
+      s.id, s.name, trName(s.name), SYSTEMS[s.system]?.name || s.system,
+      trSystem(s.system), SYSTEM_KA[s.system] || '', s.group,
+      region.en, region.ka, specific, SEARCH_ALIASES[s.id] || ''
+    ].filter(Boolean).join(' ').toLowerCase();
+  }
+
   // ---------- Muscle names (600+; each an individual organ/structure) ----------
   const MUSCLE_NAMES = [
     // Head/face/neck (approx 60)
@@ -1094,6 +1152,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
   let pmrem = null;
   let envTexture = null;
   let focusAnim = null;
+  let selectionMarker = null;
   let currentLoadToken = 0;
 
   function init() {
@@ -1172,6 +1231,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     loadRealModel(state.sex);
 
     window.addEventListener('resize', onResize);
+    window.addEventListener('chembio:langchange', refreshAnatomyLanguage);
     onResize();
     animate();
 
@@ -1452,6 +1512,90 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     });
   }
 
+  // A bright pin and on-canvas label make a searched structure unmistakable in 3D.
+  function markerTargetFor(id) {
+    const s = structureMeta.get(id);
+    if (!s) return null;
+    const node = structureNodes.get(id);
+    if (node && node.isMeshGroup && node.meshes?.length) {
+      rootGroup.updateWorldMatrix(true, true);
+      const box = new THREE.Box3();
+      node.meshes.forEach(m => { if (m.visible) box.expandByObject(m); });
+      if (!isFinite(box.min.x)) node.meshes.forEach(m => box.expandByObject(m));
+      if (isFinite(box.min.x)) {
+        const center = box.getCenter(new THREE.Vector3());
+        const size = box.getSize(new THREE.Vector3());
+        return {
+          point: rootGroup.worldToLocal(center),
+          radius: clamp(Math.max(size.x, size.y, size.z) * 0.28, 0.045, 0.22)
+        };
+      }
+    }
+    const scale = s.scale || [0.16, 0.16, 0.16];
+    return {
+      point: new THREE.Vector3(s.pos[0], s.pos[1], s.pos[2]),
+      radius: clamp(Math.max(scale[0], scale[1], scale[2]) * 0.6, 0.04, 0.18)
+    };
+  }
+
+  function clearSelectionMarker() {
+    if (selectionMarker && markerGroup) {
+      markerGroup.remove(selectionMarker);
+      disposeObject(selectionMarker);
+      selectionMarker = null;
+    }
+    const label = $('a3dFoundLabel');
+    if (label) { label.style.display = 'none'; label.textContent = ''; }
+  }
+
+  function updateSelectionMarker() {
+    clearSelectionMarker();
+    const id = state.selectedId;
+    if (!id || !markerGroup) return;
+    const s = structureMeta.get(id);
+    const target = markerTargetFor(id);
+    if (!s || !target) return;
+
+    const group = new THREE.Group();
+    group.position.copy(target.point);
+    group.renderOrder = 999;
+    const r = target.radius;
+    const ringMat = new THREE.MeshBasicMaterial({ color: 0x00d6bf, transparent: true, opacity: 0.95, depthTest: false, depthWrite: false, side: THREE.DoubleSide });
+    const ringA = new THREE.Mesh(new THREE.TorusGeometry(r, Math.max(0.006, r * 0.1), 8, 40), ringMat);
+    ringA.rotation.x = Math.PI / 2;
+    const ringB = new THREE.Mesh(new THREE.TorusGeometry(r * 0.78, Math.max(0.005, r * 0.07), 8, 40), ringMat.clone());
+    ringB.rotation.y = Math.PI / 2;
+    const core = new THREE.Mesh(new THREE.SphereGeometry(Math.max(0.014, r * 0.22), 16, 12), new THREE.MeshBasicMaterial({ color: 0xffffff, depthTest: false, depthWrite: false }));
+    const line = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, -r * 2.2, 0), new THREE.Vector3(0, r * 2.2, 0)]),
+      new THREE.LineBasicMaterial({ color: 0x00d6bf, transparent: true, opacity: 0.85, depthTest: false, depthWrite: false })
+    );
+    [ringA, ringB, core, line].forEach(o => { o.renderOrder = 999; group.add(o); });
+    markerGroup.add(group);
+    selectionMarker = group;
+
+    const label = $('a3dFoundLabel');
+    if (label) {
+      const where = isKa() ? locationFor(s).ka : locationFor(s).en;
+      label.innerHTML = `<strong>${escapeHtml(trName(s.name))}</strong><span>📍 ${escapeHtml(where)}</span>`;
+      label.style.display = 'block';
+    }
+    needsRender = true;
+  }
+
+  function updateFoundLabelPosition() {
+    const label = $('a3dFoundLabel');
+    if (!label || !selectionMarker || label.style.display === 'none') return;
+    const canvas = $('a3dCanvas');
+    if (!canvas) return;
+    const projected = selectionMarker.getWorldPosition(new THREE.Vector3()).project(camera);
+    if (projected.z > 1) { label.style.display = 'none'; return; }
+    const rect = canvas.getBoundingClientRect();
+    label.style.left = `${(projected.x * 0.5 + 0.5) * rect.width}px`;
+    label.style.top = `${(-projected.y * 0.5 + 0.5) * rect.height}px`;
+    label.style.display = 'block';
+  }
+
   function highlightSelection() {
     const selected = state.selectedId;
     const apply = (obj) => obj.traverse?.(o => {
@@ -1547,6 +1691,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
         <div style="margin-top:6px;">Drop files in <code>./models/</code> (see <code>./models/README.txt</code>). Optional organ models: <code>./models/organs/&lt;structure-id&gt;.glb</code> (e.g. <code>./models/organs/heart.glb</code>).</div>
         <div style="margin-top:6px;">The uploaded photo <code>${escapeHtml(PHOTO_PATH)}</code> is shown as the body reference. Use <strong>Photo on/off</strong> to switch back to the smooth anatomical reference. Search, hover/click selection, layers, X-ray, explode, isolate, and physiology simulations remain fully interactive.</div>`, true);
       applyViewSettings();
+      if (state.selectedId) updateSelectionMarker();
       needsRender = true;
       return;
     }
@@ -1588,7 +1733,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     loadModularOrgans(sex, token);
 
     applyViewSettings();
-    if (state.selectedId) focusOnStructure(state.selectedId, false);
+    if (state.selectedId) { updateSelectionMarker(); focusOnStructure(state.selectedId, false); }
     needsRender = true;
   }
 
@@ -1620,7 +1765,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
         // optional, ignore
       }
     }
-    if (token === currentLoadToken) { applyViewSettings(); needsRender = true; }
+    if (token === currentLoadToken) { applyViewSettings(); if (state.selectedId) updateSelectionMarker(); needsRender = true; }
   }
 
   // Smooth geometry helpers for the anatomical reference body (used only when no GLB is present)
@@ -1646,6 +1791,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     const muscle = mat(0xa86361, { roughness:0.62, clearcoat:0.05, side:THREE.DoubleSide });
     const feature = mat(0x6f4b3e, { roughness:0.5 });
     const light = mat(0xf2e6d8, { roughness:0.35 });
+    const boneHint = mat(0xe8ddd0, { roughness:0.72, clearcoat:0.02, transparent:true, opacity:0.28, side:THREE.DoubleSide });
 
     // Torso: waist/hip/chest ratios differ by sex.
     const torsoProfile = sex==='female'
@@ -1672,12 +1818,19 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
       const pec = addShell(g, ellipsoid(0.105,0.06,0.032, muscle, side*0.125,1.10,0.255,18)); pec.rotation.z = side*0.14;
       const delt = addShell(g, ellipsoid(0.07,0.075,0.07, muscle, side*0.275,1.20,0.02,16));
       const bicep = addShell(g, ellipsoid(0.045,0.13,0.045, muscle, side*0.335,1.02,0.035,16)); bicep.rotation.z = side*0.12;
+      const fore = addShell(g, ellipsoid(0.038,0.14,0.038, muscle, side*0.37,0.64,0.03,16)); fore.rotation.z = side*0.1;
+      const trap = addShell(g, ellipsoid(0.11,0.05,0.05, muscle, side*0.11,1.26,0.02,14)); trap.rotation.z = side*0.28;
       const quad = addShell(g, ellipsoid(0.065,0.18,0.055, muscle, side*0.14,0.22,0.075,16));
+      const calf = addShell(g, ellipsoid(0.05,0.16,0.05, muscle, side*0.145,-0.30,-0.02,16));
       const glute = addShell(g, ellipsoid(0.08,0.075,0.055, muscle, side*0.13,0.50,-0.14,16));
       for (let row=0; row<3; row++) {
         addShell(g, ellipsoid(0.032,0.028,0.018, muscle, side*0.055,0.86-row*0.07,0.225+row*0.008,12));
       }
+      // Clavicle/sternum hints (helps the "human anatomy" silhouette)
+      const clav = addShell(g, ellipsoid(0.13,0.015,0.02, boneHint, side*0.14,1.24,0.17,10)); clav.rotation.z = side*-0.22;
     });
+    addShell(g, ellipsoid(0.04,0.11,0.018, boneHint, 0,1.06,0.23,10)); // sternum hint
+    addShell(g, ellipsoid(0.035,0.09,0.03, boneHint, 0,1.34,0.02,10)); // cervical hint
     if (sex==='female') {
       [-1,1].forEach(side=>addShell(g, ellipsoid(0.085,0.07,0.065, skin, side*0.115,1.055,0.25,20)));
     }
@@ -1871,6 +2024,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
   function buildModel() {
     clearGroup(bodyGroup); clearGroup(organGroup); clearGroup(markerGroup);
+    selectionMarker = null;
     structureMeshes.clear(); structureMeta.clear();
     structureNodes.clear();
 
@@ -1899,7 +2053,6 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     const hasRealModel = loadedModelGroup && loadedModelGroup.children.length > 0;
 
     bodyGroup.visible = !hasRealModel && !state.photoMode;
-    if (fallbackGroup) fallbackGroup.visible = !hasRealModel;
     if (photoGroup) photoGroup.visible = !hasRealModel && state.photoMode;
     if (organGroup) organGroup.visible = !hasRealModel;
     bodyGroup.traverse(o=>{
@@ -1924,7 +2077,40 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
         o.position.copy(o.userData.basePos).addScaledVector(dir, amt * (o.userData.layer === 'skin' ? 0.4 : 1));
       });
       applyMaterialSettings(loadedModelGroup);
+
+      // Anatomical guide overlays: show simplified organ shapes on top of the real model.
+      // This makes searches/selections readable as human anatomy even when the GLB has no named mesh.
+      if (fallbackGroup) {
+        fallbackGroup.visible = true;
+        const selNode = structureNodes.get(state.selectedId);
+        const selHasReal = !!(selNode && selNode.isMeshGroup && selNode.meshes?.length);
+        const xrayGuide = state.opacity < 0.78; // in x-ray, reveal internal anatomy guides
+        fallbackGroup.traverse(o => {
+          if (!o.isMesh) return;
+          const sid = o.userData.structureId;
+          const struct = sid ? structureMeta.get(sid) : null;
+          const sexOk = struct ? isVisibleForSex(struct) : true;
+          const layer = o.userData.layer || (struct ? layerForStructure(struct) : 'organs');
+          const layerOn = state.layers[layer] !== false;
+          const isSelected = !!(sid && sid === state.selectedId);
+          const showAsSelectedGuide = isSelected && !selHasReal;
+          const showAsXrayGuide = xrayGuide && !isSelected;
+          const showIsolated = state.isolate && isSelected;
+          const visible = !!(sexOk && layerOn && (showAsSelectedGuide || showIsolated || (showAsXrayGuide && !state.isolate)));
+          o.visible = visible;
+          if (visible && o.material) {
+            const mats = Array.isArray(o.material) ? o.material : [o.material];
+            mats.forEach(m => {
+              m.transparent = true;
+              m.opacity = showIsolated || showAsSelectedGuide ? 0.72 : 0.22;
+              m.depthWrite = false;
+              m.needsUpdate = true;
+            });
+          }
+        });
+      }
     } else if (fallbackGroup) {
+      fallbackGroup.visible = true;
       applyLayerVisibilityToObject(fallbackGroup);
       // subtle explode of the reference organs away from the body center
       const center = new THREE.Vector3(0,0.85,0);
@@ -1938,6 +2124,8 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
         o.position.copy(o.userData.basePos).addScaledVector(dir, amt);
       });
       applyMaterialSettings(fallbackGroup);
+    } else {
+      if (fallbackGroup) fallbackGroup.visible = false;
     }
 
     // anchors remain hidden
@@ -1964,15 +2152,15 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     $('a3dSearch')?.addEventListener('input', (e)=>{
       state.query = e.target.value.toLowerCase().trim();
       renderList();
-      // auto-focus best match when typing
-      if (state.query) {
-        const best = getFilteredStructures()[0];
-        if (best) selectStructure(best.id, true);
+      // Focus the best match once the query is specific enough, and put a pin on it.
+      if (state.query.length >= 3) {
+        const best = bestSearchMatch(getFilteredStructures());
+        if (best && best.id !== state.selectedId) selectStructure(best.id, true);
       }
     });
     $('a3dSearch')?.addEventListener('keydown', (e)=>{
       if (e.key === 'Enter') {
-        const best = getFilteredStructures()[0];
+        const best = bestSearchMatch(getFilteredStructures());
         if (best) selectStructure(best.id, true);
       }
     });
@@ -2028,12 +2216,18 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     return STRUCTURES.filter(s => {
       if (!isVisibleForSex(s)) return false;
       if (state.system !== 'all' && s.system !== state.system) return false;
-      if (state.query) {
-        const hay = (s.name + ' ' + (SYSTEMS[s.system]?.name||'') + ' ' + s.group).toLowerCase();
-        if (!hay.includes(state.query)) return false;
-      }
+      if (state.query && !searchHaystack(s).includes(state.query)) return false;
       return true;
     });
+  }
+
+  function bestSearchMatch(items) {
+    if (!items.length) return null;
+    const q = state.query || '';
+    const exact = items.find(s => [s.id, s.name, trName(s.name)].some(v => v.toLowerCase() === q));
+    if (exact) return exact;
+    const starts = items.find(s => [s.id, s.name, trName(s.name)].some(v => v.toLowerCase().startsWith(q)));
+    return starts || items[0];
   }
 
   function renderList() {
@@ -2043,7 +2237,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     // group by system then group
     const groups = new Map();
     items.forEach(s => {
-      const sysName = SYSTEMS[s.system]?.name || s.system;
+      const sysName = isKa() ? (SYSTEM_KA[s.system] || trSystem(s.system)) : (SYSTEMS[s.system]?.name || s.system);
       const key = sysName + '||' + s.group;
       if (!groups.has(key)) groups.set(key, { sysName, group: s.group, items: [] });
       groups.get(key).items.push(s);
@@ -2054,17 +2248,56 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
       g.items.forEach(s => {
         const active = s.id === state.selectedId ? 'active' : '';
         const sexTag = s.sex==='both' ? '' : `<span class="a3d-item-sex">${s.sex}</span>`;
-        html += `<button class="a3d-item ${active}" data-structure-id="${s.id}"><span class="a3d-item-name">${escapeHtml(s.name)}</span>${sexTag}</button>`;
+        const where = isKa() ? locationFor(s).ka : locationFor(s).en;
+        html += `<button class="a3d-item ${active}" data-structure-id="${s.id}" aria-label="${escapeHtml(trName(s.name))} — ${escapeHtml(where)}">
+          <span class="a3d-item-top"><span class="a3d-item-name">${escapeHtml(trName(s.name))}</span>${sexTag}</span>
+          <span class="a3d-item-location">📍 ${escapeHtml(where)}</span>
+        </button>`;
       });
       html += `</div>`;
     });
-    list.innerHTML = html || `<div style="padding:16px;color:var(--ink-muted);font-size:13px;">No structures match this filter.</div>`;
+    list.innerHTML = html || `<div style="padding:16px;color:var(--ink-muted);font-size:13px;">${isKa()?'ამ ძიებას სტრუქტურები არ შეესაბამება.':'No structures match this search/filter.'}</div>`;
     list.querySelectorAll('[data-structure-id]').forEach(btn => {
       btn.addEventListener('click', () => selectStructure(btn.getAttribute('data-structure-id'), true));
     });
   }
 
   function escapeHtml(str){ return String(str).replace(/[&<>"]/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c])); }
+
+  function setText(id, value) { const el = $(id); if (el) el.textContent = value; }
+
+  function renderSelectionText(s) {
+    const displayName = trName(s.name);
+    const where = isKa() ? locationFor(s).ka : locationFor(s).en;
+    const d = detailFor(s);
+    const sysName = isKa() ? (SYSTEM_KA[s.system] || trSystem(s.system)) : (SYSTEMS[s.system]?.name || s.system);
+    const detailLocation = isKa() ? where : (d.location && !/3D model|Anatomical region shown/i.test(d.location) ? where : d.location);
+    setText('a3dSelectedName', displayName);
+    setText('a3dSelectedLocation', `📍 ${where}`);
+    setText('a3dSelectedSystem', sysName);
+    setText('a3dDetailSystem', sysName);
+    setText('a3dDetailName', displayName);
+    setText('a3dDetailDesc', `${detailLocation} ${d.func}`);
+    setText('a3dFactLocation', detailLocation);
+    setText('a3dFactFunction', d.func);
+    setText('a3dFactNote', d.note);
+  }
+
+  function refreshAnatomyLanguage() {
+    const s = structureMeta.get(state.selectedId);
+    if (s) renderSelectionText(s);
+    const photoBtn = $('a3dPhotoBtn');
+    if (photoBtn) photoBtn.textContent = state.photoMode ? t3d('a3d.photoOn','Photo on') : t3d('a3d.photoOff','Photo off');
+    const isoBtn = $('a3dIsolateBtn');
+    if (isoBtn) isoBtn.textContent = state.isolate ? t3d('a3d.showAll','Show all') : t3d('a3d.isolate','Isolate');
+    const modelLabel = $('a3dModelLabel');
+    if (modelLabel) modelLabel.textContent = trSex(state.sex);
+    const hint = $('a3dCanvasHint');
+    if (hint) hint.textContent = t3d('a3d.canvasHint', hint.textContent);
+    renderList();
+    updateSelectionMarker();
+    needsRender = true;
+  }
 
   function selectStructure(id, focusCamera) {
     const s = structureMeta.get(id);
@@ -2074,19 +2307,11 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     const preset = simPreset(simTypeFor(s));
     preset.controls.forEach(c=>{ state.simValues[c.id] = c.value; });
 
-    $('a3dSelectedName').textContent = s.name;
-    $('a3dSelectedSystem').textContent = SYSTEMS[s.system]?.name || s.system;
-    const d = detailFor(s);
-    $('a3dDetailSystem').textContent = d.system;
-    $('a3dDetailName').textContent = s.name;
-    $('a3dDetailDesc').textContent = `${d.location} ${d.func}`;
-
-    $('a3dFactLocation').textContent = d.location;
-    $('a3dFactFunction').textContent = d.func;
-    $('a3dFactNote').textContent = d.note;
+    renderSelectionText(s);
 
     renderControls(preset);
     updateSimulation();
+    updateSelectionMarker();
     renderList();
     applyViewSettings();
 
@@ -2117,6 +2342,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
   function focusOnStructure(id, animate=true) {
     const node = structureNodes.get(id);
     if (node && node.isMeshGroup && node.meshes?.length) {
+      rootGroup.updateWorldMatrix(true, true);
       const box = new THREE.Box3();
       node.meshes.forEach(m => { if (m.visible) box.expandByObject(m); });
       if (!isFinite(box.min.x)) node.meshes.forEach(m => box.expandByObject(m));
@@ -2261,6 +2487,12 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     }
 
     if (photoMesh && photoGroup?.visible) photoMesh.quaternion.copy(camera.quaternion);
+    if (selectionMarker) {
+      const pulse = 1 + 0.1 * Math.sin(performance.now() / 260);
+      selectionMarker.scale.setScalar(pulse);
+      updateFoundLabelPosition();
+      needsRender = true;
+    }
 
     const changed = controls.update();
     if (changed) needsRender = true;
